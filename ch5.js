@@ -25,7 +25,7 @@ const START5 = () => { START4(); G.f = { ...G.f, ch4: 1, inside: 1, hatted: 1, i
 START.five = () => { START5(); G.inv = ['pole', 'order', 'key', 'badge', 'quill']; G.room = 'terraces'; G.x = 900; G.y = 890; }; OPEN.five = () => chapterFive();
 async function chapterFive() {
   START5(); G.f.ch5 = 1; G.inv = ['pole', 'order', 'key', 'badge', 'quill']; anim.speed = 1; await enter('terraces', 900, 890); await card('Chapter five', 'The Last Bell');
-  ROOMS.terraces.npcs.push(...FAM5); G.f.fam5 = 1; actor.x = 1240; view.focus = 900;
+  G.f.fam5 = 1; actor.x = 1240; view.focus = 900;
   await D(`t: Right. Pockets. ALL of them.
     ~400
     g: It was habit.
@@ -66,6 +66,7 @@ async function chapterFive() {
   await $fade(async () => { G.f.fam5 = 0; }); await D(`t: Five things, and none of them say whose they are. I'll have to look at them properly.`);
 }
 const FAM5 = FAM.map((n, i) => ({ ...n, x: [620, 820, 990][i], y: 850 + i * 4, when: () => F().fam5 })); // turned out along the kerb
+ROOMS.terraces.npcs.push(...FAM5);
 const outstanding = () => G.led.filter(l => !l[1] && LEDGER[l[0]] && l[0] !== 'goose');
 function cosyOn() { if (!F().muffled) return; const sw = Math.sin(T * 9) * (anim.ring || 0) * 14; ctx.save(); ctx.translate((1050 - view.x) * view.s, 300 * view.s - view.y); ctx.scale(view.s, view.s); ctx.rotate(sw * .004); Cast.blob(ctx, [[-192, 262], [-150, 190], [-112, 60], [-90, -20], [0, -46], [90, -20], [112, 60], [150, 190], [192, 262], [90, 292], [-90, 292]], '#c23a30', 9); for (const [y, w, c] of [[30, 104, '#e0a726'], [95, 122, '#4f7796'], [160, 140, '#e6dcc8'], [222, 168, '#7f9f4a']]) { Cast.line(ctx, [[-w, y], [0, y + 14], [w, y]], 20); Cast.line(ctx, [[-w, y], [0, y + 14], [w, y]], 13, c); } Cast.oval(ctx, 0, -52, 30, 30, '#e0a726', 8); ctx.restore(); }
 function gauge() { const f = F().needle ?? 0, q = anim.needle ?? f, a = Math.PI * (1.16 - 1.32 * q) + (F().crabout ? Math.sin(T * 3) * .015 : Math.sin(T * 9) * .02), X = 1721, Y = 505; ctx.save(); ctx.translate(-view.x * view.s, -view.y); ctx.scale(view.s, view.s); Cast.line(ctx, [[X, Y + 8], [X + Math.cos(a) * 62, Y + 8 - Math.sin(a) * 62]], 9); Cast.line(ctx, [[X, Y + 8], [X + Math.cos(a) * 62, Y + 8 - Math.sin(a) * 62]], 4, '#c9523f'); Cast.oval(ctx, X, Y + 8, 9, 9, '#8a5f22', 5); ctx.restore();
@@ -229,12 +230,15 @@ U({
       #cheer
       k: THAT'S BETTER! THAT'S MY INDOOR VOICE!
       !trumpback`); },
-  'order>keel': `t: It's in the book, Harbourmaster. It's a real day. You can fill in your gap.
+  'order>keel': async () => !F().ch5 ? D(`t: It's signed, Harbourmaster. It's not in the book yet.
+    k: THEN IT'S NOT A DAY YET! IT'S A NOTE!
+    t: I'll come back when it's been entered.
+    k: I'LL KEEP THE GAP WARM!`) : D(`t: It's in the book, Harbourmaster. It's a real day. You can fill in your gap.
     k: IS IT, NOW! What do I put?
     t: 'Day of Filius. Cold. Some whales.'
     k: 'SHIPS OUT: ONE. SHIPS IN: ALL OF THEM.'
     =gap -order
-    k: THAT'S THE BEST GAP I'VE EVER HAD BACK!`,
+    k: THAT'S THE BEST GAP I'VE EVER HAD BACK!`),
   'order>hboard': `t: The board's got a new notice. 'HARBOUR OPEN. SEE HARBOURMASTER. YOU'LL HEAR HER.'`,
   'tiara>lady5': `l: Oh! That's what it was! I knew I was shorter.
     -tiara =tiara !tiaraback
@@ -308,7 +312,8 @@ const plankBox = async k => D(k === 'key' ? `t: Captain? Would you take somethin
       t: I don't know. Nobody's looked down yet.
       c: ...I'll go first.`); USE['key>plank'] = () => plankBox('key'); USE['quill>plank'] = () => plankBox('quill');
 USE['cosy>bell5'] = async () => {
-  if (F().muffled) return; actor.reach = 1; await wait(600); G.f.muffled = 1; take('cosy'); sfx('fmp'); actor.reach = 0; await D(`t: Arms up. There. It's a perfect fit. It's as if she KNEW.
+  if (F().muffled) return; if (F().cosyoff) return D(`t: No. It's had its hush. This goes back to Aunt Pel, and then the bell gets rung properly.`);
+  actor.reach = 1; await wait(600); G.f.muffled = 1; take('cosy'); sfx('fmp'); actor.reach = 0; await D(`t: Arms up. There. It's a perfect fit. It's as if she KNEW.
     ~600
     h: One thousand... and ninety-eight... one thousand... and ninety-nine...
     t: Oh, crumbs.`); G.f.holmup = 1; npc('belfry', 'holm').x = 330; await D(`h: Eleven... hundred.
@@ -405,7 +410,12 @@ async function pel5() {
     c: I'd take it to the MOON! ...Is that further up?`) : F().ch3 ? D(`c: I'm not sailing tonight! I'm practising! I've looked at two whole ropes!`) : pl0(); }
 async function pel3() {
   return menu(() => [
-    ["I need to get Gran and Uncle Maddock out.", `p: Your gran's a wicked old woman, and she knows it. I'll always have time for her.
+    F().freed && ["They're out, Aunt Pel. Both of them.", `p: I heard. By the FRONT door. The whole street's had to sit down.
+      t: Uncle Maddock's being ever so good.
+      p: I know he is. I've put his spoon back out.`],
+    F().spoonok && !F().freed && ["Is Uncle Maddock done with it now?", `p: He brought me something back, didn't he? That's how you can tell.
+      p: Fetch me that form when you've got it, and I'll put my name to the pair of them.`],
+    !F().spoonok && ["I need to get Gran and Uncle Maddock out.", `p: Your gran's a wicked old woman, and she knows it. I'll always have time for her.
       p: Maddock... No. He's not done with it yet, pet. I'd know.
       !pelspoon`],
     ["Everything's legal today, Aunt Pel.", `p: So I hear. I've had a man round who'd helped himself to a clock. He asked me if it was all right.

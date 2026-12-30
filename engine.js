@@ -211,9 +211,15 @@ function sfx(n) { if (!ac || !sound) return; const t = ac.currentTime; ({ pat: (
 function babble(who, text) { if (!ac || !sound) return; const [f, ty, g] = { huddle: [300, 'sine', .05], crowd: [LIFE.voice(), 'triangle', .07], ...VOICE, keel: [260, 'sawtooth', .06], marl: [190, 'triangle', .08], rime: [165, 'triangle', .09], teal: [360, 'triangle', .07], dame: [470, 'triangle', .06], tobin: [330, 'triangle', .07], pel: [205, 'triangle', .09], quibb: [420, 'sine', .07], tull: [150, 'sawtooth', .045] }[who], n = Math.min(22, Math.ceil(text.length / 4)); for (let i = 0; i < n; i++) { const t = ac.currentTime + i * .085; if (text[i * 4] === ' ' && i % 3 === 0) continue; tone(f * (1 + .22 * Math.sin(i * 2.3 + text.length)), t, .075, g, ty, master, 0, 1300); } }
 
 // ---- boot --------------------------------------------------------------------------
+// saves from before these were fixed could be stuck for good: hand back whatever went missing
+function mend() {
+  const f = G.f; if (f.ch3 && !f.ch5 && !has('order')) { G.inv.push('order'); const l = G.led.find(q => q[0] === 'gap'); if (l) l[1] = 0; }
+  if (f.ch5 && f.cosyoff && f.muffled) { f.muffled = 0; if (!has('cosy') && G.led.some(l => l[0] === 'cosy' && !l[1])) G.inv.push('cosy'); }
+}
+const MARKS = Object.values(ROOMS).flatMap(r => (r.npcs || []).map(n => [n, { walk: 0, phase: 0, flip: undefined, ...n }])); // where everybody stands before anything has happened
 async function begin(how) {
-  audio(); ac?.resume?.(); $('#title').hidden = true; $('#hud').hidden = false; Object.assign(anim, { umb: 0, quill: 0, sit: 0, water: 0, trainX: null, red: 0, speed: 1 }); actor.mood = 0; actor.pole = 0;
-  if (how === 'cont') { if (G.room === 'ship' && G.f.scrubbed) { G.room = 'rock'; G.x = 330; G.y = 890; G.inv = [...G.inv.filter(i => !/brush/.test(i) && i !== 'pole'), 'pole']; } if (G.f.wet) anim.water = anim.umb = 1; } else G = fresh();
+  audio(); ac?.resume?.(); $('#title').hidden = true; $('#hud').hidden = false; Object.assign(anim, { umb: 0, quill: 0, sit: 0, water: 0, trainX: null, red: 0, speed: 1, ox: 0, happy: 0, ring: 0, needle: undefined }); for (const [n, was] of MARKS) Object.assign(n, was); actor.mood = 0; actor.pole = 0;
+  if (how === 'cont') { if (G.room === 'ship' && G.f.scrubbed) { G.room = 'rock'; G.x = 330; G.y = 890; G.inv = [...G.inv.filter(i => !/brush/.test(i) && i !== 'pole'), 'pole']; } if (G.f.wet) anim.water = anim.umb = 1; mend(); } else G = fresh();
   if (how === 'two') { G.f.ch2 = 1; G.led = [['slip', 1], ['wick', 1], ['pole', 1], ['wool', 1], ['skimmer', 1], ['fire', 1]].filter(l => LEDGER[l[0]]); }
   if (START[how]) START[how]();
   await load(G.room); actor.x = G.x; actor.y = G.y; camX = G.x - view.w / 2; litA = G.f.lit ? 1 : 0; wh.y = G.f.whale ? 560 : 1300; started = true; music(G.room); $('#place').textContent = ROOMS[G.room].name; drawInv(); line();
@@ -221,6 +227,8 @@ async function begin(how) {
   if (how === 'two') run(chapterTwo); if (OPEN[how]) run(OPEN[how]);
 }
 async function endCard() { await overlay(`<div class="end"><h2>To be continued yesterday</h2><p>Tobin has his first honest job, starting on a day that has been abolished. By morning the whole undercity will owe a day's rent it never got to earn.</p><p>Somebody will have to go and fetch tomorrow back.</p></div>`, 'On to chapter two'); await chapterTwo(); }
+const kept = () => { try { const s = JSON.parse(localStorage.getItem('honest-living')); return !!(s?.f && ROOMS[s.room] && !s.f.end && Object.keys(s.f).length); } catch (e) { return false; } };
+function sure() { return new Promise(r => { const o = $('#over'), done = v => { o.hidden = true; r(v); }; o.innerHTML = '<div class="end"><h2>Start again?</h2><p>You have a game in progress. Starting here will replace it.</p></div><div class="row"><button class="big" id="keep">Keep my game</button><button class="big" id="wipe">Start again</button></div>'; o.hidden = false; $('#keep').onclick = () => done(false); $('#wipe').onclick = () => done(true); $('#keep').focus(); }); }
 const pitch = () => overlay($('#pitch').innerHTML, 'Back');
 function toTitle() { started = false; $('#hud').hidden = true; $('#title').hidden = false; $('#cont').hidden = true; }
 async function card(a, b) { const c = $('#card'); c.innerHTML = `<p>${a}</p><h2>${b}</h2>`; c.hidden = false; await new Promise(r => { const t = setTimeout(r, 2600); skip = () => { clearTimeout(t); r(); }; }); skip = null; c.hidden = true; }
@@ -235,7 +243,8 @@ stage.addEventListener('click', e => { if (!e.target.closest('button')) tap(e); 
 stage.addEventListener('pointermove', e => { Hand.move(e); if (busy || !started || e.pointerType !== 'mouse') return; const s = at(e)[2]; if (s !== hover) { hover = s; line(s?.[1]); } });
 document.querySelectorAll('#verbs button').forEach(b => b.onclick = () => { if (busy) return skip?.(); verb = verb === b.dataset.v ? '' : b.dataset.v; item = ''; drawInv(); line(); });
 $('#hint').onclick = () => { hint = T + 3.5; }; $('#snd').onclick = e => { sound = !sound; if (master) master.gain.value = sound ? .8 : 0; e.currentTarget.textContent = sound ? 'Sound on' : 'Sound off'; };
-document.querySelectorAll('#menu [data-ch]').forEach(b => b.onclick = () => begin(b.dataset.ch)); $('#cont').onclick = () => begin('cont'); $('#story').onclick = pitch; $('#map').onclick = $('#card').onclick = () => skip?.();
+document.querySelectorAll('#menu [data-ch]').forEach(b => b.onclick = async () => { if (!kept() || await sure()) begin(b.dataset.ch); }); $('#cont').onclick = () => begin('cont'); $('#story').onclick = pitch; $('#map').onclick = $('#card').onclick = () => skip?.();
+document.addEventListener('visibilitychange', () => { if (ac) document.hidden ? ac.suspend() : ac.resume(); });
 addEventListener('keydown', e => { if (e.key === ' ' && skip && !e.target.closest('button')) { e.preventDefault(); skip(); } if (e.key === 'Escape') skip?.(); });
 load('market', q => $('#bar i').style.width = q * 100 + '%').then(() => {
   $('#bar').hidden = true; $('#menu').hidden = false; requestAnimationFrame(loop);
