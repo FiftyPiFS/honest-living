@@ -203,6 +203,13 @@ U({
 C({ 'line+pole': async () => F().fished ? D(`t: One fish is enough for anybody.`) : D(`-line -pole +rod
   t: Line on the end of the pole. There. If the Lamp Office asks, it's a very small lamp, and I'm lighting the sea.`) });
 
+C({ 'line+litpole': async () => F().fished ? D(`t: One fish is enough for anybody.`) : D(`#hiss -line -litpole +rod
+  t: I'll put it out first. Fire on one end and string on the other is just a fuse.
+  t: There. Line on the end of the pole.`), 'brush+litpole': async () => { sfx('hiss'); take('litpole'); give('pole'); await say('tobin', "I'll put it out first. She's itchy, not cold."); return COMBO['brush+pole'](); } });
+// Mr Marl's stove and the one at Cold Halt share an id, and only his is for lighting poles
+{ const s0 = USE['pole>stove']; USE['pole>stove'] = async () => G.room === 'summit' ? D(`w: NO! You open that door for a light, the fire goes out, and then WE go out!
+    t: I'll leave it unlit. There's nothing up here that wants lighting anyway.`) : s0(); }
+
 // ---- she won't sign for a day she can't see
 async function askSign() { G.f.asked = 1; await D(`t: Would you sign this, please? It's Form Nine-Eleven.
     d: A Nine-Eleven! I designed that form! Nobody's ever... Give me my quill!`); anim.quill = 1; await wait(1100); anim.quill = 0; await D(`d: Bother. I can't hold it still. My hands have been cold since Brumaris. And the ink's gone solid.
