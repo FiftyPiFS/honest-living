@@ -46,15 +46,7 @@ const forget = () => {
   hover = last = null;
   line();
 };
-const spots = () =>
-  ROOMS[G.room].spots.filter(
-    s =>
-      (!s[7] || s[7]()) &&
-      !(/sleeper|heap/.test(s[0]) && G.f.wet) &&
-      !(s[0] === 'whale' && !G.f.whale) &&
-      !(s[0] === 'woolfloor' && !G.f.woolfloor) &&
-      !(s[0] === 'cat' && G.f.skim && G.f.crab),
-  );
+const spots = () => ROOMS[G.room].spots.filter(s => !s[7] || s[7]());
 // tapping the sign for a way out is the same as tapping the way out. A room lists where its signs are in the picture: [hotspot, x, y, w, h, when?]
 const signAt = (room, x, y) =>
   (room.signs || []).find(

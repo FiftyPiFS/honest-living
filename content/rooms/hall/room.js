@@ -1,8 +1,19 @@
 /* The Office of Days */
+import { Cast } from '../../../src/art/cast.js';
+import { X, Y } from '../../../src/engine/distance.js';
 import { ctx } from '../../../src/engine/dom.js';
+import { T } from '../../../src/engine/draw.js';
 import { F, chapter, view } from '../../../src/engine/state.js';
 
 const inHall = () => chapter() === 4;
+function far(dt) {
+  for (let i = 0; i < 4; i++) {
+    const k = (T * (0.1 + i * 0.02) + i * 0.27) % 1,
+      y = [132, 160, 190][i % 3];
+    Cast.oval(ctx, X(200 + 1500 * k), Y(y), 13 * view.s, 9 * view.s, '#e8c25a', 3 * view.s);
+  }
+}
+
 const room_hall = {
   name: 'The Office of Days',
   w: 2100,
@@ -41,6 +52,7 @@ const room_hall = {
     ['asign4', 'sign', 760, 600, 165, 100, [860, 870]],
     ['hexit', 'way out', 0, 400, 130, 420, [170, 880]],
   ],
+  far,
 };
 
 function board() {

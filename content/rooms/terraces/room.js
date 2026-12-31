@@ -1,5 +1,80 @@
 /* The Upper Terraces */
-import { F } from '../../../src/engine/state.js';
+import { Cast, INK } from '../../../src/art/cast.js';
+import { HULL, X, Y, flock, lane, puff, skiff } from '../../../src/engine/distance.js';
+import { ctx } from '../../../src/engine/dom.js';
+import { T } from '../../../src/engine/draw.js';
+import { F, G, view } from '../../../src/engine/state.js';
+
+const tramcar = (x, y, s, col = '#3f6a52') => {
+  ctx.save();
+  ctx.translate(X(x), Y(y));
+  ctx.scale(view.s * s, view.s * s);
+  Cast.poly(
+    ctx,
+    [
+      [-190, 0],
+      [190, 0],
+      [190, -190],
+      [-190, -190],
+    ],
+    col,
+    8,
+  );
+  Cast.poly(
+    ctx,
+    [
+      [-204, -190],
+      [204, -190],
+      [176, -216],
+      [-176, -216],
+    ],
+    '#e8d8b0',
+    7,
+  );
+  Cast.line(
+    ctx,
+    [
+      [-186, -62],
+      [186, -62],
+    ],
+    9,
+    '#e8c25a',
+  );
+  for (let i = 0; i < 6; i++) {
+    ctx.fillStyle = '#ffd68a';
+    ctx.fillRect(-172 + i * 58, -170, 46, 84);
+    ctx.strokeStyle = INK;
+    ctx.lineWidth = 5;
+    ctx.strokeRect(-172 + i * 58, -170, 46, 84);
+  }
+  Cast.line(
+    ctx,
+    [
+      [0, -216],
+      [26, -330],
+    ],
+    6,
+  );
+  for (const q of [-120, 120]) Cast.oval(ctx, q, 4, 24, 24, '#3a3444', 7);
+  ctx.fillStyle = '#efe0b8';
+  ctx.font = '700 44px "Chelsea Market"';
+  ctx.textAlign = 'center';
+  ctx.fillText('4', 0, -20);
+  ctx.restore();
+};
+
+function far(dt) {
+  flock(lane(30, 600), 180, 6, 0.7, '#6a3f70');
+  skiff(lane(8, 900), 300, 0.3, 1, 0.7, HULL[1]);
+  skiff(lane(-6, 200), 350, 0.22, -1, 0.6, HULL[2]);
+  for (const [x, y] of [
+    [820, 540],
+    [1010, 560],
+    [1330, 545],
+  ])
+    puff(x, y, '#e8c4cc', 4, 60, 0.7);
+  if (G.f.tram) tramcar(960 + (Math.sin(T * 0.05) > 0.985 ? 0 : 0), 806, 0.86);
+}
 
 const room_terraces = {
   name: 'The Upper Terraces',
@@ -64,6 +139,7 @@ const room_terraces = {
     ['odoor', 'Office of Days', 1470, 150, 560, 650, [1800, 860]],
     ['tview', 'view', 700, 200, 760, 460, [1050, 870]],
   ],
+  far,
 };
 
 export { room_terraces };

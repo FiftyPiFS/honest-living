@@ -53,7 +53,8 @@ export async function driver() {
       ['state', 'draw', 'game', 'speech'].map(f => load(`src/engine/${f}`)),
     ); // state.G, draw.T and so on are read afresh each time, because they change
   const { actor, anim, chapter, has, view } = state,
-    { LIFE, CROWD } = await load('src/engine/life'),
+    { LIFE } = await load('src/engine/life'),
+    { CROWD } = await load('content/passers-by'),
     input = await load('src/engine/input'),
     { spots, at } = input,
     { cv } = await load('src/engine/dom'),

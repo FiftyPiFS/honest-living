@@ -18,8 +18,9 @@ A five-chapter point-and-click adventure game in plain JavaScript, drawn on one 
 | `content/rooms/<room>/` | `room.js` (art, walk limits, people, hotspots, any drawing special to that room), its pictures, and `<room>.scene`: what's true of it in every chapter |
 | `content/chapters/<n-name>/` | A `.scene` file for each room the chapter uses, `shared.scene` (anywhere in the chapter), `todo.scene` (to-do list and hints), `chapter.js` (title, and what's true when it starts), `setpieces.js` (JavaScript the scenes call) |
 | `content/items.js`, `content/people.js` | Every item with its description and ledger entry; every speaker with their colour and voice |
+| `content/passers-by.js` | Everybody else in the city: who is out in each room, and what they say |
 | `content/refusals.js` | What Tobin says when nothing is written |
-| `src/engine/` | `state` (the save), `draw`, `move`, `speech`, `bag`, `input`, `sound`, `life` (passers-by), `pointer`, `game` (start-up, saves) |
+| `src/engine/` | `state` (the save), `draw`, `move`, `speech`, `bag`, `input`, `sound`, `life` (passers-by), `distance` (tools for drawing what's far away), `squalor` (rats, flies and drips), `pointer`, `game` (start-up, saves) |
 | `src/script/` | `scene.js` reads scene files, `run.js` acts them out |
 | `src/art/` | Character and item drawings |
 | `index.html`, `styles/landing.css`, `src/landing.js` | The front page |
@@ -36,6 +37,7 @@ These are JavaScript modules. Another module can read an exported `let` such as 
 
 - `ROOMS[id]`: art, walk limits, `npcs`, `spots`. A spot is `[id, label, x, y, w, h, [walkX, walkY], when?]`. The first match under the pointer wins.
 - **Every way out needs something in the picture that shows it's there**: a door, a ladder, a gangplank or a sign. If the art has nothing, build a sign into the background (see "Adding a sign" in `tools/backgrounds/README.md`), made the way whoever put it up there would have made it. If it falls outside the hotspot, list where it is in the room's `signs` as `[hotspot, x, y, w, h, when?]`, so tapping it works. A way out can be hidden only if the player can do something to find it.
+- Anything special to one room goes in its `room.js`, not in the engine. `content/rooms/index.js` lists what a room can have, such as `far(dt)` for the view and `fill(add)` for the people in it. A hotspot that comes and goes says so with its own `when`.
 - Scenery that comes and goes with the story is a see-through picture in the room's `props`, such as the harbour's tram stop. With `at: [x, y]` it is a small picture whose corner goes there, like the open vault. Props fade when they change (`quick` ones don't), and `back` ones are drawn behind the people at the back. "Things that change" in `tools/backgrounds/README.md` says how to make one.
 - **What the script says happens has to be seen to happen.** If a line says something was taken, opened, lit or moved, the picture should show it, and still show it when he comes back.
 - `actor.tool` puts an item in Tobin's hand while he is reaching. It is cleared when the scene ends.

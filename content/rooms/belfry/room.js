@@ -1,9 +1,40 @@
 /* The Belfry */
 import { Cast } from '../../../src/art/cast.js';
+import { HULL, X, Y, flock, lane, skiff } from '../../../src/engine/distance.js';
 import { calm, ctx } from '../../../src/engine/dom.js';
-import { T, piece } from '../../../src/engine/draw.js';
+import { T, glow, piece } from '../../../src/engine/draw.js';
 import { npc, tween } from '../../../src/engine/move.js';
 import { F, G, anim, view } from '../../../src/engine/state.js';
+
+function far(dt) {
+  for (const [x, y, o] of [
+    [616, 598, 0],
+    [1382, 598, 2.2],
+  ]) {
+    const a = T * 0.5 + o,
+      w = Math.cos(a),
+      f = Math.max(0, Math.sin(a)),
+      M = 620 * Math.abs(w) + 30;
+    ctx.save();
+    ctx.globalCompositeOperation = 'lighter';
+    const g = ctx.createLinearGradient(X(x), 0, X(x + Math.sign(w) * M), 0);
+    g.addColorStop(0, 'rgba(255,236,180,.30)');
+    g.addColorStop(1, 'rgba(255,236,180,0)');
+    ctx.fillStyle = g;
+    ctx.beginPath();
+    ctx.moveTo(X(x), Y(y - 3));
+    ctx.lineTo(X(x + Math.sign(w) * M), Y(y - 26));
+    ctx.lineTo(X(x + Math.sign(w) * M), Y(y + 18));
+    ctx.lineTo(X(x), Y(y + 3));
+    ctx.fill();
+    ctx.restore();
+    glow(x, y, 26 + 60 * f ** 6, 'rgba(255,236,186,.8)', 0.4 + 0.2 * f);
+  }
+  skiff(lane(9, 300), 560, 0.16, 1, 0.7, HULL[1]);
+  skiff(lane(-7, 1200), 585, 0.13, -1, 0.7, HULL[2]);
+  skiff(lane(6, 1900), 540, 0.11, 1, 0.6, HULL[0]);
+  flock(lane(24, 100), 330, 5, 0.6, '#8f96d0');
+}
 
 const room_belfry = {
   name: 'The Belfry',
@@ -36,6 +67,7 @@ const room_belfry = {
     ['hatch', 'hatch', 100, 620, 210, 220, [330, 890]],
     ['bview', 'all of Solgram', 250, 150, 1550, 480, [900, 880]],
   ],
+  far,
 };
 
 // the bell hangs from PIVOT. While anim.ring is on it swings, its clapper a little behind it, and its rope goes up and down
