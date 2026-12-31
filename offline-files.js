@@ -1,6 +1,6 @@
 // Written by tools/offline/list.js. Don't edit it by hand.
 self.OFFLINE = {
- "version": "12f1a57dc83e",
+ "version": "5dcf8fce01ba",
  "files": {
   "art/belfry.webp": "8c2e77ac2afd",
   "art/cat.webp": "ed1e8f874594",
@@ -209,7 +209,7 @@ self.OFFLINE = {
   "fonts/chelsea.woff2": "11934fe7c7bb",
   "index.html": "70d7b21b07dd",
   "manifest.webmanifest": "4a5a109441b2",
-  "play.html": "d7313591765b",
+  "play.html": "86323919c502",
   "src/art/cast-family.js": "9c3934185719",
   "src/art/cast-harbour.js": "573c04a4cafa",
   "src/art/cast-journey.js": "806ffe6cef99",
@@ -217,10 +217,11 @@ self.OFFLINE = {
   "src/art/crowd.js": "98b400117b04",
   "src/engine/bag.js": "3adaaa5ff16e",
   "src/engine/dom.js": "f8a7814860ed",
-  "src/engine/draw.js": "b811b1c987e7",
-  "src/engine/game.js": "7defdc3f5079",
+  "src/engine/draw.js": "7412a6bb44dd",
+  "src/engine/game.js": "f7c4c5086cec",
   "src/engine/input.js": "fd1a6e809406",
   "src/engine/life.js": "811c5b248335",
+  "src/engine/loading.js": "a4595ca2621b",
   "src/engine/menu.js": "f862d8c9f411",
   "src/engine/move.js": "6164249bf4f8",
   "src/engine/pointer.js": "94e114339652",
@@ -233,7 +234,7 @@ self.OFFLINE = {
   "src/offline.js": "e9454a190c2a",
   "src/script/run.js": "eaa95ca94912",
   "src/script/scene.js": "eceb1c5e488c",
-  "styles/game.css": "882cf74d0971",
+  "styles/game.css": "14753e66813b",
   "styles/landing.css": "20c67e1742f5"
  }
 };
