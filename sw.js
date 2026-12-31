@@ -7,8 +7,10 @@ const print = async b => [...new Uint8Array(await crypto.subtle.digest('SHA-256'
 
 async function fetchOne(cache, f) {
   if (await cache.match(kept(f))) return; const had = await caches.match(kept(f)); if (had) return cache.put(kept(f), had); // unchanged since the last version
-  const r = await fetch(kept(f), { cache: 'no-cache' }); if (!r.ok) throw Error(`${f}: ${r.status}`);
-  const body = await r.arrayBuffer(); if (await print(body) !== files[f]) throw Error(`${f} isn't the version in the list`); // a site that's still being published. The browser tries again later
+  // the page has often just downloaded it, so try the browser's own copy first. If that's an old one, ask the site
+  const get = async (at, cache) => { const r = await fetch(at, { cache }); if (!r.ok) throw Error(`${f}: ${r.status}`); const body = await r.arrayBuffer(); return await print(body) === files[f] && [r, body]; };
+  const got = await get(base + f, 'force-cache').catch(() => null) || await get(kept(f), 'no-cache'); if (!got) throw Error(`${f} isn't the version in the list`); // a site that's still being published. The browser tries again later
+  const [r, body] = got;
   await cache.put(kept(f), new Response(body, { headers: { 'content-type': r.headers.get('content-type') || 'application/octet-stream' } }));
 }
 self.addEventListener('install', e => e.waitUntil((async () => {

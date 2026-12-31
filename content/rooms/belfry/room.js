@@ -5,7 +5,7 @@ import { T, piece } from '../../../src/engine/draw.js';
 import { npc, tween } from '../../../src/engine/move.js';
 import { F, G, anim, view } from '../../../src/engine/state.js';
 
-const room_belfry = { name: 'The Belfry', w: 2100, bg: 'belfry.webp', mid: 'belfry_mid.webp', fg: 'belfry_fg.webp', y0: 830, y1: 1000, x0: 150, x1: 1960, tint: ['rgba(190,200,255,.12)', 'rgba(24,22,84,.44)'], rim: '#ffd89a', tune: 'rock', glows: [[420, 485, 110], [1690, 500, 110]],
+const room_belfry = { name: 'The Belfry', w: 2100, bg: 'belfry.webp', mid: 'belfry_mid.webp', y0: 830, y1: 1000, x0: 150, x1: 1960, tint: ['rgba(190,200,255,.12)', 'rgba(24,22,84,.44)'], rim: '#ffd89a', tune: 'rock', glows: [[420, 485, 110], [1690, 500, 110]],
   npcs: [{ who: 'holm', x: 330, y: 880, s: .9, h: 370, when: () => F().holmup, pose: () => ({ nopen: 1 }) }], extra: ['belfry_nobell.webp', 'belfry_bell.webp', 'belfry_clapper.webp', 'belfry_rope.webp'], after: () => { bell(); cosyOn(); },
   spots: [['bell5', 'the last bell', 880, 230, 340, 360, [1050, 880]], ['rope5', 'bell rope', 1240, 440, 100, 330, [1230, 880]], ['bsign', 'sign', 1400, 550, 190, 230, [1480, 880]], ['bchair', "bell-ringer's chair", 1690, 590, 170, 200, [1680, 880]], ['btable', 'table', 1870, 620, 140, 160, [1860, 880]], ['hatch', 'hatch', 100, 620, 210, 220, [330, 890]], ['bview', 'all of Solgram', 250, 150, 1550, 480, [900, 880]]] };
 

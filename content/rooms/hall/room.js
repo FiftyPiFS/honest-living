@@ -3,7 +3,7 @@ import { ctx } from '../../../src/engine/dom.js';
 import { F, chapter, view } from '../../../src/engine/state.js';
 
 const inHall = () => chapter() === 4;
-const room_hall = { name: 'The Office of Days', w: 2100, bg: 'hall.webp', mid: 'hall_mid.webp', fg: 'hall_fg.webp', y0: 825, y1: 1000, x0: 120, x1: 1960, tint: ['rgba(230,225,255,.12)', 'rgba(40,34,80,.34)'], rim: '#fff0d0', tune: 'end', glows: [[160, 470, 80], [1620, 470, 80]],
+const room_hall = { name: 'The Office of Days', w: 2100, bg: 'hall.webp', mid: 'hall_mid.webp', y0: 825, y1: 1000, x0: 120, x1: 1960, tint: ['rgba(230,225,255,.12)', 'rgba(40,34,80,.34)'], rim: '#fff0d0', tune: 'end', glows: [[160, 470, 80], [1620, 470, 80]],
   npcs: [{ who: 'pym', x: 350, y: 800, s: 0.69, h: 350, back: 1, when: () => !F().quiet, pose: () => ({}) }, { who: 'vane', x: 1737, y: 800, s: 0.69, h: 390, back: 1, when: () => !F().quiet, pose: () => ({}) }, { who: 'gran', x: 1215, y: 880, s: .86, h: 335, when: inHall, pose: () => ({}) }, { who: 'maddock', x: 1350, y: 892, s: .9, h: 372, when: inHall, pose: () => ({ coat: 1, hat: 1 }) }, { who: 'fen', x: 1480, y: 880, s: .86, h: 372, when: inHall, pose: () => ({}) }],
   props: [{ im: 'hall_vaultopen.webp', at: [860, 540], when: () => F().vaulted }],
   after: () => board(),

@@ -5,7 +5,7 @@ import { T, glow } from '../../../src/engine/draw.js';
 import { F, G, anim, chapter, img, view } from '../../../src/engine/state.js';
 
 const inHall = () => chapter() === 4;
-const room_clocks = { name: 'The Works', w: 2100, bg: 'clocks.webp', mid: 'clocks_mid.webp', fg: 'clocks_fg.webp', y0: 830, y1: 1000, x0: 120, x1: 1960, tint: ['rgba(255,210,150,.12)', 'rgba(40,24,60,.42)'], rim: '#ffc870', tune: 'train', glows: [[320, 470, 110], [1350, 470, 110], [2020, 470, 110], [1050, 620, 150]],
+const room_clocks = { name: 'The Works', w: 2100, bg: 'clocks.webp', mid: 'clocks_mid.webp', y0: 830, y1: 1000, x0: 120, x1: 1960, tint: ['rgba(255,210,150,.12)', 'rgba(40,24,60,.42)'], rim: '#ffc870', tune: 'train', glows: [[320, 470, 110], [1350, 470, 110], [2020, 470, 110], [1050, 620, 150]],
   npcs: [{ who: 'gran', x: 1230, y: 886, s: .86, h: 335, when: inHall, pose: () => ({}) }, { who: 'maddock', x: 420, y: 892, s: .9, h: 350, when: inHall, pose: () => ({ coat: 1, cheer: F().lifted && chapter() === 4 && !F().holmin ? 1 : 0 }) }, { who: 'fen', x: 1660, y: 880, s: .86, h: 372, when: inHall, pose: () => ({}) }, { who: 'holm', x: 1980, y: 880, s: .9, h: 370, when: () => F().holmin && !F().ch5, pose: () => ({ nopen: F().penpicked }) }],
   props: [...[1, 2, 3, 4, 5, 6].map(n => ({ im: `clocks_cage${n}.webp`, at: [560, 200], quick: 1, when: () => (anim.cage ?? (F().caged ? 6 : 0)) === n })), { im: 'clocks_gold.webp', at: [860, 440], when: () => F().wrote }],
   extra: [0, 1, 2, 3, 4, 5, 6, 7].map(i => `gear${i}.webp`), under: () => gearwork(), after: () => { moonface(); if (F().wrote) glow(1050, 610, 190, 'rgba(255,200,80,.6)', .5 + .08 * Math.sin(T * 3)); },
