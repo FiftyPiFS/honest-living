@@ -16,6 +16,16 @@ window.claude?.hot?.snapshot?.(() => ({ G, started }));
 function mend() {
   const f = G.f; if (f.ch3 && !f.ch5 && !has('order')) { G.inv.push('order'); const l = G.led.find(q => q[0] === 'gap'); if (l) l[1] = 0; }
   if (f.ch5 && f.cosyoff && f.muffled) { f.muffled = 0; if (!has('cosy') && G.led.some(l => l[0] === 'cosy' && !l[1])) G.inv.push('cosy'); }
+  // turning the sluice a second time used to empty his bag. This is everything he must be holding, going by what has happened since chapter two
+  if (!f.ch3) return; const owed = i => G.led.some(l => l[0] === i && !l[1]);
+  const held = {
+    badge: f.badge, thimble: owed('thimble'), spoon: owed('spoon'), parrot: owed('parrot'), trambell: owed('trambell'), coat: f.coat && !f.coatback,
+    pawn: f.bellask && !G.led.some(l => l[0] === 'trambell'), release: f.form12 && !f.freed && !has('signedrelease'), tophat: f.hatted && !f.inspector,
+    ...Object.fromEntries(['gran', 'maddock', 'fen', 'evidence'].map(i => [i, f.ch4 && !f.ch5])),
+    ...Object.fromEntries(['quill', 'hands', 'tiara', 'asterisk', 'trumpet', 'jailkeys'].map(i => [i, f.ch5 && owed(i)])),
+    cosy: owed('cosy') && !f.muffled, bunbag: f.starback && !f.crabout
+  };
+  for (const i in held) if (held[i] && !has(i)) G.inv.push(i);
 }
 const mark = () => Object.values(ROOMS).flatMap(r => (r.npcs || []).map(n => [n, { walk: 0, phase: 0, flip: undefined, ...n }])); // where everybody stands before anything has happened
 async function begin(how) {
@@ -42,4 +52,4 @@ function boot() {
   });
 }
 
-export { boot, started, toTitle };
+export { boot, mend, started, toTitle };

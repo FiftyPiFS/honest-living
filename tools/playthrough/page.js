@@ -55,7 +55,8 @@ export async function driver() {
     else if (m = /^(\w+) on (\w+)$/.exec(what)) { if (!spotRule(m[2], 'use', m[1])) throw Error('the game has no such action'); hold(m[1]); click(m[2]); }
     else if (m = /^(look|talk|take|use) (\w+)$/.exec(what)) { el(`#verbs [data-v=${m[1]}]`).click(); click(m[2]); }
     else throw Error('cannot read this step');
-    await settle(); if (problem) throw Error(problem); if (picks.length) throw Error(`never offered: ${picks}`);
+    await settle(); { const had = [...state.G.inv]; game.mend(); const extra = state.G.inv.filter(i => !had.includes(i)); if (extra.length) throw Error(`repairing a healthy save handed over ${extra}`); }
+    if (problem) throw Error(problem); if (picks.length) throw Error(`never offered: ${picks}`);
   }
   window.play = {
     async start(button) { el(button).click(); for (let i = 0; !game.started && i < 4000; i++) await realSleep(2); await settle(); },
