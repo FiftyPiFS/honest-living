@@ -23,8 +23,11 @@ const stuck = () => asking ||= new Promise(r => {
   if (box.hidden) show(); box.classList.add('stuck'); words.textContent = "Some of the game didn't arrive. Check your connection."; again.hidden = false; again.focus();
   again.onclick = () => { asking = null; box.classList.remove('stuck'); words.textContent = usual; again.hidden = true; r(); };
 });
+// a request on a phone can be dropped without a word, so each try has a limit: 20 seconds, then 40, then a minute
+const limit = n => new Promise((r, no) => { if (AbortSignal.timeout) AbortSignal.timeout(Math.min(n, 3) * 20000).addEventListener('abort', () => no(Error('no answer'))); });
 // asks three times before giving up, and then again whenever the player says so
-async function insist(get) { for (let n = 1; ; n++) try { return await get(); } catch (e) { await (n % 3 ? pause(600) : stuck()); } }
-const picture = (src, made = () => {}) => insist(() => new Promise((r, no) => { const i = new Image(); made(i); i.onload = () => r(i); i.onerror = no; i.src = src; }));
+async function insist(get) { for (let n = 1; ; n++) try { return await Promise.race([get(), limit(n)]); } catch (e) { await (n % 3 ? pause(600) : stuck()); } }
+// a browser answers a second request for the same address with the first one, even if that will never finish, so after one of those the address has to change
+function picture(src, made = () => {}) { let n = 0, silent = false; return insist(() => new Promise((r, no) => { if (silent) n++; silent = true; const i = new Image(); made(i); i.onload = () => r(i); i.onerror = e => { silent = false; no(e); }; i.src = n ? `${src}?try=${n}` : src; })); }
 
 export { during, insist, picture, progress, ready };

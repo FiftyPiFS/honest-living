@@ -81,6 +81,8 @@ const SCENES = {
 const STOPS = { market: [['pel', 1150, 842, -1, 6], ['tull', 1800, 850, 1, 2], ['tull', 2060, 850, -1, 1], ['quibb', 860, 846, -1, 1.6]], falls: [['marl', 860, 850, -1, 2]], harbour: [['keel', 880, 850, -1, 2]], ship: [['teal', 850, 850, -1, 1]], train: [['rime', 1580, 852, 1, 1]] };
 
 const LIFE = (() => {
+  // phones allow only so much memory for canvases and are slow to take it back, so hand it back at once
+  const drop = old => { for (const c of old) if (c) c.width = c.height = 0; };
   let folk = [], tiny = [], room = '', clock = 0, last = -9, nextBark = 3, scene = null, chat = null, crowded = false, nextExpress = 9, xp = null, lastHead, star = 4, st = null;
   const pick = a => a[Math.random() * a.length | 0], rnd = (a, b) => a + Math.random() * (b - a), bag = {};
   const deal = (k, a) => { if (!bag[k]?.length) bag[k] = a.map((x, i) => [Math.random(), i]).sort((p, q) => p[0] - q[0]).map(q => q[1]); return a[bag[k].pop()]; }; // no repeats until the pack runs out
@@ -102,7 +104,7 @@ const LIFE = (() => {
     for (let i = 0; i < 30; i++) tiny.push({ L: Cast.look(pick(['lady', 'toff', 'toff', 'clerk', 'parent', 'matron'])), x: rnd(140, 1950), y: 152, s: .25, v: 0, dir: Math.random() < .5 ? 1 : -1, fan: 1, phase: Math.random() * 6 });
   }
   function reset() {
-    room = G.room; folk = []; tiny = []; scene = chat = xp = null; crowded = false; nextBark = 2.5; clock = last = 0; nextExpress = 7; const C = CROWD[room]; if (!C) return; const n = calm ? Math.min(1, C.max) : Math.ceil(C.max * .7); for (let i = 0; i < n; i++) spawn(true);
+    room = G.room; for (const w of folk) drop(Object.values(w.c || {})); forget(); folk = []; tiny = []; scene = chat = xp = null; crowded = false; nextBark = 2.5; clock = last = 0; nextExpress = 7; const C = CROWD[room]; if (!C) return; const n = calm ? Math.min(1, C.max) : Math.ceil(C.max * .7); for (let i = 0; i < n; i++) spawn(true);
     const small = (n, f) => { if (!calm) for (let i = 0; i < n; i++) tiny.push({ phase: Math.random() * 6, dir: Math.random() < .5 ? 1 : -1, ...f(i) }); };
     if (room === 'market') small(15, i => ({ L: Cast.look(pick(['matron', 'matron', 'oldboy', 'urchin', 'ragpicker', 'tough', 'lookout', 'parent']), 1), x: rnd(1030, 1530), y: [566, 448, 319][i % 3], s: .245, v: i % 5 === 0 ? 0 : rnd(16, 34), a: 1015, b: 1548, haze: 'rgba(44,98,102,.42)' }));
     if (room === 'falls') small(G.f.back ? 13 : 9, i => ({ L: Cast.look(pick(['toff', 'lady', 'lady', 'clerk', 'clerk', 'matron'])), x: rnd(150, 1950), y: 152, s: .25, v: rnd(20, 44), a: 100, b: 2000, haze: G.f.back ? 'rgba(150,80,110,.34)' : 'rgba(24,40,92,.55)' }));
@@ -143,7 +145,7 @@ const LIFE = (() => {
       if (w.fan && w.met && d > 400) w.met = 0;
       if (!w.L.hollow && !quiet() && !w.bumped && !w.fan && w.walk && !w.stair && d < 34 && Math.abs(w.y - actor.y) < 30) { w.bumped = 1; actor.jolt = 1; actor.joltDir = w.dir; sfx('step'); if (T > (w.until || 0)) { nextBark = T + 3; bark(w, pick(w.L.calm ? ["Sorry, child.", "My fault."] : /ladder|pipe/.test(w.L.kind) ? ["Mind your... ah.", "That'll be your head, then."] : ["Oof. MIND OUT.", "Do you MIND?", "Walk much?", "Excuse YOU."])); } }
     }
-    folk = folk.filter(w => w.fan || w.stair > 0 || w === chat || (w.x > -260 && w.x < W + 260));
+    folk = folk.filter(w => w.fan || w.stair > 0 || w === chat || (w.x > -260 && w.x < W + 260) || drop(Object.values(w.c || {})));
     if (scene && !busy && T > scene.at) { const l = scene.s[scene.i++]; if (!l || !folk.includes(scene.w)) scene = null; else { const len = 1.7 + l[1].length * .05; if (l[0] === 'x') bark(scene.w, l[1]); else { const h = headOf(l[0]); st = { x: h[0], y: h[1], text: l[1], until: T + len, who: l[0] }; if (seen(h[0], 0)) murmur(190, l[1]); } scene.at = T + len; } }
     for (const w of folk) { // step aside, visually, for whoever is talking
       const h = busy && w !== chat ? [actor.x, speaking && speaking !== 'tobin' ? headOf(speaking)[0] : lastHead] : null, hide = h && h.some(x => x !== undefined && Math.abs(w.x - x) < 135) && w.y > 826; w.fade = Math.max(0, Math.min(1, (w.fade ?? 1) + (hide ? -dt * 5 : dt * 3))); }
@@ -156,7 +158,7 @@ const LIFE = (() => {
   // a walker is painted once for each of twelve steps, then stamped: a crowd costs about as much as a few pictures
   function stamp(w, y, p, flip) {
     const s = size(w), live = w.stair > 0 || p.mouth > 0, o = { flip, bw: { ladder: 620, pipe: 620, sack: 380, saw: 400, goose: 300, cudgel: 360, parasol: 330 }[w.L.prop] || 290, bh: /child|parasol/.test(w.L.prop) ? 530 : 440, sh: 74 }; if (live) return sprite(Cast.person, p, w.x, y, s, o);
-    const K = view.s + G.room + (litA > .5 ? Math.sign(1310 - w.x) : 0); if (w.ck !== K) { w.ck = K; w.c = {}; } const hop = p.hop ? Math.abs(Math.sin(T * 7 + w.L.seed)) * 20 * s : 0, n = p.walk ? (((p.phase / 6.2832) % 1 + 1) % 1 * 12 | 0) : p.cheer ? 13 + (T * 6 + w.L.seed & 1) : 12, key = n + (flip ? 'f' : '') + (p.clutch ? 'c' : '') + (p.side ? 's' : '') + (p.tongue ? 't' : '') + (n > 11 && p.blink ? 'b' : '');
+    const K = view.s + G.room + (litA > .5 ? Math.sign(1310 - w.x) : 0); if (w.ck !== K) { w.ck = K; drop(Object.values(w.c || {})); w.c = {}; } const hop = p.hop ? Math.abs(Math.sin(T * 7 + w.L.seed)) * 20 * s : 0, n = p.walk ? (((p.phase / 6.2832) % 1 + 1) % 1 * 12 | 0) : p.cheer ? 13 + (T * 6 + w.L.seed & 1) : 12, key = n + (flip ? 'f' : '') + (p.clutch ? 'c' : '') + (p.side ? 's' : '') + (p.tongue ? 't' : '') + (n > 11 && p.blink ? 'b' : '');
     const c = w.c[key] = w.c[key] || sprite(Cast.person, { ...p, t: n > 12 ? n * .5 : 1, hop: 0, blink: n > 11 && p.blink, phase: (n + .5) / 12 * 6.2832 }, w.x, y, s, { ...o, bake: 1 }); if (!c) return;
     const px = X(w.x), py = Y(y), R = 74 * view.s * s, breathe = n === 12 ? 1 + Math.sin(T * 1.9 + w.L.seed) * .005 : 1; ctx.save(); ctx.translate(px, py); ctx.scale(1, .22); ctx.fillStyle = 'rgba(8,4,16,.34)'; ctx.beginPath(); ctx.arc(0, 0, R * .72, 0, 7); ctx.fill(); ctx.restore(); ctx.drawImage(c, px - c.width / 2, py - c.oy * breathe - hop * view.s, c.width, c.height * breathe);
   }
@@ -189,10 +191,10 @@ const LIFE = (() => {
   }
 
   // ---- far away
-  const cache = new Map(); let cs = 0;
+  const cache = new Map(), forget = () => { drop(cache.values()); cache.clear(); }; let cs = 0;
   function small(w, y) { // distant folk are drawn once per step of their walk, then stamped
-    const K = w.s * view.s; if (cs !== view.s) { cache.clear(); cs = view.s; } if (!seen(w.x, 60)) return; const n = w.fan ? 6 + (Math.sin(T * .7 + w.x) > -.2 ? T * 7 + w.x & 1 : 2) : w.v && !w.idle ? (w.phase / (Math.PI * 2) * 6 | 0) % 6 : 8, key = w.L.seed + '|' + n; let c = cache.get(key);
-    if (!c) { if (cache.size > 420) cache.clear(); c = document.createElement('canvas'); c.width = Math.ceil(380 * K); c.height = Math.ceil(500 * K); const k = c.getContext('2d'); k.setTransform(K, 0, 0, K, c.width / 2, c.height - 14 * K); Cast.person(k, { L: w.L, t: n, walk: n < 6 ? 1 : 0, phase: n / 6 * Math.PI * 2, mouth: 0, cheer: n === 6 || n === 7 }); k.setTransform(1, 0, 0, 1, 0, 0); k.globalCompositeOperation = 'source-atop'; k.fillStyle = w.haze || 'rgba(150,80,110,.28)'; k.fillRect(0, 0, c.width, c.height); cache.set(key, c); }
+    const K = w.s * view.s; if (cs !== view.s) { forget(); cs = view.s; } if (!seen(w.x, 60)) return; const n = w.fan ? 6 + (Math.sin(T * .7 + w.x) > -.2 ? T * 7 + w.x & 1 : 2) : w.v && !w.idle ? (w.phase / (Math.PI * 2) * 6 | 0) % 6 : 8, key = w.L.seed + '|' + n; let c = cache.get(key);
+    if (!c) { if (cache.size > 420) forget(); c = document.createElement('canvas'); c.width = Math.ceil(380 * K); c.height = Math.ceil(500 * K); const k = c.getContext('2d'); if (!k) return; k.setTransform(K, 0, 0, K, c.width / 2, c.height - 14 * K); Cast.person(k, { L: w.L, t: n, walk: n < 6 ? 1 : 0, phase: n / 6 * Math.PI * 2, mouth: 0, cheer: n === 6 || n === 7 }); k.setTransform(1, 0, 0, 1, 0, 0); k.globalCompositeOperation = 'source-atop'; k.fillStyle = w.haze || 'rgba(150,80,110,.28)'; k.fillRect(0, 0, c.width, c.height); cache.set(key, c); }
     const hop = w.fan ? Math.abs(Math.sin(T * 6 + w.phase)) * 9 : 0; ctx.save(); ctx.translate(X(w.x), Y(y - hop)); if (w.dir < 0) ctx.scale(-1, 1); ctx.drawImage(c, -c.width / 2, -c.height + 14 * K); ctx.restore();
   }
   function crowdsFar(dt) { for (const w of tiny) { if (w.gull) continue; if (w.v && !w.fan) { if (w.idle > 0) w.idle -= dt; else { w.x += w.dir * w.v * dt; w.phase += w.v * dt * .12; if (Math.random() < dt * .06) w.idle = rnd(1.5, 5); } if (w.x > w.b) w.dir = -1; if (w.x < w.a) w.dir = 1; } small(w, w.y); } }
