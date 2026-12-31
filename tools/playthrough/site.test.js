@@ -42,6 +42,22 @@ test('every picture and icon the pages and the manifest mention is there', async
   for (const i of [...man.icons, ...man.screenshots]) { const b = await readFile(resolve(root, i.src)); if (i.type === 'image/png') assert.equal(`${b.readUInt32BE(16)}x${b.readUInt32BE(20)}`, i.sizes, i.src); }
 });
 
+test('the picture carries on after a bad moment', async t => { // it used to stop for good, though people could still be talked to
+  const s = await site(), p = await open(t, s.url + 'play.html'); await ready(p); await play(p);
+  const moving = async why => { const now = () => p.evaluate(() => import('/src/engine/draw.js').then(m => m.T)), was = await now(); await p.waitForTimeout(300); assert.ok(await now() > was, why); };
+  await p.evaluate(() => new Promise(r => { const q = document.querySelector('#stage'); q.style.display = 'none'; setTimeout(() => { q.style.display = ''; r(); }, 200); })); await moving('after the page had no size');
+  await p.evaluate(() => new Promise(r => { const P = HTMLCanvasElement.prototype, was = P.getContext; P.getContext = () => null; import('/src/engine/draw.js').then(async m => { await m.load('cistern'); (await import('/src/engine/state.js')).G.room = 'cistern'; setTimeout(() => { P.getContext = was; r(); }, 300); }); })); await moving('after there was no memory for a canvas');
+  assert.deepEqual(p.errors, []);
+  await p.evaluate(() => { const P = CanvasRenderingContext2D.prototype, was = P.drawImage; P.drawImage = () => { P.drawImage = was; throw Error('one bad frame'); }; }); await moving('after a frame that failed'); assert.deepEqual(p.errors, ['one bad frame']);
+});
+
+test('a room change survives a picture that never answers and a sound that fails', { timeout: 60000 }, async t => {
+  const s = await site(), p = await open(t, s.url + 'play.html'); await ready(p); await play(p); let asked = 0; await p.route('**/hock.webp', () => { asked++; });
+  await p.evaluate(() => { for (const k of ['createOscillator', 'createGain', 'createBufferSource']) BaseAudioContext.prototype[k] = () => { throw Error('no sound'); }; import('/src/engine/move.js').then(m => m.enter('hock', 900, 900)); });
+  const there = () => p.evaluate(() => import('/src/engine/state.js').then(m => m.G.room === 'hock' && !document.querySelector('#fade').classList.contains('on')));
+  for (let i = 0; i < 80 && !await there(); i++) await p.waitForTimeout(500); assert.ok(await there()); assert.equal(asked, 1);
+});
+
 test('every room can be drawn with less movement', async t => { // it used to go black in rooms that nobody walks through
   const s = await site(), p = await open(t, s.url + 'play.html', { reducedMotion: 'reduce' }); await ready(p); await play(p);
   await p.evaluate(async () => {

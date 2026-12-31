@@ -27,7 +27,7 @@ function sprite(fn, pose, x, y, s, o = {}) {
   bc.globalCompositeOperation = 'source-atop';
   const g = bc.createLinearGradient(side > 0 ? W : 0, 0, side > 0 ? 0 : W, H); g.addColorStop(0, lit ? 'rgba(255,200,120,.16)' : room.tint[0]); g.addColorStop(.42, 'rgba(60,30,70,.10)'); g.addColorStop(1, room.tint[1]); bc.fillStyle = g; bc.fillRect(0, 0, W, H);
   bc.globalAlpha = lit ? .35 + .5 * litA : .62; bc.drawImage(rimc, 0, 0); bc.globalAlpha = 1; bc.globalCompositeOperation = 'source-over';
-  if (o.bake) { const c = document.createElement('canvas'); c.width = W; c.height = H; c.getContext('2d').drawImage(buf, 0, 0, W, H, 0, 0, W, H); c.oy = oy; return c; }
+  if (o.bake) { const c = document.createElement('canvas'); c.width = W; c.height = H; const k = c.getContext('2d'); if (!k) return; k.drawImage(buf, 0, 0, W, H, 0, 0, W, H); c.oy = oy; return c; }
   const px = (x - view.x) * view.s, py = y * view.s - view.y;
   if (o.shadow !== false) { ctx.save(); ctx.translate(px, py); ctx.scale(1, .22); const q = ctx.createRadialGradient(0, 0, 0, 0, 0, (o.sh || 62) * K); q.addColorStop(0, 'rgba(8,4,16,.62)'); q.addColorStop(1, 'rgba(8,4,16,0)'); ctx.fillStyle = q; ctx.beginPath(); ctx.arc(0, 0, (o.sh || 62) * K, 0, 7); ctx.fill(); ctx.restore(); }
   if (o.clip) { ctx.save(); ctx.beginPath(); const [a, b, c, e] = o.clip; ctx.rect((a - view.x) * view.s, b * view.s - view.y, c * view.s, e * view.s); ctx.clip(); }
@@ -49,7 +49,7 @@ const motes = Array.from({ length: 46 }, (_, i) => ({ a: i * 2.4, r: 20 + (i * 3
 function frame(ms) {
   const dt = Math.min(.05, (ms - (frame.l || ms)) / 1000); frame.l = ms; T += dt;
   const off = G.f.goosesleep && !G.f.ch3 ? 1 : 0; anim.doze = G.room !== 'cistern' || anim.doze === undefined ? off : anim.doze + Math.max(-dt, Math.min(dt, (off - anim.doze) * 4)) / 4; if (Math.abs(off - anim.doze) < .001) anim.doze = off; // the goose takes four seconds to drop off, but is already asleep if he comes back later
-  const room = ROOMS[G.room], dpr = Math.min(2, devicePixelRatio || 1), w = stage.clientWidth, h = stage.clientHeight;
+  const room = ROOMS[G.room], dpr = Math.min(2, devicePixelRatio || 1), w = stage.clientWidth, h = stage.clientHeight; if (!w || !h) return; // a phone can give the page no size for a moment as it turns or wakes
   if (cv.width !== Math.round(w * dpr) || cv.height !== Math.round(h * dpr)) { cv.width = Math.round(w * dpr); cv.height = Math.round(h * dpr); }
   view.s = Math.max(cv.height / 1080, cv.width / room.w); view.w = cv.width / view.s; view.y = (1080 * view.s - cv.height) * .62;
   const tx = Math.max(0, Math.min(room.w - view.w, (view.focus ?? actor.x) - view.w / 2)); camX += (tx - camX) * Math.min(1, dt * 3.2); if (Math.abs(tx - camX) > 1400) camX = tx; view.x = Math.max(0, Math.min(room.w - view.w, camX));
@@ -128,7 +128,12 @@ function snow(room, dt) { const f = room.shake ? 900 * anim.speed + 60 : 26, n =
 // pictures are fetched a room at a time; only the last few rooms stay in memory
 const files = id => { const r = ROOMS[id]; return [r.sky, r.bg, r.mid, r.over, r.fg, (id === 'edge' || id === 'rock' || id === 'harbour') && 'cloud_c.webp', ...(r.near || []), ...(r.reel?.im || []), ...(r.extra || []), ...(r.props || []).map(p => p.im), ...(r.drift || []).map(d => d.im), id === 'falls' && 'water.webp'].filter(Boolean); }, recent = [];
 function load(id, tick) { const want = files(id); recent.unshift(want); recent.length = Math.min(recent.length, 3); const keep = new Set(recent.flat()); for (const k in img) if (!keep.has(k)) delete img[k]; let n = 0; const all = Promise.all(want.map(async f => { if (!img[f]?.complete || !img[f].naturalWidth) await picture(where(id, f), i => img[f] = i); (tick || progress)(++n / want.length); })); return tick ? all : during(all); }
-const loop = ms => { if (!window.PAUSE && !paused) frame(ms); requestAnimationFrame(loop); };
+// one frame that can't be drawn must not be the last: ask for the next one first, then put the pen back as it was
+const told = new Set();
+function loop(ms) {
+  requestAnimationFrame(loop); if (window.PAUSE || paused) return;
+  try { frame(ms); } catch (e) { for (let i = 0; i < 30; i++) ctx.restore(); ctx.setTransform(1, 0, 0, 1, 0, 0); ctx.globalAlpha = 1; ctx.globalCompositeOperation = 'source-over'; if (!told.has(e.message)) { told.add(e.message); window.reportError ? reportError(e) : console.error(e); } }
+}
 const where = (room, f) => `content/rooms/${f === 'cloud_c.webp' ? 'shared' : room}/${f}`;
 
 export { T, airship, cutTo, glow, litA, load, lookAt, loop, piece, pose, scaleAt, scroll, setLit, showLabels, sprite, tile, wh };
