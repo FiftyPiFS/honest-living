@@ -62,7 +62,8 @@ Join them with `and`, `or`, `not` and brackets: `[has pole and not (fed or aslee
 | `reach 500` | holds his arm out for that long. `reach` alone keeps it out until `lower` |
 | `mood happy` | or `plain`, or `sad` |
 | `stroll gran 1130` | somebody else walks to x |
-| `watch 900` | points the view at x |
+| `watch 900` | points the view at x, until Tobin next speaks |
+| `watch 900 hold` | keeps it there while Tobin speaks, until a plain `watch` |
 | `go ring-the-gong` | plays the part called `== ring-the-gong`, then carries on |
 | `run sawing` | runs JavaScript from the chapter's `setpieces.js`, or from `pieces` in the room's `room.js` |
 | `refuse` | says one of Tobin's stock refusals |

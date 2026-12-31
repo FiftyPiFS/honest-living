@@ -29,7 +29,7 @@ let refused = 0; const refuse = why => { const l = REFUSALS[why]; return say('to
 const act = (id, v, it) => (spotRule(id, v, it) || it && itemRule(it, 'use') || (() => refuse(it ? 'item' : v === 'look' ? 'take' : v)))();
 const mix = (a, b) => (combine([a, b].sort().join('+')) || (() => refuse('combine')))();
 const chat = it => itemRule(it, 'talk')();
-async function run(f) { if (busy) return; setBusy(true); document.body.classList.add('busy'); try { await f(); } finally { setBusy(false); document.body.classList.remove('busy'); view.focus = undefined; actor.reach = 0; line(); save(); } }
+async function run(f) { if (busy) return; setBusy(true); document.body.classList.add('busy'); try { await f(); } finally { setBusy(false); document.body.classList.remove('busy'); view.focus = view.hold = undefined; actor.reach = 0; actor.tool = ''; line(); save(); } }
 async function tap(e) {
   if (!started) return; if (busy) return skip?.(); pick(null);
   const [x, y, s] = at(e), v = verb, it = item; setVerb(''); setItem(''); drawInv();

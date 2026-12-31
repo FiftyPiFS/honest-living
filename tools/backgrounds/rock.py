@@ -1,5 +1,7 @@
 import sys, os; sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from lib2 import *
+from grime import patch
+STATES=sys.argv[3:]==['states'] # only the small pictures of things that change
 pct=int(sys.argv[1]); spp=int(sys.argv[2]); W,H=2100,1080
 s=reset(); R.seed(51); M=mats()
 def gnd(u,v):
@@ -63,4 +65,14 @@ lathe('fs',[(0,.5),(.6,.38),(1.1,.1),(1.4,-.1)],(4.6,-4.6,0),M['snow'],18,idx=2)
 light('SUN',(0,0,0),'#ffd2b0',2.4,.08).rotation_euler=Euler((radians(68),0,radians(40))); light('AREA',(-2,-7,6),'#a9b8ff',560,7,(0,2,.5)); light('AREA',(0,9,-2),'#cfe0ff',900,8,(0,3,2)); world((.26,.32,.62),.75)
 cam((0,-11.5,2.9),(0,3,1.75),33,W,H)
 dump('rock',{'dame':(dx+.05,dy+.55,.88),'damef':(1.7,1.0,0),'desk':(dx,dy-.3,.86),'ink':(dx+.55,dy-.15,.95),'chart':(dx-.3,dy-.45,.5),'globe':(dx-.8,dy,1.25),'scope':(tx,ty,1.3),'eye':(tx+.95,ty-.1,.85),'tally':(-4.15,2.2,1.1),'ship':(-7,2,1.2),'plank':(-6.6,1.4,.1),'door':(ox-.7,oy-2.5,1),'dome':(ox-.5,oy-1,4),'sign':(ox-1.95,oy-2.75,.85),'awn':(dx,dy-.6,2.4)})
-shoot(ROOT+'/out/rock.png',spp,pct); aux2(ROOT+'/out/rock_aux.png',pct)
+# the door is one big lump of ice. Last, so that nothing else shifts
+for i in range(9):   # a waterfall that stopped halfway: long icicles from the lintel, mounds at the foot, and the door still showing between them
+    x=ox-1.27+i*.143+R.uniform(-.02,.02); l=(1.9,.8,2.2,1.2,.55,1.5,2.2,.7,2.0)[i]; r_=.075+.045*l; y=oy-2.68-R.uniform(0,.08)
+    lathe('dic',[(0,.12),(r_*.8,.08),(r_,-.1),(r_*.72,-l*.35),(r_*.8,-l*.42),(r_*.45,-l*.75),(0,-l)],(x,y,2.16),M['ice'],9,(R.uniform(-.03,.03),R.uniform(-.04,.04),R.random()))
+for x,r_,h in((-1.25,.24,.5),(-.95,.2,.3),(-.62,.3,.62),(-.3,.22,.36),(-.1,.24,.55)): lathe('dis',[(r_*1.5,-.05),(r_*1.1,h*.25),(r_*.6,h*.7),(0,h)],(ox+x,oy-2.72,0),M['ice'],9,(0,R.uniform(-.1,.1),R.random()))
+lathe('dit',[(.13,-.62),(.16,-.3),(.13,0),(.17,.35),(.12,.6)],(ox-.7,oy-2.6,2.18),M['ice'],9,(0,pi/2,0))
+if not STATES: shoot(ROOT+'/out/rock.png',spp,pct); aux2(ROOT+'/out/rock_aux.png',pct)
+if pct:
+    hidden(named('iw','ii'),True); state('rock','noink',(1240,620,1330,710),spp,pct); hidden(named('iw','ii'),False)
+    hidden(named('dic','dis','dit'),True); box('din',(ox-.7,oy-2.49,1.0),(.98,.03,2.0),M['dark'],bevel=0); turn(named('door','dk'),(ox-.22,oy-2.5,0),'Z',radians(112)); lathe('dg',[(.25,-.014),(.28,-.014),(.28,.014),(.25,.014),(.25,-.014)],(ox-.74,oy-2.53,1.2),M['brass'],24,(pi/2-.5,.3,0)); lathe('dg2',[(.09*sin(k*pi/8),-.09*cos(k*pi/8)) for k in range(9)],(ox-.74,oy-2.54,1.2),emis('lit','#ffb23a',3),14)
+    patch((ox-.75,oy-3.1),(.7,.3),mat('wet','#5f83b8','#3f5f98',.05,bump=.02),.05,3); state('rock','dooropen',(1500,460,1960,880),spp,pct)

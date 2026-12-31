@@ -9,7 +9,7 @@ const VERBS = ['look', 'talk', 'take', 'use'];
 const COMMANDS = {
   gain: 'item*', lose: 'item*', borrow: 'debt', return: 'debt', owe: 'entry', settle: 'entry', set: 'flag*', clear: 'flag*',
   wait: 'ms', sound: 'sound', music: 'tune', go: 'part', run: 'piece n?', stop: '', end: '', refuse: '', fade: 'block',
-  enter: 'room x y side?', voyage: 'route', walk: 'x y', card: '', begin: 'chapter', reach: 'ms?', lower: '', face: 'side', mood: 'mood', stroll: 'person x', watch: 'x?'
+  enter: 'room x y side?', voyage: 'route', walk: 'x y', card: '', begin: 'chapter', reach: 'ms?', lower: '', face: 'side', mood: 'mood', stroll: 'person x', watch: 'x? hold?'
 };
 
 class Mistake extends Error { constructor(message, line) { super(message); this.line = line; } }

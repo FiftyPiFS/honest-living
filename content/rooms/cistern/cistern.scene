@@ -47,8 +47,13 @@ talk, use
     tobin: Oh. That's lovely, Mr Dennick.
     dennick: It's NOTHING. It's absolutely nothing. I'm thinking about soap.
     dennick: Hmmm hm hm hmmmmmm...
+    watch 668 hold
+    wait 900
     set goosesleep
+    wait 1500
     tobin: She's going. Her neck's going. She's... she's OFF. She's gone all the way round and put her head under her wing.
+    wait 1800
+    watch
     dennick: Three nights. Bless her. She's only little.
     tobin: She's really not, Mr Dennick.
     dennick: Eleven years I've not made a sound. Eleven YEARS, and all I had to do was not mean it.

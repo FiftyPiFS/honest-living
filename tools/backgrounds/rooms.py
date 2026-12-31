@@ -1,7 +1,8 @@
 import sys, os; sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from grime import *
 from lib2 import *
-KF=int(sys.argv[4].split(',')[0]) if len(sys.argv)>4 else 0
+STATES=sys.argv[4:]==['states'] # only the small pictures of things that change
+KF=int(sys.argv[4].split(',')[0]) if len(sys.argv)>4 and not STATES else 0
 which,pct,spp=sys.argv[1],int(sys.argv[2]),int(sys.argv[3]); W,H=2100,1080
 s=reset(); R.seed(hash(which)%1 or {'cistern':3,'hock':5,'summit':8,'dome':13,'terraces':21,'clink':34,'hall':55,'clocks':89,'drill':144,'belfry':233,'gearset':7}[which]); M=mats(); q=random.Random(9)
 M['plaster']=mat('plaster','#b9a58e','#8a735f',.9,scale=1.6,bump=.25,bscale=6,island=.1,grime='#5a4a3c'); M['marble']=mat('marble','#cfc9d4','#8f8aa6',.25,scale=1.3,bump=.06,island=.18); M['marbled']=mat('marbled','#4d5a66','#2c3442',.2,scale=1.6,bump=.05,island=.2); M['velvet']=mat('velvet','#7c2b34','#4c1822',.95,scale=8,bump=.2); M['green']=mat('green','#3f6a52','#24402f',.8,scale=5,bump=.25,bscale=12,island=.2); M['gold']=mat('gold','#e8b84a','#a8772a',.25,1,scale=4,bump=.08,island=.08); M['water']=mat('water','#0c1a1c','#081012',.03,scale=1,bump=.12,bscale=1.6); M['hide']=mat('hide','#8a6a4c','#5a4230',.95,scale=9,bump=.5); M['slate']=mat('slate','#4c5566','#2c3040',.7,scale=4,bump=.4,island=.35)
@@ -37,7 +38,9 @@ def shelves(x0,x1,y,zs,m=None,dep=.36,sc=1):
 def gaslamp(x,y,h=3.1,en=60,idx=0):
     lathe('gl',[(0,0),(.2,0),(.2,.12),(.11,.22),(.07,.5),(.055,h-.3),(.1,h-.26),(.05,h-.2),(0,h-.2)],(x,y,0),M['iron'],12,idx=idx); lantern((x,y,h),M['lamp'],M['iron'],1.35,en,idx=idx)
 def standard(p=(0,-11.5,2.9),t=(0,3,1.75),l=33): cam(p,t,l,W,H)
+CHANGES=pct and (len(sys.argv)<5 or STATES) # each room that has things that change renders them after end()
 def end(pts):
+    if STATES: return
     if len(sys.argv)>4:
         k,x0,y0,x1,y1=[int(v) for v in sys.argv[4].split(',')]; sc=s.render; sc.use_border=True; sc.use_crop_to_border=True; sc.border_min_x=x0/W; sc.border_max_x=x1/W; sc.border_min_y=1-y1/H; sc.border_max_y=1-y0/H; shoot(ROOT+f'/out/{which}_r{k}.png',spp,pct); return
     dump(which,pts)
@@ -82,7 +85,7 @@ if which=='hock':
     # counter with grille
     box('ct',(-.6,2.1,1.0),(4.6,.8,.09),M['wood']); S=Soup(); [S.box((-2.8+i*.31,1.75,.48),(.29,.06,.96),(0,0,0),.006) for i in range(15)]; S.done('cp',M['green'],.008); box('gt',(-.6,1.8,2.62),(4.6,.12,.12),M['wood']); [cyl('gb',(-2.8+i*.2,1.8,1.05),(-2.8+i*.2,1.8,2.6),.014,M['brass'],6) for i in range(23) if not 7<i<16]; [box('gp',(x,1.8,1.85),(.1,.12,1.6),M['wood']) for x in(-2.85,-1.42,.32,1.65)]; sign('UNREDEEMED',(-.6,1.72,2.95),2.3,.42,M['woodr'],M['cream'],.3)
     # ring case
-    box('rc',(1.05,1.95,1.1),(.95,.5,.12),M['velvet']); [lathe('ri',[(.055,-.014),(.075,-.014),(.075,.014),(.055,.014),(.055,-.014)],(.78+i*.27,1.85,1.24),M['gold'],18,(pi/2-.4,0,0)) for i in range(3)]; [lathe('rj',[(0,-.03),(.03,0),(0,.035)],(.78+i*.27,1.85,1.33),m,6) for i,m in enumerate((emis('g1','#ff5a5a',1.2),emis('g2','#5aff9a',1.2),emis('g3','#6aa0ff',1.2)))]
+    box('rc',(1.05,1.95,1.1),(.95,.5,.12),M['velvet']); gold=[lathe('ri',[(.055,-.014),(.075,-.014),(.075,.014),(.055,.014),(.055,-.014)],(.78+i*.27,1.85,1.24),M['gold'],18,(pi/2-.4,0,0)) for i in range(3)]; gems=[lathe('rj',[(0,-.03),(.03,0),(0,.035)],(.78+i*.27,1.85,1.33),m,6) for i,m in enumerate((emis('g1','#ff5a5a',1.2),emis('g2','#5aff9a',1.2),emis('g3','#6aa0ff',1.2)))]
     # clock hands on the wall, dummy with the coat
     tube('h1',[(5.7,3.7,2.1),(5.72,3.7,3.2)],.05,M['iron']); lathe('hs',[(0,-.02),(.16,0),(0,.02)],(5.72,3.68,3.25),M['iron'],4,(pi/2,0,0)); tube('h2',[(6.25,3.7,2.1),(6.25,3.7,2.75)],.05,M['iron']); lathe('hs',[(0,-.02),(.16,0),(0,.02)],(6.25,3.68,2.8),M['iron'],4,(pi/2,0,0)); sign('PAIR OF HANDS\none careless owner',(6.0,3.6,1.75),1.3,.36,M['cream'],M['ink'],.12,.03)
     lathe('dm',[(0,.0),(.35,0),(.3,.06),(.04,.1),(.04,.9),(.3,1.0),(.42,1.5),(.5,2.0),(.36,2.25),(.1,2.32),(.1,2.5),(0,2.55)],(4.3,2.0,0),M['canvas'],18); surf('coat',lambda u,v:(4.3+(.56+.22*v)*cos(-2.9+u*5.9-pi/2+.0),2.0+(.42+.2*v)*sin(-2.9+u*5.9-pi/2),2.24-1.75*v+.02*sin(u*40)),60,20,mat('coat','#5a4632','#33271c',.95,scale=6,bump=.4)); S=Soup(); [S.box((4.3+a,1.42-.08*(z<1),z),(.24,.03,.22),(0,R.uniform(-.1,.1),0),.01) for a in(-.38,.02,.38) for z in(.8,1.2,1.6)]; S.done('pk',M['hide'],.01)
@@ -91,8 +94,21 @@ if which=='hock':
     door(7.35,3.0,1.0,2.2,M['woodr']); window(7.35,3.86,3.3,1.0,.7,M['wood'],M['blue']); crate((-6.4,1.7,0),(.9,.7,.7),M['wood'],.2); clutter(-6.8,-6.0,1.7,.72,0,1.1); barrel((-5.2,1.9,0),M['wood'],M['iron'],.8,.32); [cyl('um',(-5.2+a,1.9,.4),(-5.2+a*1.8,1.85,1.35),.03,M[m],8) for a,m in((-.1,'woodr'),(.02,'iron'),(.12,'woodb'))]; tarp([(-3.6,1.5,.03),(3.2,1.5,.03),(3.0,-1.6,.03),(-3.8,-1.5,.03)],M['velvet'],0,3)
     dirty(.6,soft=('cream','ink','gold','brass'),skip=('g1','g2','g3')); lantern((-3.4,1.6,3.1),M['lamp'],M['iron'],1.2,260,hang=(-3.4,1.6,4.8)); lantern((2.4,1.5,3.0),M['lamp'],M['iron'],1.2,260,hang=(2.4,1.5,4.8)); lantern((5.6,1.6,3.2),M['lamp'],M['iron'],1,170,hang=(5.6,1.6,4.8))
     crate((6.4,-4.4,0),(1,.8,.8),M['wood'],.3,2); light('AREA',(0,-7,5),'#ffdcb0',1150,6,(0,3,1.8)); world((.16,.11,.10),1.0); standard()
+    # the green ring goes off in the cat's mouth, so the game draws it over the finished picture. It is left out of the main render, and rendered separately, after everything else
+    ring=(gold[1],gems[1])
+    for o in ring: o.hide_render=True
     end({'keeper':(-.55,2.45,1.05),'rings':(1.05,1.85,1.25),'hands':(5.95,3.6,2.5),'coat':(4.3,1.6,1.3),'door':(7.35,2.9,1.1),'shelfL':(-6,3.4,2.2),'cat':(-2.2,2.0,1.1),'umb':(-5.2,1.9,.9),'crate':(-6.4,1.5,.6)})
+    if CHANGES:
+        if not STATES:
+            hidden(ring,False); shoot(ROOT+'/out/hock_ring.png',spp,pct); hidden(ring,True)
+        hidden(at((6.0,3.57,1.75),.12)+named('h1','h2','hs'),True); state('hock','nohands',(1730,250,1910,570),spp,pct); hidden(at((6.0,3.57,1.75),.12)+named('h1','h2','hs'),False)
+        hidden(named('coat','pk'),True); state('hock','nocoat',(1530,380,1830,800),spp,pct)
 
+def hand(n,c,l,w,deg,m=None): a=radians(deg); return box(n,(c[0]+l*.42*sin(a),c[1],c[2]+l*.42*cos(a)),(w,.03,l),m or M['ink'],(0,a,0)) # a clock's hand, in degrees from twelve
+def straw(c,w,d,h,n,m=None):
+    x,y,z=c; surf('st',lambda u,v:(x+w*(u-.5),y+d*(v-.5),z+h*(max(0,sin(pi*u)*sin(pi*v))**.4)*(1+.25*fb(u*7,v*4,c[0]))),40,16,m or M['straw']); S=Soup()
+    for i in range(n): a=R.uniform(-1,1); S.box((x+a*w*.47,y+R.uniform(-.45,.45)*d,z+h*(1-a*a*.5)*R.uniform(.7,1.12)),(R.uniform(.12,.3),.014,.014),(R.uniform(-.3,.3),R.uniform(-.7,.7),R.uniform(-1.2,1.2)))
+    S.done('sw',m or M['straw'],0)
 if which=='summit':
     def gnd(u,v): x=-13+26*u; y=-8+16*v; z=.09*fb(x*.35,y*.35,2)+.03*fb(x*1.7,y*1.7,5)-.02; return (x,y,min(z,.05) if y<2.8 else z+.12*(y-2.8))
     surf('g',gnd,200,110,M['snow']); sky([(0,'#2a4a8a'),(.42,'#3a5aa0'),(.5,'#6a8ac8'),(.56,'#3a4a90'),(.72,'#141a50'),(1,'#060820')],1.0); S=Soup()
@@ -120,7 +136,23 @@ if which=='summit':
     patch((-5.1,1.0),(.62,.34),M['water'],.07,3); lathe('hole',[(.5,.0),(.56,.1),(.75,.05)],(-5.1,1.0,.03),M['snow'],20); crate((-6.1,1.4,0),(.55,.5,.42),M['wood'],.3); [cyl('pk',(x,5.9,0),(x+.02,5.9,3.6),.05,M['wood']) for x in(-2,3)]; tube('wi',[(-9,5.9,3.8),(-2,5.9,3.5),(3,5.9,3.5),(9,5.9,3.9)],.012,M['iron']); [lathe('fl',[(0,0),(.05,0),(.05,.0)],(x,5.9,3.5),M['red'],3) for x in(-2,3)]
     lantern((3.75,2.7,2.2),M['lamp'],M['iron'],1,60); lantern((-3.4,2.9,1.9),M['lamp'],M['iron'],1,50); cyl('lp',(-3.4,3.0,0),(-3.4,3.0,2.2),.05,M['wood'])
     lathe('fs',[(0,.5),(.7,.38),(1.2,.1),(1.5,-.1)],(-5.6,-4.6,0),M['snow'],18,idx=2); light('SUN',(0,0,0),'#9fc0ff',1.5,.1).rotation_euler=Euler((radians(58),0,radians(-35))); light('AREA',(-2,-7,6),'#a9b8ff',520,7,(0,2,.5)); light('AREA',(-2,6,1),'#8fe0ff',500,8,(-2,9,4)); world((.16,.22,.5),.8); standard()
+    # the stove has a door with slots in it, wedged shut with the gong beater. Later it is a fish
+    S=Soup(); [S.box((3.35+a,1.92,.45),(.05,.05,.4)) for a in(-.185,.185)]; [S.box((3.35,1.92,.45+a),(.42,.05,.06)) for a in(-.18,-.06,.06,.18)]; S.done('sdr',M['iron'],.006)
+    beater=[cyl('bt',(2.98,1.42,.03),(3.30,1.84,.5),.026,M['wood'],10),lathe('bb',[(.1*sin(k*pi/10),-.1*cos(k*pi/10)) for k in range(11)],(3.33,1.86,.55),M['canvas'],14)]
     end({'train':(-7,3.6,1.4),'hole':(-5.1,1,.1),'crate':(-6.1,1.4,.4),'trough':(-2.2,2.5,.4),'gong':(.25,2.7,1.5),'stove':(3.35,2,.5),'door':(4.5,3,1),'hut':(5.6,3,2.3),'hay':(6.3,.9,.45),'beast':(-.6,4.2,.1),'face':(-1,8,4),'foreman':(5.7,2.4,0),'sky':(1,20,12)})
+    if CHANGES:
+        hidden(beater,True); fm=mat('stiff','#a9c4d6','#5f7f98',.35,.3,scale=6,bump=.15,island=0); a=Vector((2.98,1.42,.03)); b=Vector((3.33,1.84,.56)); d=b-a; rot=d.to_track_quat('Z','Y').to_euler(); L=d.length
+        lathe('fi',[(0,L),(.035,L*.97),(.085,L*.82),(.105,L*.6),(.08,L*.35),(.03,L*.16),(.02,L*.12)],a,fm,16,rot).scale=(1,1,1); lathe('fe',[(0,0),(.022,0),(0,.012)],a+d*.84+Vector((.02,-.09,.02)),M['ink'],10,(pi/2,0,0)); E3=rot.to_matrix()
+        for k in(-1,1): obj('ft',[a+E3@Vector(p) for p in((0,0,L*.17),(k*.13,0,0),(k*.03,0,.03))],[(0,1,2)],fm).modifiers.new('s','SOLIDIFY').thickness=.02
+        state('summit','fishdoor',(1400,600,1640,840),spp,pct)
+        straw((-2.2,2.52,.42),1.72,.42,.36,90); state('summit','dinner',(570,600,930,800),spp,pct)
+        # the bale, with a boy-sized bite sawn out of the near top corner
+        old=named('hay','hc'); hidden(old,True); new=[]
+        for nm,pr,m in(('hay2',[(0,-.55),(.42,-.55),(.45,0),(.42,.55),(0,.55)],M['straw']),('hc2',[(.44,-.4),(.5,-.4),(.5,.4),(.44,.4),(.44,-.4)],M['ice'])):
+            o=lathe(nm,pr,(6.3,.9,.42),m,28,(0,pi/2,.2),smooth=False); w_=o.modifiers.new('w','WELD'); w_.merge_threshold=.001; new.append(o)
+        cut=box('cut',(5.83,.62,.80),(.62,.8,.62),M['straw'],(.1,.12,.2),bevel=0); cut.hide_render=True
+        for o in new: k=o.modifiers.new('c','BOOLEAN'); k.object=cut; k.operation='DIFFERENCE'; k.solver='EXACT'
+        straw((5.62,.35,.02),.7,.4,.1,50); state('summit','bite',(1850,640,2100,860),spp,pct)
 
 if which=='dome':
     n=30
@@ -148,6 +180,12 @@ if which=='dome':
     for x in(-5.6,5.9): lathe('sn',[(0,.3),(.5,.2),(.9,0)],(x,3.2,0),M['snow'],14)
     lantern((-4.0,2.5,2.4),M['lamp'],M['iron'],1,60); lantern((6.0,2.3,2.3),M['lamp'],M['iron'],1,50); light('SPOT',(1.8,8,11),'#9fc0ff',2200,.3,(0,2.5,0),.5); light('AREA',(-3,-7,6),'#c0c8ff',420,7,(0,2,1.5)); world((.10,.12,.28),.7); standard((0,-11.5,3.0),(0,3,2.35),31)
     end({'orrery':(0,3,2.75),'d1':(-2.7,1.2,1.2),'d2':(0,.9,1.2),'d3':(2.7,1.2,1.2),'scope':(4.4,2.4,1.8),'books':(-5.3,2.9,1.7),'door':(-7,1.8,1),'desk':(6.4,2,1),'slit':(1.6,4.6,7)})
+    if CHANGES: # the planets go round, and a flag comes up
+        ball=named('pl'); hidden(ball,True); state('dome','still',(560,300,1500,780),spp,pct)
+        for i,o in enumerate(ball):
+            c=project({'c':sum((Vector(v) for v in o.bound_box),Vector())/8})['c']; layer('dome',f'planet{i}',(c[0]-48,c[1]-48,c[0]+48,c[1]+48),[o],spp,pct); print('PLANET',i,c)
+        flag=[cyl('fp',(1.15,2.25,0),(1.15,2.25,1.86),.022,M['brass'],10),lathe('fk',[(0,0),(.045,.03),(0,.09)],(1.15,2.25,1.85),M['gold'],12),box('fb',(1.15,2.22,1.6),(1.12,.03,.42),M['brass'],j=.004),text('DAY OF\nFILIUS',(1.15,2.19,1.6),.2,M['ink'],lead=.85)]
+        layer('dome','flag',(1080,480,1310,860),flag,spp,pct)
 
 if which=='terraces':
     sky([(0,'#e8a07a'),(.36,'#e08a80'),(.44,'#a86a92'),(.55,'#5a4a8c'),(.75,'#2a2a66'),(1,'#141440')],1.1); [cloud(*a) for a in((280,-60,'#ffd9b0','#a06a92',.022,1,.10,250,60),(200,-50,'#ffcaa0','#7a5488',.03,2,.04,190,36))]
@@ -163,7 +201,7 @@ if which=='terraces':
     box('ar',(-6.95,3.05,1.2),(1.3,.2,2.4),M['dark'],bevel=0); lathe('ad',[(0,0),(.68,0)],(-6.95,2.96,2.35),M['dark'],30,(pi/2,0,0)); [box('ap',(-6.95+a,3.0,1.2),(.2,.24,2.4),M['marble']) for a in(-.74,.74)]; lathe('arch',[(.66,-.12),(.86,-.12),(.86,.12),(.66,.12)],(-6.95,3.0,2.35),M['marble'],30,(pi/2,0,0)); sign('LOWER LEVELS\nplease do not',(-6.6,2.85,3.42),1.45,.44,M['iron'],M['cream'],.15)
     for x in(-8.0,-6.2,-4.2): window(x,3.12,4.6,.7,1.3,M['marble']); rail(x-.5,x+.5,2.85,M['iron'],3.95,.55,.16)
     house(3.0,9.4,3.2,9,M['marble']); [lathe('cl',[(.42,0),(.42,.2),(.3,.35),(.27,3.6),(.4,3.8),(.44,4.0)],(x,2.55,0),M['marble'],18) for x in(3.5,4.9,6.9,8.3)]; box('ent',(5.9,2.5,4.35),(6.2,.8,.7),M['marble']); text('THE OFFICE OF DAYS',(5.35,2.07,4.35),.36,M['gold'],ext=.03); door(5.9,3.05,1.5,2.9,M['green'],.25); [box('sp',(5.9,2.5-.3*i,.2-.1*i),(3+.4*i,.7,.12),M['marble']) for i in(0,1)]; sign('CLOSED\nthere being no today',(5.9,2.96,1.9),1.1,.5,M['cream'],M['ink'],.13,.03)
-    lathe('ck',[(0,-.1),(.8,-.1),(.8,.08),(.7,.12),(0,.1)],(5.9,2.7,5.7),M['gold'],36,(pi/2,0,0)); lathe('cf',[(0,0),(.68,0)],(5.9,2.55,5.7),M['cream'],36,(pi/2,0,0)); box('h1',(5.9,2.5,5.92),(.07,.03,.5),M['ink']); box('h2',(6.05,2.5,5.62),(.4,.03,.07),M['ink'],(0,.35,0))
+    lathe('ck',[(0,-.1),(.8,-.1),(.8,.08),(.7,.12),(0,.1)],(5.9,2.7,5.7),M['gold'],36,(pi/2,0,0)); lathe('cf',[(0,0),(.68,0)],(5.9,2.55,5.7),M['cream'],36,(pi/2,0,0)); hand('h1',(5.9,2.5,5.7),.5,.07,300); hand('h2',(5.9,2.5,5.7),.36,.08,115) # ten to four, and staying there
     # plinth with a statue of a man pointing at a date
     lathe('pl',[(.7,0),(.7,.15),(.5,.3),(.46,1.1),(.6,1.2),(0,1.2)],(1.15,2.0,0),M['marble'],8,(0,0,pi/8),smooth=False); lathe('bd',[(0,0),(.32,0),(.24,.6),(.34,1.0),(.2,1.2),(.08,1.25),(.17,1.4),(.15,1.6),(0,1.68)],(1.15,2.0,1.2),M['copper'],16); cyl('am',(1.35,1.95,2.3),(1.85,1.75,2.75),.07,M['copper'],8); lathe('hat',[(.0,.0),(.3,0),(.17,.04),(.16,.34),(0,.35)],(1.15,2.0,2.82),M['copper'],16)
     sign('TRAM\nHarbour & Clink',(-1.35,2.3,2.35),1.35,.6,M['green'],M['cream'],.2); cyl('tp',(-1.35,2.36,0),(-1.35,2.36,2.6),.05,M['iron']); [gaslamp(x,2.35,3.2,150) for x in(-2.35,2.35)]; box('bn',(-.2,2.2,.48),(1.5,.45,.07),M['wood']); [box('bl',(-.2+a,2.2,.24),(.07,.4,.48),M['iron']) for a in(-.6,.6)]
@@ -171,6 +209,8 @@ if which=='terraces':
     lathe('fp',[(0,0),(.3,0),(.42,.7),(.46,.8),(0,.8)],(-4.2,-4.5,0),M['copper'],14,idx=2); lathe('ft',[(0,-.1),(.4,.0),(.6,.5),(.4,1.0),(0,1.2)],(-4.2,-4.5,.85),M['leaf'],14,idx=2)
     light('SUN',(0,0,0),'#ffb48a',2.2,.1).rotation_euler=Euler((radians(62),0,radians(28))); light('AREA',(-2,-7,6),'#ffc8b0',420,7,(0,2,1)); light('AREA',(0,9,3),'#b08ae0',400,8,(0,3,2)); light('POINT',(-4.9,1.9,1.8),'#ffc070',60,.3); light('POINT',(5.9,1.6,2.6),'#ffc070',120,.3); world((.42,.28,.42),.75); standard((0,-11.5,2.9),(0,3,2.15))
     end({'down':(-6.95,3,1.2),'shop':(-4.55,2.9,1.5),'sdoor':(-3.72,2.9,1),'tram':(-1.35,2.3,2.35),'bench':(-.2,2.2,.5),'statue':(1.15,2,2.2),'odoor':(5.9,3,1.6),'oclock':(5.9,2.6,5.7),'view':(0,8,1.5),'tramY':(0,3.9,0),'onote':(5.9,2.9,1.9)})
+    if CHANGES: # half past ten, on the night the clocks go again
+        hidden(named('h1','h2'),True); hand('h3',(5.9,2.5,5.7),.5,.07,180); hand('h4',(5.9,2.5,5.7),.36,.08,315); state('terraces','halfpastten',(1760,0,1980,150),spp,pct)
 
 if which=='clink':
     wall('bk',-9,9,0,6.2,4,M['stone'],[(-4.6,1.35,1.5),(.0,1.35,1.5)],bw=.9,bh=.45); flags(-9,9,-7,6.5,M['flr'],.9); wall('bb',-9,9,0,6,7,M['stone'],bw=.9,bh=.45); [box('dv',(x,5.5,2),(.3,3,4.4),M['stone']) for x in(-6.6,-2.3,2.2)]; [lathe('rbv',[(.5,0),(.5,.2),(.36,.35),(.34,3.6),(.5,3.9),(.7,4.4)],(x,3.5,0),M['stone'],10,smooth=False) for x in(-6.9,-2.3,2.3,6.9)]
@@ -184,6 +224,10 @@ if which=='clink':
     [ (cyl('kh',(5.95+i*.13,3.7,2.0),(5.95+i*.13,3.7,1.72),.012,M['brass'],6), lathe('kr',[(.03,-.008),(.045,0),(.03,.008)],(5.95+i*.13,3.68,2.05),M['brass'],12,(pi/2,0,0))) for i in range(5)]; door(7.4,3.2,1.15,2.5,M['iron']); sign('WAY OUT\n(others)',(7.4,3.05,3.05),1.1,.42,M['wood'],M['cream'],.15); box('vb',(-2.3,2.2,.45),(1.6,.42,.08),M['wood']); [box('vl',(-2.3+a,2.2,.22),(.08,.36,.45),M['wood']) for a in(-.65,.65)]; door(-7.75,3.3,1.0,2.3,M['wood']); sign('VISITING\nGratia, two till three',(-2.3,3.1,3.35),1.6,.46,M['cream'],M['ink'],.14)
     dirty(.7,soft=('cream','paper','ink','velvet','green','red'),skip=('fire',)); [lantern((x,2.9,2.7),M['lamp'],M['iron'],1.1,150) for x in(-6.9,2.3,6.55)]; barrel((6.3,-4.6,0),M['wood'],M['iron'],1,.42,idx=2); light('AREA',(0,-7,6),'#d8d0ff',620,7,(0,3,1.2)); light('AREA',(5,-4,5),'#ffd0a0',300,4,(4.6,3,1.5)); world((.12,.11,.18),.9); standard()
     end({'gran':(-4.6,4.6,0),'maddock':(0,4.6,0),'gaoler':(4.6,2.8,0),'desk':(4.6,2,1),'board':(4.6,3.6,2.7),'keys':(6.2,3.6,1.9),'out':(7.4,3,1.2),'in':(-7.75,3.2,1.1),'bench':(-2.3,2.2,.5),'vsign':(-2.3,3.1,3.35),'cellL':(-4.6,3.7,1.5),'cellR':(0,3.7,1.5)})
+    if CHANGES: # the night Mr Grice lost his keys
+        hidden(named('kh','kr'),True); state('clink','nokeys',(1770,460,1930,580),spp,pct)
+        for cx,side in((-4.6,-1),(0,1)): turn([o for o in named('br','bh') if abs(sum(v[0] for v in o.bound_box)/8-cx)<1.4],(cx+side*1.3,3.75,0),'Z',side*radians(104))
+        state('clink','open',(200,280,1420,860),spp,pct); aux2(ROOT+'/out/clink_open_aux.png',pct)
 
 if which=='hall':
     box('bk',(0,5.6,5),(24,.4,11),M['pale'],bevel=0); flags(-9,9,-7,5.6,M['marble'],1.15); [lathe('cl',[(.62,0),(.62,.25),(.44,.42),(.4,5.4),(.6,5.7),(.7,6.1)],(x,4.6,0),M['marbled'],20) for x in(-7.6,-3.4,3.4,7.6)]; [box('cn',(0,5.0,z),(24,1.0,.2),M['gold']) for z in(6.2,)]; box('cpt',(0,0,.03),(2.6,10,.04),M['velvet'],bevel=0); [box('cpe',(a,0,.05),(.12,10,.02),M['gold'],bevel=0) for a in(-1.2,1.2)]
@@ -212,6 +256,9 @@ if which=='hall':
     dx,dy=-9.27,5.32; box('wf',(dx,dy,1.62),(1.3,.16,3.24),M['gold']); box('wd',(dx,dy-.07,1.52),(1.06,.12,3.04),M['green']); [box('wp',(dx,dy-.14,z),(.78,.04,h_),M['green'],bevel=.03) for z,h_ in ((.62,.86),(2.05,1.6))]; box('wt',(dx,dy-.06,3.32),(1.44,.3,.14),M['gold'])
     lathe('wk',[(0,0),(.05,0),(.05,.06),(.085,.1),(.06,.16),(0,.17)],(dx+.41,dy-.14,1.34),M['gold'],16,(pi/2,0,0)); box('wn',(-9.2,dy-.02,3.74),(1.2,.05,.62),M['gold'],bevel=.02); box('wv',(-9.2,dy-.04,3.74),(1.1,.05,.52),M['velvet']); text('WAY OUT',(-9.2,dy-.07,3.82),.24,M['cream']); text('if finished',(-9.2,dy-.07,3.6),.15,M['cream'])
     end({'losses':(-5.6,2.9,1.05),'weather':(5.5,2.9,1.05),'cal':(0,5.2,3.7),'gap':(-.71,5.15,3.06),'vault':(0,5,1),'vsign':(-1.75,5,1.2),'number':(2.55,3.35,2.55),'ticket':(-2.9,1.8,1.2),'tubes':(7.2,3.8,1.4),'rope':(0,2.3,.7),'door':(-7.6,3,1.2)})
+    if CHANGES: # the vault, open: the works are behind it
+        turn(named('vd','vw','vs','bo'),(.85,5.06,0),'Z',radians(118)); box('vi',(0,5.21,.98),(1.62,.02,1.9),M['dark'],bevel=0); gear((-.25,5.17,1.15),.52,16,M['brass'],.05); gear((.42,5.17,.55),.36,12,M['copper'],.05,ph=.2); light('POINT',(-.1,4.75,1.7),'#ffc060',14,.15)
+        state('hall','vaultopen',(860,540,1360,830),spp,pct)
 
 if which=='clocks':
     box('bk',(0,9.5,5),(26,.4,14),mat('dk2','#2a2438','#15121f',.9),bevel=0); S=Soup(); [S.box((-9+i*.5,0,-.08),(.46,7.2,.12),(0,0,0),.008) for i in range(37)]; S.done('fl',M['deck'],.01); rail(-9,9,3.5,M['brass'],0,.95,.6)
@@ -227,6 +274,19 @@ if which=='clocks':
     X,Y,Z=7.86,2.84,2.95; lathe('hd',[(0,0),(.37,0),(.42,.03),(.42,.09),(0,.09)],(X,Y,Z),M['brass'],32,(pi/2,0,0)); lathe('hf',[(0,0),(.36,0)],(X,Y-.1,Z),M['cream'],32,(pi/2,0,0)); [box('ht',(X+.31*sin(k*pi/6),Y-.105,Z+.31*cos(k*pi/6)),(.02,.01,.06 if k%3 else .09),M['ink'],(0,k*pi/6,0),0) for k in range(12)]
     text('HALL',(X,Y-.11,Z+.1),.2,M['ink']); box('hh',(X+.03,Y-.12,Z-.12),(.03,.012,.22),M['ink'],(0,-.2,0),0); lathe('hp',[(0,0),(.06,0),(0,.11)],(X+.05,Y-.12,Z-.21),M['ink'],3,(pi,.2,0)); lathe('hc',[(0,0),(.035,0),(0,.03)],(X,Y-.12,Z-.02),M['brass'],12,(pi/2,0,0))
     end({'cage':(0,2.3,1.5),'book':(0,2.2,1.35),'weight':(-6.6,2.4,1.3),'moon':(-3.55,2.9,1.75),'chime':(3.5,2.6,.9),'ladder':(6.2,2.8,2),'door':(8.15,2.9,1.1),'desk':(-8,2.3,.9),'pend':(.22,4.9,2.2),'topgear':(4.9,6.4,4.2),**{'g%d'%i:g[:3] for i,g in enumerate(GEARS)},**{'e%d'%i:(g[0]+g[3],g[1],g[2]) for i,g in enumerate(GEARS)}})
+    if CHANGES: # the cage opens like a flower: each bar takes its own slice of the roof with it
+        hidden(named('cg','ct'),True); prof=[(1.2,2.5),(1.0,2.75),(.5,3.0),(.1,3.1),(.02,3.3)]
+        for f in range(1,7):
+            new=[]; t=f/6; ang=radians(46)*t*t*(3-2*t)
+            for i in range(18):
+                a=i*pi/9; foot=Vector((1.15*cos(a),2.4+.75*sin(a),.3)); new.append(b:=cyl('pb',foot,foot+Vector((0,0,2.2)),.028,M['gold'],8)); v=[]
+                for r_,z in prof:
+                    for k in(-1,0,1): e=a+k*pi/18*.96; v.append((r_*cos(e),2.4+r_*sin(e)*.72,z))
+                w_=obj('pw',v,[(3*j+k,3*j+k+1,3*j+k+4,3*j+k+3) for j in range(4) for k in(0,1)],M['gold'],True); w_.modifiers.new('s','SOLIDIFY').thickness=.02; new.append(w_)
+                for o in(b,w_): turn([o],foot,Vector((-sin(a),cos(a),0)),ang)
+            state('clocks',f'cage{f}',(560,200,1540,840),spp,pct)
+            if f<6: [D.objects.remove(o) for o in new]
+        hidden(named('bk2'),True); g_=mat('goldleaf','#ffb01e','#d98408',.4,.6,scale=6,bump=.1); box('bk3',(0,2.27,1.35),(.92,.56,.06),g_,(.35,0,0)); light('POINT',(0,2.0,1.9),'#ffb030',12,.2); state('clocks','gold',(860,440,1240,800),spp,pct,'cage6')
 
 if which=='drill':
     G=junkmats(); 
@@ -265,3 +325,7 @@ if which=='belfry':
     lantern((5.0,2.6,2.6),M['lamp'],M['iron'],1.2,130,hang=(5.0,2.6,6.2)); lantern((-4.6,2.6,2.7),M['lamp'],M['iron'],1.2,130,hang=(-4.6,2.6,6.2)); lathe('fc',[(.6,0),(.6,.3),(.45,.5),(.42,3)],(-5.6,-4.6,0),M['pale'],10,idx=2,smooth=False)
     light('SUN',(0,0,0),'#a8b8ff',1.3,.05).rotation_euler=Euler((radians(60),0,radians(-30))); light('AREA',(0,-7,5),'#ffd8b0',420,7,(0,3,2.2)); light('AREA',(-8,8,6),'#8fa8ff',900,6,(0,3,3)); world((.12,.13,.32),.9); standard((0,-11.5,2.9),(0,3,2.35),31)
     end({'bell':(0,2,3.3),'clapper':(0,2.4,2.2),'rope':(1.75,1.5,1.4),'hatch':(-6.2,1.7,.4),'chair':(5.6,2.4,.6),'sign':(3.6,3.2,1.75),'table':(6.75,2.2,.9),'view':(-2,8,2),'lh1':(-34,130,-7),'lh2':(26,130,-7)})
+    if CHANGES: # the bell, its clapper and its rope, each on their own, and the tower without them
+        bell=named('be','bn')+[o for o in D.objects if o.type=='FONT' and o.data.body=='LAST']; clap=named('cp','cr'); rope=named('ro')+at((1.76,1.56,1.275),.06); print('BELL',project({'pivot':(0,2.7,5.45)}),len(rope))
+        layer('belfry','bell',(850,170,1250,620),bell,spp,pct); layer('belfry','clapper',(990,300,1110,650),clap,spp,pct); layer('belfry','rope',(1210,100,1340,860),rope,spp,pct)
+        hidden(bell+clap+rope,True); state('belfry','nobell',(820,60,1420,980),spp,pct)

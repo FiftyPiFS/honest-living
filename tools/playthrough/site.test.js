@@ -42,6 +42,14 @@ test('every picture and icon the pages and the manifest mention is there', async
   for (const i of [...man.icons, ...man.screenshots]) { const b = await readFile(resolve(root, i.src)); if (i.type === 'image/png') assert.equal(`${b.readUInt32BE(16)}x${b.readUInt32BE(20)}`, i.sizes, i.src); }
 });
 
+test('every room can be drawn with less movement', async t => { // it used to go black in rooms that nobody walks through
+  const s = await site(), p = await open(t, s.url + 'play.html', { reducedMotion: 'reduce' }); await ready(p); await play(p);
+  await p.evaluate(async () => {
+    const [{ G }, { load }, { ROOMS }] = await Promise.all(['src/engine/state', 'src/engine/draw', 'content/rooms/index'].map(f => import(`/${f}.js`)));
+    for (const id in ROOMS) for (const f of [{}, { ch2: 1, ch3: 1, orrery: 1 }, { ch2: 1, ch3: 1, ch4: 1, ch5: 1 }]) { await load(id); G.room = id; Object.assign(G.f, f); for (let i = 0; i < 3; i++) await new Promise(requestAnimationFrame); }
+  }); assert.deepEqual(p.errors, []);
+});
+
 test('the page lists all the code the game starts with', async t => {
   const s = await site(), p = await open(t, s.url + 'play.html'); await ready(p); const listed = await p.evaluate(() => [...document.querySelectorAll('link[rel=modulepreload]')].map(l => l.getAttribute('href')));
   const used = new Set(s.asked.filter(f => f.endsWith('.js'))); assert.deepEqual([...used].sort(), [...listed].sort()); assert.ok(listed.length > 20); assert.deepEqual(p.errors, []);

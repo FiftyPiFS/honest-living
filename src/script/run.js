@@ -34,7 +34,7 @@ const DO = {
   enter: async (room, x, y, side = 'right') => enter(room, +x, +y, SIDE[side]), voyage: async route => voyage(route),
   card: async () => card(...book.chapters[chapter()].card), begin: n => beginChapter(+n), refuse: () => refuse('take'),
   walk: (x, y) => walk(+x, +y), reach: async ms => { actor.reach = 1; if (ms) { await wait(+ms); actor.reach = 0; } }, lower: async () => { actor.reach = 0; },
-  face: async side => { actor.dir = SIDE[side]; }, mood: async m => { actor.mood = MOOD[m]; }, stroll: async (who, x) => stroll(G.room, who, +x), watch: async x => { view.focus = x && +x; },
+  face: async side => { actor.dir = SIDE[side]; }, mood: async m => { actor.mood = MOOD[m]; }, stroll: async (who, x) => stroll(G.room, who, +x), watch: async (x, hold) => { view.focus = x && +x; view.hold = hold ? view.focus : undefined; },
   run: async (name, n) => PIECES[name](n)
 };
 

@@ -66,3 +66,29 @@ def aux2(path,pct):
 def dump(name,pts): json.dump(project(pts),open(f'out/{name}.json','w')); print(name,open(f'out/{name}.json').read())
 def hidden(objs,v):
     for o in objs: o.hide_render=v
+# ---- pictures of one corner of a room, for things that change or move during the story. See "Things that change" in README.md
+def at(p,r=.05):
+    """everything whose middle is within r of p"""
+    bpy.context.view_layer.update(); o=[]
+    for q in D.objects:
+        if q.type not in ('MESH','CURVE','FONT'): continue
+        c=sum((q.matrix_world@Vector(b) for b in q.bound_box),Vector())/8
+        if (c-Vector(p)).length<=r: o.append(q)
+    return o
+def named(*ns): return [o for o in D.objects if o.name.split('.')[0] in ns]
+def turn(objs,p,axis,a):
+    """turn things about the point p"""
+    X=Matrix.Translation(p)@Matrix.Rotation(a,4,axis)@Matrix.Translation(-Vector(p)); bpy.context.view_layer.update()
+    for o in objs: o.matrix_world=X@o.matrix_world
+def shot(room,name,box,spp,pct,kind,on=None):
+    s=bpy.context.scene; W,H=s.render.resolution_x,s.render.resolution_y; x0,y0,x1,y1=box; r=s.render
+    r.use_border=r.use_crop_to_border=True; r.border_min_x=x0/W; r.border_max_x=x1/W; r.border_min_y=1-y1/H; r.border_max_y=1-y0/H
+    shoot(f'{ROOT}/out/{room}_{name}.png',spp,pct); r.use_border=r.use_crop_to_border=False
+    json.dump({'name':name,'box':box,'kind':kind,'on':on},open(f'out/{room}_{name}.state.json','w'))
+def state(room,name,box,spp,pct,on=None):
+    """the room as it is now, but only the box. What differs from the main picture (or from the state called `on`) becomes a see-through picture"""
+    shot(room,name,box,spp,pct,'state',on)
+def layer(room,name,box,objs,spp,pct):
+    """only these things, on nothing, so that the game can move them"""
+    s=bpy.context.scene; was=[o for o in D.objects if o.type in ('MESH','CURVE','FONT') and not o.hide_render and o not in objs]; hidden(was,True); hidden(objs,False)
+    s.render.film_transparent=True; s.render.image_settings.color_mode='RGBA'; shot(room,name,box,spp,pct,'layer'); s.render.film_transparent=False; s.render.image_settings.color_mode='RGB'; hidden(was,False)

@@ -169,4 +169,12 @@ for a,b in (((.14,3.0,4.5),(.12,2.86,4.12)),((.96,3.0,4.5),(.94,2.86,4.08)),((.2
 box('cg',(.98,2.78,3.33),(.74,.02,.17),paper,(0,.07,0),.002); text('mind the goose',(.98,2.765,3.33),.1,ink,(pi/2,.07,0))
 pts={'quibb':(bx,by-.2,1.16),'qw0':(bx-.7,by-.5,1.16),'qw1':(bx+.7,by-.5,2.28),'pel':(-1.25,2.05,.5),'pelf':(-1.25,2.0,0),'tull':(sx+.05,sy+.35,1.1),'tc':(sx,sy-.6,1.1),'cat':(1.4,2.1,2.8),'fry':(sx+.75,sy-.15,1.42),'buns':(sx-.7,sy-.3,1.25),'clock':(-1.72,3.5,3.05),'stairs':(-6.35,3.9,0),'edge':(7.15,3.9,0),'arch':(.6,4.2,1.5),'pole':(bx+1.3,by-.7,1.3),'bell':(bx+.55,by-.72,1.25),'wool':(-.55,2.1,.25),'loor':(bx,by-.7,0),'sign':(bx,by-.8,2.7),'g1':(0,-2.6,0),'g0':(0,2.4,0),'gl':(-7,2.4,0),'gr':(7.1,2.4,0),'k1':(0,-1,0),'k2':(0,-1,1.35),'k3':(0,2.2,0),'k4':(0,2.2,1.35),'rail':(.6,4.8,.62)}
 json.dump(project(pts),open('out/market.json','w')); print(open('out/market.json').read())
-shoot(ROOT+'/out/market.png',spp,pct); aux(ROOT+'/out/market_aux.png',45,pct)
+if sys.argv[3:]!=['states']: shoot(ROOT+'/out/market.png',spp,pct); aux(ROOT+'/out/market_aux.png',45,pct)
+if pct: # things that change
+    from lib2 import at,hidden,state
+    red=at((-.62,2.1,.2),.03); hidden(red,True); state('market','nored',(1060,690,1190,800),spp,pct); hidden(red,False)
+    for a_,l_,w_ in((240,.23,.028),(320,.15,.036)): t=radians(a_); box('hd',(-1.72+l_*.42*sin(t),3.47,3.05+l_*.42*cos(t)),(w_,.015,l_),iron,(0,t,0),0); lathe('hs',[(0,-.008),(.035,0),(0,.008)],(-1.72+l_*sin(t),3.47,3.05+l_*cos(t)),iron,4,(pi/2,0,0))
+    lathe('hc',[(0,0),(.022,0),(0,.02)],(-1.72,3.465,3.05),iron,10,(pi/2,0,0)); state('market','clockgoing',(890,260,1050,410),spp,pct)
+    for t in [o for o in D.objects if o.type=='FONT' and '*' in o.data.body]:
+        bpy.context.view_layer.update(); was=t.dimensions.x; left=t.data.body[0]=='*'; t.data.body=t.data.body.replace('*',''); bpy.context.view_layer.update(); t.location.x+=(was-t.dimensions.x)/2*(1 if left else -1)
+    state('market','nostar',(1760,400,2060,740),spp,pct)

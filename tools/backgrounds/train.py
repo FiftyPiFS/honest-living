@@ -1,8 +1,8 @@
 import sys, os; sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from lib2 import *
-pct=int(sys.argv[1]); spp=int(sys.argv[2]); which=sys.argv[3:] or ['wagon','far','near']
+pct=int(sys.argv[1]); spp=int(sys.argv[2]); which=sys.argv[3:] or ['wagon','far','near']; STATES='states' in which # only the small pictures of things that change
 W,H=2100,1080
-if 'wagon' in which:
+if 'wagon' in which or STATES:
     s=reset(); lib._m.clear(); R.seed(31); M=mats(); s.render.film_transparent=True
     S=Soup()
     for i in range(16): S.box((0,-6.6+i*.62,-.06),(24,.59,.12),(0,0,R.uniform(-.001,.001)),.004)
@@ -53,7 +53,10 @@ if 'wagon' in which:
     light('SUN',(0,0,0),'#b6ccff',2.6,.08).rotation_euler=Euler((radians(52),0,radians(32))); light('AREA',(0,-7,6),'#9fb2f0',700,7,(0,2,.5)); light('AREA',(-2,7,4),'#8fd0ff',700,5,(-2,1.5,.8)); world((.22,.3,.5),.7)
     cam((0,-11.5,2.9),(0,3,1.75),33,W,H)
     dump('train',{'rime':(4.55,1.3,0),'brake':(bx,by-.2,1.35),'barrel':(1.95,1.4,.95),'mail':(-2.35,1.1,.4),'fish':(-3.35,1.6,.65),'icetop':(-5.7,2,2.13),'icetop2':(-.35,2,2.07),'van':(vx,vy-1,1.4),'door':(vx+.72,vy-.9,1),'chim':(vx+1.3,vy+.2,4.0),'lant':(-4.3,1.4,2),'edge':(0,3.25,0)})
-    shoot(ROOT+'/out/train.png',spp,pct); aux2(ROOT+'/out/train_aux.png',pct)
+    # the ice on the brake thaws, so it is left out of the main render. The mountains move behind it, so it has to be see-through
+    ice_=named('ic','ifz'); hidden(ice_,True)
+    if not STATES: shoot(ROOT+'/out/train.png',spp,pct); aux2(ROOT+'/out/train_aux.png',pct)
+    hidden(ice_,False); state('train','brakeice',(1440,540,1650,720),spp,pct)
 def strip(name,L,rx,ry,z0,build,sky_=None,transp=False):
     s=reset(); lib._m.clear(); R.seed(5); M=mats(); build(M,L); s.render.film_transparent=transp
     c=D.cameras.new('c'); c.type='ORTHO'; c.ortho_scale=L; c.clip_end=900; o=D.objects.new('c',c); bpy.context.collection.objects.link(o); hh=L*ry/rx; o.location=(0,-120,z0+hh/2); o.rotation_euler=(pi/2,0,0); s.camera=o; s.render.resolution_x=rx; s.render.resolution_y=ry

@@ -13,23 +13,36 @@ talk, use
   sallow: What are you telling it for?
   tobin: She only steals things that are worth it. She's got standards.
   sound meow
-  stroll evidence 420
   run cat-jumps-up
   sound step
   sallow: It's on my COUNTER.
   tobin: Shh. She's working.
-  wait 900
-  tobin: Not the red one. She sniffed it, and she looked insulted.
-  wait 600
-  tobin: Not the blue one. She sat on it.
+  watch 1180 hold
+  run cat-sniffs-red
   wait 700
+  run cat-insulted
+  tobin: Not the red one. She sniffed it, and she looked insulted.
+  run cat-sits-on-blue
+  wait 500
+  tobin: Not the blue one. She sat on it.
+  run cat-takes-green
   sound snip
   tobin: The green one! She's got the green one!
   sallow: HOLD THAT CAT!
   sound meow
   run cat-runs-off
-  wait 500
-  tobin: Evidence. Drop it. DROP it. ...She's dropped it. She's only in it for the chase.
+  watch
+  tobin: Evidence. Drop it. DROP it.
+  run cat-drops-ring
+  sound step
+  tobin: ...She's dropped it. She's only in it for the chase.
+  walk 400 870
+  face right
+  reach 350
+  run pick-up-ring
+  walk 1120 870
+  reach 350
+  run ring-goes-back
   sallow: The green one. Well, I'll be redeemed. Thirty years in the trade, and I'm out-valued by a cat.
   sallow: Here. One wick. If anybody asks, you found it down the side of something.
   borrow wick
@@ -37,7 +50,8 @@ talk, use
   tobin: It's not mine either, Mother Sallow. It's going back where it came from.
   sallow: You're not very good at being a Latch, are you?
   tobin: No. I'm getting worse every day.
-  run cat-comes-back
+  run cat-leaves
+  watch
 use bun
   tobin: She only wants it if it's somebody else's.
 use wool

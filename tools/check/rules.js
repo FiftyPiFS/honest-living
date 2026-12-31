@@ -19,7 +19,7 @@ export function check(world) {
   const TAKES = {
     item: (v, at) => known(world.items, v, 'item', at), flag: () => {}, room: (v, at) => known(Object.keys(rooms), v, 'room', at), sound: (v, at) => known(world.sounds, v, 'sound', at), piece: (v, at) => { ran.add(v); known(world.pieces, v, 'set piece', at); },
     entry: (v, at) => known(world.ledger, v, 'ledger entry', at), person: (v, at) => known(world.people, v, 'person', at), tune: (v, at) => known(world.tunes, v, 'tune', at), route: (v, at) => known(world.routes, v, 'route on the map', at), chapter: (v, at) => known(chapters.map(c => String(c.number)), v, 'chapter', at), side: (v, at) => known(['left', 'right'], v, 'side', at), mood: (v, at) => known(['happy', 'plain', 'sad'], v, 'mood', at),
-    ms: number, x: number, y: number, n: number
+    hold: (v, at) => known(['hold'], v, 'way to watch', at), ms: number, x: number, y: number, n: number
   };
   function number(v, at) { if (!/^-?\d+$/.test(v)) errors.push(`${at}: "${v}" should be a number`); }
   function command({ do: name, args = [] }, at) {

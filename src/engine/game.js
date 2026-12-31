@@ -16,7 +16,8 @@ let started = false, marks = [];
 window.claude?.hot?.snapshot?.(() => ({ G, started }));
 // saves from before these were fixed could be stuck for good: hand back whatever went missing
 function mend() {
-  const f = G.f; if (f.ch3 && !f.ch5 && !has('order')) { G.inv.push('order'); const l = G.led.find(q => q[0] === 'gap'); if (l) l[1] = 0; }
+  const f = G.f;
+  if (f.ch3 && !f.ch5 && !has('order')) { G.inv.push('order'); const l = G.led.find(q => q[0] === 'gap'); if (l) l[1] = 0; }
   if (f.ch5 && f.cosyoff && f.muffled) { f.muffled = 0; if (!has('cosy') && G.led.some(l => l[0] === 'cosy' && !l[1])) G.inv.push('cosy'); }
   // turning the sluice a second time used to empty his bag. This is everything he must be holding, going by what has happened since chapter two
   if (!f.ch3) return; const owed = i => G.led.some(l => l[0] === i && !l[1]);
@@ -31,8 +32,8 @@ function mend() {
 }
 const mark = () => Object.values(ROOMS).flatMap(r => (r.npcs || []).map(n => [n, { walk: 0, phase: 0, flip: undefined, ...n }])); // where everybody stands before anything has happened
 async function begin(how) {
-  audio(); ac?.resume?.(); $('#title').hidden = true; $('#hud').hidden = false; Object.assign(anim, { umb: 0, quill: 0, sit: 0, water: 0, trainX: null, red: 0, speed: 1, ox: 0, happy: 0, ring: 0, needle: undefined }); for (const [n, was] of marks) Object.assign(n, was); actor.mood = 0; actor.pole = 0;
-  if (how === 'cont') { if (G.room === 'ship' && G.f.scrubbed) { G.room = 'rock'; G.x = 330; G.y = 890; G.inv = [...G.inv.filter(i => !/brush/.test(i) && i !== 'pole'), 'pole']; } if (G.f.wet) anim.water = anim.umb = 1; mend(); } else setG(fresh());
+  audio(); ac?.resume?.(); $('#title').hidden = true; $('#hud').hidden = false; Object.assign(anim, { umb: 0, quill: 0, sit: 0, water: 0, trainX: null, red: 0, speed: 1, ox: 0, happy: 0, ring: 0, needle: undefined, doze: undefined, loot: '', cage: undefined, buns: [] }); for (const [n, was] of marks) Object.assign(n, was); actor.mood = 0; actor.pole = 0; actor.tool = ''; actor.visit = (actor.visit || 0) + 1;
+  if (how === 'cont') { if (G.room === 'ship' && G.f.scrubbed) { G.room = 'rock'; G.x = 330; G.y = 890; G.inv = [...G.inv.filter(i => !/brush/.test(i) && i !== 'pole'), 'pole']; } if (G.f.wet) anim.water = anim.umb = 1; mend(); G.f.telling = 0; } else setG(fresh()); // telling is timed by a clock that starts again with the page
   const c = CHAPTERS[['one', 'two', 'three', 'four', 'five'].indexOf(how)]; if (c) { c.start?.(); if (c.at) [G.room, G.x, G.y] = c.at; }
   await load(G.room); actor.x = G.x; actor.y = G.y; cutTo(G.x); setLit(G.f.lit ? 1 : 0); wh.y = G.f.whale ? 560 : 1300; started = true; music(G.room); $('#place').textContent = ROOMS[G.room].name; drawInv(); line();
   if (c) run(() => beginChapter(c.number));

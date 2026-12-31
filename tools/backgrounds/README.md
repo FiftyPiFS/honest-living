@@ -101,6 +101,18 @@ Each scene also renders `out/<name>_aux.png` (12 samples, no denoise, raw colour
 
 webp quality is 80 to 90, set in each line. `drill_r0-4` replace the area 740 x 780 at x 560, y 0.
 
+## Things that change
+
+When something in the picture comes, goes or moves during the story, it gets a small picture of its own, rendered in the same scene and light. They are at the end of each room's scene, after the main render:
+
+- `state(room, name, box, ...)` renders the box as the scene is at that moment. Hide or move things first, and put them back afterwards. `post2.py` keeps only what differs from the main picture. If it goes on top of another state, name that one with `on=`
+- `layer(room, name, box, things, ...)` renders those things alone, so the game can move them: the bell, its clapper and rope, the planets, the flag
+- `at(point)` and `named(name)` find things, `hidden(things, True)` hides them, `turn(things, point, axis, angle)` turns them
+
+`python build.py belfry --states` renders only these, which takes seconds. It needs the room's full render in `out/`. The results are `site/<room>_<name>.webp`.
+
+In the game, list a picture in the room's `props` with `at: [x, y]`, the top left corner of its box, and `when`. Anything that moves goes in `extra` and is drawn by the room's own code with `piece()`. If you change the main picture, render its small ones again too.
+
 ## Adding a sign
 
 Make it the way whoever put it up there would have: Sump Street ropes up odd boards, the Edge hangs out a bedsheet, the Office of Days has gilt and velvet. No two places should have the same one.
@@ -119,6 +131,7 @@ sign('NO CREDIT\nNo. Not even you.', (-.6, 2.2, 2.6), 1.6, .5, M['wood'], M['cre
 - Fonts: `fonts/chelsea.ttf` (signs) and `fonts/elite.ttf` (typed notices). Add `font='fonts/elite.ttf'` to switch
 - A new object uses up some random numbers, so small scattered things built after it can shift. Add signs late in the scene to avoid it
 - A sign that only appears later in the story needs a picture of its own. The harbour's tram stop is built after the main render, rendered again as `out/harbour_tram.png`, and post2.py keeps only what changed, as `harbour_tram.webp`
+- The same goes for anything a character takes. The green ring in Mother Sallow's case is left out of `hock.webp` and saved as `hock_ring.webp`, because the cat runs off with it
 - To make it clickable or readable in the game, add it to the room's `spots` list in the game's code as well
 
 ## What no longer exists
