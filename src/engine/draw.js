@@ -229,6 +229,7 @@ function tobin() {
       mood: actor.mood,
       pole,
       tool: actor.tool,
+      landed: anim.landed,
     }),
     actor.x + Math.sin((actor.jolt || 0) * Math.PI) * 13 * (actor.joltDir || 1),
     actor.y,

@@ -7,9 +7,10 @@ use pole
   reach
   wait 500
   sound whoomp
-  lower
   lose pole
   borrow flame2 as litpole
+  wait 400
+  lower
   teal: IS SOMETHING ON FIRE?
   tobin: Only a bit, Captain! It's meant to be!
   teal: THAT'S WHAT THEY SAID ABOUT THE LAST ONE!

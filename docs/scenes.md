@@ -59,7 +59,8 @@ Join them with `and`, `or`, `not` and brackets: `[has pole and not (fed or aslee
 | `enter train 420 880 left` | goes to a room, at x and y, facing left (right if you don't say) |
 | `voyage ship` | shows the travel map |
 | `walk 1790 850`, `face left` | moves or turns Tobin |
-| `reach 500` | holds his arm out for that long. `reach` alone keeps it out until `lower` |
+| `reach 500` | holds his arm out for that long. `reach` alone keeps it out until `lower`. Whatever he's using is in his hand, and goes when he loses it |
+| `hold beater` | puts something else in his hand for the next `reach` |
 | `mood happy` | or `plain`, or `sad` |
 | `stroll gran 1130` | somebody else walks to x |
 | `watch 900` | points the view at x, until Tobin next speaks |

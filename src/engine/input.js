@@ -70,8 +70,14 @@ const refuse = why => {
   const l = REFUSALS[why];
   return say('tobin', l[(why === 'take' ? refused++ : Math.floor(T)) % l.length]);
 };
-const act = (id, v, it) =>
-  (spotRule(id, v, it) || (it && itemRule(it, 'use')) || (() => refuse(it ? 'item' : v === 'look' ? 'take' : v)))();
+const act = (id, v, it) => {
+  actor.tool = it || ''; // so that it's in his hand if he reaches
+  return (
+    spotRule(id, v, it) ||
+    (it && itemRule(it, 'use')) ||
+    (() => refuse(it ? 'item' : v === 'look' ? 'take' : v))
+  )();
+};
 const mix = (a, b) => (combine([a, b].sort().join('+')) || (() => refuse('combine')))();
 const chat = it => itemRule(it, 'talk')();
 async function run(f) {
