@@ -1,0 +1,61 @@
+// The High Observatory
+
+# dial1
+look
+  run read-dial 1
+use [orrery]
+  tobin: It's right. I'm leaving it alone. That's harder than you'd think.
+use
+  run turn-dial 1
+  [is sky-set] go sky-wakes
+
+# dial2
+look
+  run read-dial 2
+use [orrery]
+  tobin: It's right. I'm leaving it alone. That's harder than you'd think.
+use
+  run turn-dial 2
+  [is sky-set] go sky-wakes
+
+# dial3
+look
+  run read-dial 3
+use [orrery]
+  tobin: It's right. I'm leaving it alone. That's harder than you'd think.
+use
+  run turn-dial 3
+  [is sky-set] go sky-wakes
+
+# orrery
+look [orrery]
+  tobin: It's all going round. Slowly, like it's got somewhere to be and it isn't worried about it.
+look
+  tobin: It's all the isles and the moon and the sun, on brass rings, and it's stopped.
+  tobin: There's a plate on the stand. 'To wake the heavens: set the ISLE where you stand, the MOON as she shines, and the HOUSE where the sun is lodging.'
+  set platread
+
+# dbooks
+look
+  tobin: Two hundred years of almanacs. Every day there's ever been, and what it was for.
+  tobin: This one's got the houses of the sun. 'In Brumaris the sun lodges with the Whale. In Niveus, with the Hare. In spring he goes to the Key, and stays too long.'
+  set houseread
+  tobin: It's Niveus now. You can tell. My nose has gone.
+
+# dout
+use
+  enter rock 1660 890 left
+
+== sky-wakes
+  set orrery
+  sound rumble
+  music lit
+  wait 1300
+  tobin: It's moving! It's all MOVING!
+  wait 900
+  sound bell
+  tobin: The little moon's gone round behind the big one. And the sun's in the Hare. And there's a tiny brass flag come up, and it says...
+  tobin: 'DAY OF FILIUS.'
+  dame: I HEARD THAT! What does it SAY?
+  tobin: IT SAYS IT'S TODAY, MA'AM!
+  dame: I KNEW IT! Come out here, young man, and bring me something to sign!

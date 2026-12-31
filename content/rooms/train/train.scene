@@ -1,0 +1,66 @@
+// The Number Seven: the same in every chapter, unless a chapter says otherwise
+
+# tcat
+look
+  tobin: Evidence! How did you get on a moving train?
+  wait 500
+  tobin: She's sat on the coldest thing she could find, and she's looking at me like it's my fault.
+talk
+  rime: Is that your cat?
+  tobin: There's no proof of that.
+take
+  tobin: I think she's stuck on. She'll come off when she's thawed, or offended.
+
+# rime
+look
+  tobin: Miss Rime. She's either a very big person or a very big coat with a voice in it.
+take
+  rime: You couldn't lift me with a crane, pet. They've tried.
+
+# brake
+take
+  tobin: I think it's better on the train.
+
+# salt
+look
+  tobin: 'Salt skyfish.' The fish are mostly gone. What's left is the saltiest water in the world, with one face in it.
+take
+  tobin: Miss Rime? Whose is this?
+  rime: The fish were mine. The water's nobody's. Nobody's ever wanted it.
+  tobin: I'd need something to carry it in.
+use
+  tobin: I'd need something to scoop it with. I'm not using my hat.
+
+# fish
+look
+  tobin: There's a fish in there. It looks surprised.
+  rime: That's Gerald. He's been up and down this line for years. Nobody's had the heart.
+take
+  tobin: He's happy where he is. Well. He's surprised where he is.
+
+# tlamp
+look
+  tobin: Somebody lit that. Somebody did it nicely, too. You notice, once it's your job.
+take
+  refuse
+
+# ice
+look
+  tobin: Ice from the pole. It'll be somebody's drink by Gratia. Or somebody's drain.
+take
+  tobin: It's cold, it's heavy, and by the time I'd got away with it there'd be no evidence. ...No, not you, Evidence. Stay there.
+use
+  tobin: Cold.
+
+# van
+look
+  tobin: The brake van. There's a stove in there, and a chair, and a picture of a different, smaller train.
+use
+  rime: Crew only. And you're only crew from the ankles down.
+
+# view
+look
+  tobin: Mountains. Actual mountains. I thought they'd be further apart.
+  tobin: And there's green light in the sky, just hanging there, and nobody charging for it.
+take
+  tobin: Uncle Maddock always said think big.

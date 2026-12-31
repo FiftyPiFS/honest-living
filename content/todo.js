@@ -19,27 +19,6 @@ t('flame', 1, f => f.wicked && !f.lit && !has('litpole'), "Light the pole.", "Mr
 t('wool', 1, f => f.lit && !f.woolback, "Take Aunt Pel's wool back.", "It's on the ground at the Edge if I haven't picked it up.");
 t('ref', 1, f => f.woolback && !f.ref, "Ask Aunt Pel for a reference.");
 t('fin1', 1, f => f.ref, "Take the reference and the pole to Mrs Quibb.");
-// two
-t('form', 2, f => !f.form, "Find out how you un-cancel a day.", "Mrs Quibb knows all the forms.");
-t('scarf', 2, f => f.form && !f.scarf, "See Aunt Pel before I go.");
-t('go2', 2, f => f.scarf && any('market', 'edge'), "Get to the old Edge-fall.", "There's a pipe path at the Edge, past the notice, on the far right.");
-t('train', 2, f => at('falls') && !f.back, "Stop the ice train.", "It's a request stop. The signal has to show RED.", "The red glass has gone. Mr Marl gives you a souvenir if you let him do his tour.", "Put the red glass in the signal, light the pole at Mr Marl's stove, then light the signal.");
-t('ox', 2, f => at('summit') && !f.fed, "Get Dorothy off the line.", "Ulla says she only moves for dinner. That means the gong AND something in the trough.");
-t('beat', 2, f => at('summit') && !f.propped, "Get the gong beater.", "It's holding the stove shut. Something else will have to do that instead: stiff, and not wood.", "Things freeze solid the moment they come out of the water here.", "Take the line from the crate, tie it to the pole, and fish in the hole. Then use the fish on the stove.");
-t('hay', 2, f => at('summit') && !f.troughful, "Put something in the trough.", "The hay's frozen solid. It wants a saw.", "Ulla will lend her saw if I do her sum. Look at the Number Seven to count the blocks on a truck.", "Seven blocks, three trucks, four hundredweight each: eighty-four. Then saw the hay and put it in the trough.");
-t('brake', 2, f => at('train') && !f.thaw, "Free the brake.", "Salt melts ice. That barrel's full of brine.", "Ask Miss Rime if there's anything to carry it in.", "Use the mug on the barrel, then the brine on the brake.");
-t('brake2', 2, f => at('train') && f.thaw, "Use the brake!");
-t('harb', 2, f => at('harbour') && !f.sail, "Find out why nobody can sail.", "There's a notice board by the harbour office.", "Look at the DATE on that order. Then talk to the harbourmaster about it.");
-t('harb2', 2, f => at('harbour') && f.sail, "Up the gangplank, berth four.");
-t('whale', 2, f => at('ship') && !f.scrubbed, "Get the ship moving.", "Look over the gap in the rail.", "She's got an itch. The Captain's holding a brush, but he'll only let go if somebody's honest with him about what's down there.", "The brush is too short. Tie it to the pole.");
-t('dame', 2, f => at('rock') && !f.letters2, "Give Dame Ferrant her letters.");
-t('warm', 2, f => any('rock', 'dome') && f.asked && !f.warm, "Warm up Dame Ferrant's hands.", "Aunt Pel gave me something for whoever's cold.");
-t('ink', 2, f => any('rock', 'dome') && f.asked && !f.inkok, "Thaw the ink.", "It wants something warm to sit on it.", "Somebody on this island likes sitting on things. She's got four legs.");
-t('dome', 2, f => any('rock', 'dome') && f.asked && !f.domeopen, "Get into the Observatory.", "The door's a block of ice. A flame would do it.", "There's a lantern on the front of the ship. Light the pole at that.");
-t('orr', 2, f => any('rock', 'dome') && f.domeopen && !f.orrery, "Set the great orrery.", "Read the plate on the orrery. It wants three things: where I am, how the moon looks, and where the sun's lodging.", "The almanacs say where the sun lodges in each month. It's Niveus. For the moon, look at the sky outside.", "ISLE: Cantle. MOON: Thin. HOUSE: Hare. Tap a dial to turn it.");
-t('sign2', 2, f => any('rock', 'dome') && f.warm && f.inkok && f.orrery && !f.signed, "Get the form signed!", "Talk to Dame Ferrant.");
-t('home', 2, f => any('rock', 'dome') && f.signed, "Back to the ship, and home.");
-t('sluice', 2, f => at('falls') && f.back, "Make the city notice today.", "I've got a key.", "Use the key on the sluice wheel.");
 }
 
 export { setupTodo };

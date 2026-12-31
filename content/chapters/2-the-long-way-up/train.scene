@@ -1,0 +1,126 @@
+// The Number Seven
+
+# tcat
+use brine
+  tobin: She's interested. That's not a good sign.
+
+# rime
+talk, use
+  * Is there anything I could borrow? [brakeseen and not thaw and not mug]
+    rime: You can have the lend of my mug. Tea's frozen in it anyway. Hang on...
+    sound snip
+    rime: There. That's the tea out. Mind your foot.
+    set mug
+    borrow mug
+  * What's the matter with the brake?
+    set brakeseen
+    rime: Froze up at the summit. And in ten minutes we're at the harbour bend, with four hundred tons of ice and a strong sense of direction.
+    tobin: What's past the harbour bend?
+    rime: Harbour. Then no harbour.
+  * Whose are those letters? [mailseen and not letters]
+    go take-mail
+  * Do you know how to get to Cantle Rock?
+    rime: My cousin Ambrose does the packet run. He'll take you. Only don't mention the height.
+    tobin: The height of what?
+    rime: Anything.
+  * Bye, Miss Rime. (end)
+    rime: Where are you going to GO, pet? It's a train.
+use scarf
+  rime: Me? Cold? Pet, I've got a coat under this coat.
+use mug
+  rime: You hang on to it till you've done with it.
+use brine
+  rime: I've had worse. But I was asleep.
+use letters
+  rime: Don't give them to ME. I'm the reason they get lost.
+
+# brake
+look
+  set brakeseen
+  [thaw]
+    tobin: The brake. Dripping, but willing.
+  otherwise
+    tobin: The brake wheel. It's frozen solid. There's icicles on its icicles.
+use
+  set brakeseen
+  [not thaw]
+    reach 500
+    tobin: Hnnngh. It won't budge. It's all ice.
+    rime: Aye. And no fires near the load! That's not cargo dripping, that's wages!
+    stop
+  [not letters]
+    rime: Before you do! Those purple letters in the sack: take them, will you? They'll only get pulped, and I can't bear it.
+    set letters mailseen
+    borrow letters
+    tobin: 'Dame Isolde Ferrant, Cantle Rock.' That's HER! She's been writing all along!
+  rime: Harbour bend! Lean on it, pet, LEAN ON IT!
+  face right
+  reach
+  sound brake
+  run long-brake
+  lower
+  sound hiss
+  wait 500
+  rime: Six inches. There's six inches of harbour left, look.
+  tobin: Here's your mug, Miss Rime.
+  lose mug
+  set mugback
+  settle mug
+  sound get
+  rime: You brought it BACK. I've lost nineteen mugs on this line.
+  rime: Down on the quay, berth four, the Second Thoughts. That's our Ambrose. Tell him Hanneke sent you, and don't tell him anything else.
+  voyage ship
+  run full-speed
+  enter harbour 230 880
+  tobin: Oh.
+  wait 500
+  tobin: I didn't know there was this much OUTSIDE.
+  tobin: Berth four. And there's a lady shouting at the weather.
+use pole
+  tobin: I could hit it. But it's lent, and so's my arm, practically.
+use brine
+  reach 500
+  sound hiss
+  lose brine
+  set thaw
+  gain mug quietly
+  tobin: It's working! It's fizzing! It smells like a funeral in a harbour!
+  rime: Salt! Well, I'll go to the Undersky. Twenty years I've been swearing at that wheel.
+
+# salt
+use mug
+  lose mug
+  gain brine quietly
+  sound splash
+  tobin: One mug of brine. Mr Tull puts it on his step in Niveus, so nobody slips over before they've paid.
+
+# mail
+look [letters]
+  tobin: The rest are just bills. They can look after themselves.
+look
+  go read-mail
+take, use
+  go take-mail
+
+# ice
+use litpole
+  rime: PUT THAT OUT. That's wages!
+use mug
+  tobin: That's making it worse, isn't it.
+
+== take-mail [letters]
+  tobin: I've got the ones that matter.
+
+== take-mail
+  [not mailseen] go read-mail
+  tobin: Miss Rime? What happens to these?
+  rime: Pulped, at the harbour. By order. It's a shame. It's nice paper.
+  tobin: Would it be stealing if I took them back to her?
+  rime: It'd be the opposite, pet. It'd be POST.
+  set letters
+  borrow letters
+
+== read-mail
+  set mailseen
+  tobin: A sack of post marked 'Return to Sender'. There's eleven letters in the same handwriting. Purple ink. 'From Dame Isolde Ferrant, Astronomer Royal, Cantle Rock.'
+  tobin: She HAS been writing. Somebody's been sending them back. 'Refused, by order, C. Holm.'

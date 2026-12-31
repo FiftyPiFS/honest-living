@@ -1,0 +1,193 @@
+// Cantle Rock
+
+# blamp
+use pole [domeopen]
+  tobin: The door's open. I don't need it lit.
+use pole
+  reach
+  wait 500
+  sound whoomp
+  lower
+  lose pole
+  borrow flame2 as litpole
+  teal: IS SOMETHING ON FIRE?
+  tobin: Only a bit, Captain! It's meant to be!
+  teal: THAT'S WHAT THEY SAID ABOUT THE LAST ONE!
+
+# dame
+talk, use
+  go dame-talk
+use letters
+  go give-letters
+use scarf [not asked]
+  dame: What's this? I'm not cold. I have not been cold since Brumaris. I have simply been... stationary.
+  tobin: I'd better find out what's wrong first.
+use scarf
+  lose scarf
+  set warm
+  sound get
+  dame: Oh.
+  wait 400
+  dame: Who made this?
+  tobin: Aunt Pel. She said it was for whoever's cold.
+  dame: It has no pattern whatsoever. It's the most sensible thing anybody has sent me in years.
+  go try-sign
+use form [not letters2]
+  go dame-talk
+use form [not asked]
+  go ask-sign
+use form
+  go try-sign
+use inkice
+  dame: I can see that it's ink, young man. I need it to be ink that MOVES.
+use ink
+  go try-sign
+use order
+  dame: That's yours now. Do try not to fold it through a Tuesday. ...It's an expression.
+use litpole
+  dame: How kind. But I should like to be warmed, not finished.
+
+# inkwell
+look [ink]
+  tobin: There's a ring where the ink was.
+take, use [ink]
+  tobin: I've already got it.
+take, use [not asked]
+  tobin: It's hers. I'll talk to her first.
+take, use
+  set ink
+  borrow ink as inkice
+  tobin: May I borrow this, ma'am? I'll bring it back runnier.
+  dame: Do. It's no use to me as an ornament.
+use litpole
+  dame: NOT NEAR THE CHARTS! They're two hundred years old and extremely keen to burn!
+
+# rcat
+use inkice
+  lose inkice
+  tobin: Evidence. This is a pot of ink. It belongs to the Astronomer Royal, and you're not allowed to sit on it.
+  run cat-sits
+  sound meow
+  wait 1500
+  tobin: There she goes.
+  wait 900
+  dame: Is that cat HATCHING my ink?
+  wait 700
+  run cat-gets-up
+  gain ink
+  set inkok
+  tobin: Done! Runny as anything. There's a hair in it.
+
+# dome
+look [domeopen]
+  tobin: The High Observatory. The door's open, and it's dripping.
+use [domeopen]
+  enter dome 220 880
+use inkice
+  tobin: It's colder in there than it is out here.
+use litpole [domeopen]
+  stop
+use litpole
+  reach
+  sound hiss
+  wait 1600
+  lower
+  set domeopen
+  tobin: It's going. It's running down the door like it's embarrassed.
+  sound splash
+  wait 500
+  lose litpole
+  gain pole
+  settle flame2
+  tobin: Open!
+  dame: You've unfrozen my OBSERVATORY! I've had that on my list since autumn!
+use pole
+  tobin: It's not lit. I'd just be knocking.
+
+# packet
+use [signed]
+  teal: Is it DOWN? The way home? It's down, isn't it.
+  tobin: It's down, Captain. But I'll tell you what everything is as we go past it.
+  teal: ...Would you? Would you really?
+  set back
+  voyage home
+  [owes glass] settle glass
+  enter falls 1250 880 left
+  tobin: Late Under-sun. I've got a quarter of an hour of good light, one key, and one waterfall. Slightly used.
+
+== dame-talk [signed]
+  dame: Off you go! It's a perfectly good day, and you're standing about in it.
+
+== dame-talk
+  [not metdame]
+    set metdame
+    dame: Stop. What day is it? Don't guess. Everybody guesses.
+    tobin: It's the Day of Filius, ma'am. Only it isn't. It's been cancelled.
+    dame: CANCELLED? By whom?
+    tobin: By you.
+    wait 500
+    dame: I have done no such thing. I've been up here a hundred and ten days, waiting for the Office to answer my letters.
+  [not letters2]
+    [has letters]
+      go give-letters
+      stop
+    stop
+  [not asked]
+    go ask-sign
+    stop
+  go try-sign
+
+== give-letters
+  [not metdame] go dame-talk
+  [letters2] stop
+  return letters
+  set letters2
+  sound get
+  tobin: These are yours, ma'am. They never got there. Somebody's been sending them back.
+  dame: All eleven. Unopened. 'Refused, by order, C. Holm.'
+  dame: Little Casimir. He carried my bags to the boat. 'Take the air, Dame Isolde. Await instructions, Dame Isolde.' And then he sat down in my chair, and he picked up MY PEN.
+  dame: He stole a day! You can't steal a DAY! People have got things ON!
+  go ask-sign
+
+== ask-sign
+  set asked
+  tobin: Would you sign this, please? It's Form Nine-Eleven.
+  dame: A Nine-Eleven! I designed that form! Nobody's ever... Give me my quill!
+  run quill-up
+  wait 1100
+  run quill-down
+  dame: Bother. I can't hold it still. My hands have been cold since Brumaris. And the ink's gone solid.
+  dame: AND it says, just here, in my own handwriting, 'The Astronomer Royal shall first satisfy herself what day it is.' I put that in to annoy my predecessor.
+  tobin: How do you do that?
+  dame: The great orrery. In the dome. It'll want setting, it's been stopped for months, and I can't get IN. The door's a glacier.
+  dame: So. Warm hands, wet ink, and the heavens in working order. I don't ask much.
+
+== try-sign [not letters2 or not asked]
+  go dame-talk
+
+== try-sign [warm and inkok and orrery]
+  run quill-up
+  dame: Warm hands. Wet ink. Stand back, young man, I'm about to be official.
+  wait 1300
+  sound scrub
+  wait 700
+  run quill-down
+  lose form
+  return ink
+  gain order
+  set signed
+  music lit
+  dame: There. One Day of Filius, restored. Now listen, because this is the part they never teach.
+  dame: A signature won't hold a day on its own. It's got to be written into the Master Almanac by the last bell. And until it is, it needs WITNESSES.
+  dame: A day that nobody noticed is very easily mislaid. That's what Casimir's counting on. So make them notice it.
+  tobin: How do you make a whole city notice a day?
+  wait 500
+  dame: Do you know, I've had this in my pocket for nineteen years? It's for the tides.
+  set key
+  borrow key
+  tobin: That's the key to the Edge-fall.
+  dame: Is it? Well, there you are, then. I'd stand well back.
+  music rock
+
+== try-sign
+  run what-she-needs

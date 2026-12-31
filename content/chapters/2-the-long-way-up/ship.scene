@@ -1,0 +1,125 @@
+// The Second Thoughts
+
+# teal
+look [trust]
+  tobin: Captain Teal. Eyes open. Both hands still on the mast, but it's early days.
+talk, use [trust]
+  * How are you doing, Captain?
+    teal: I looked at a cloud. A small one. We've agreed to leave it there.
+  * Can I borrow that brush? [not brush]
+    go lend-brush
+  * Bye, Captain. (end)
+    teal: I'll be here. I'll be EXACTLY here.
+talk, use
+  [not metteal]
+    set metteal
+    teal: Don't tell me.
+    tobin: Don't tell you what?
+    teal: ANYTHING. Is it still there? Down? Is there still a down?
+  * Why've we stopped?
+    teal: We've STOPPED? I thought I'd got used to it! Go and look over the side! Don't tell me what you see!
+    teal: ...No, do. No, don't. ...Tell me if it's a floor.
+  * Why did you become a sailor?
+    teal: I was told there'd be ropes to hold on to. And there ARE. I've no complaints about the ropes.
+  * It's just a very nice floor, Captain. [whale]
+    tobin: It's a very... it's a v... there's a f...
+    wait 500
+    tobin: I can't do it. I'm sorry. I'm not built for it. There ISN'T a floor, Captain.
+    teal: EEEEEEE.
+  * It's a long way down. But the ship's good. [whale] (end)
+    teal: ...How long a way?
+    tobin: All of it. But she's a good ship, and that's a good glow, and there's a whale leaning on us that weighs more than my whole street, and we haven't even creaked.
+    wait 500
+    teal: Thirty years, everyone's told me it's fine, don't look. You're the first one who's told me what it IS.
+    set trust
+    teal: It's... oh. It's very BIG, isn't it? It's rather... Oh, that's lovely. That's horrible. That's lovely.
+    [not brush] go lend-brush
+  * Bye, Captain. (end)
+    teal: Walk softly! Walk in the MIDDLE!
+use scarf
+  tobin: Are you cold, Captain?
+  teal: No, no. This is all terror.
+
+# whale
+look
+  [scrubbed]
+    tobin: She's a different whale.
+  otherwise
+    tobin: A sky-whale. She's got sky-barnacles, all down one side. She's leaning on us like a cow on a gate.
+  [not scrubbed] tobin: That's not an attack. That's an itch.
+use scarf
+  tobin: It'd take Aunt Pel till I was forty.
+use brush
+  tobin: Can't... quite... reach. It's three feet too short. Or she's three feet too far.
+  tobin: If the handle was longer...
+use pole
+  tobin: I'm not poking her with a stick. You wouldn't like it, and you're not even holding up a ship.
+use longbrush
+  go scrub
+
+# gap
+look, use
+  go look-over
+use longbrush [whale]
+  go scrub
+use longbrush
+  go look-over
+use brush [whale]
+  tobin: Can't... quite... reach. It's three feet too short. Or she's three feet too far.
+  tobin: If the handle was longer...
+use brush
+  go look-over
+
+== lend-brush
+  tobin: Could I borrow that brush? The whale's got an itch.
+  teal: This? I've been holding this since Solgram. I thought it was part of the mast. Yes. Take it. That's ONE hand free. Look at me.
+  set brush
+  borrow brush
+
+== scrub [scrubbed]
+  stop
+
+== scrub
+  tobin: Hold still, miss. This won't hurt.
+  face left
+  run scrub-whale
+  set scrubbed
+  run whale-smiles
+  sound whale
+  wait 2400
+  teal: What's it doing? What's it DOING?
+  tobin: She's smiling, Captain.
+  teal: Whales can't smile.
+  tobin: This one's having a go.
+  run whale-pushes
+  sound whoosh
+  tobin: And now she's PUSHING us!
+  teal: Which WAY?
+  tobin: Up!
+  teal: OH, THAT'S THE WORST ONE!
+  lose longbrush
+  gain pole quietly
+  settle brush
+  tobin: Here's your brush back, Captain.
+  set brushback
+  teal: Thank you. I'll just... hold this. With both hands. And the mast.
+  voyage rock
+  run full-speed
+  enter rock 330 890
+  tobin: Cantle Rock. It's the middle of the afternoon, and there's stars out.
+
+== look-over [not whale]
+  tobin: I'll just have a look over the...
+  set whale
+  sound whale
+  wait 2200
+  tobin: WHALE.
+  teal: Did you say 'whale' or 'well'? Say it was 'well'!
+  tobin: She's leaning on us. That's why we've stopped. She's rubbing her side on the hull. Look at all those barnacles; she must be itching mad.
+
+== look-over
+  [scrubbed]
+    tobin: She's a different whale.
+  otherwise
+    tobin: A sky-whale. She's got sky-barnacles, all down one side. She's leaning on us like a cow on a gate.
+  [not scrubbed] tobin: That's not an attack. That's an itch.

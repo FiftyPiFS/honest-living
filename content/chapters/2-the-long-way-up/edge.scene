@@ -1,0 +1,28 @@
+// The Edge
+
+# valve
+use litpole
+  tobin: Fire. In a gas valve. I want to be a lamplighter, not a cautionary song.
+
+# woolfloor
+take, use
+  clear woolfloor
+  sound get
+  gain wool quietly
+  tobin: Got it. And that's not stealing, that's fetching. It's in the ledger.
+
+# lamp
+use litpole
+  tobin: It's as lit as it gets.
+
+# pipepath
+use [not form]
+  tobin: I need to see Mrs Quibb first. You don't go anywhere official without a form.
+use [not scarf]
+  tobin: I should see Aunt Pel before I go. She'd know if I didn't.
+use
+  enter falls 150 870
+
+# exit
+use
+  enter market 2150 830 left

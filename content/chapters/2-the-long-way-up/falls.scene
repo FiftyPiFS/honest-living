@@ -1,0 +1,202 @@
+// The Edge-fall
+
+# harbin
+talk, use
+  * Are you all right, mister?
+    harbin: I was hearing it. I've been hearing it for... what year is it?
+    wait 500
+    harbin: And then I thought, that's LOUD. It was never that loud. And my feet were wet.
+    harbin: It's really there. I put my hand in it.
+    tobin: It's really there.
+    harbin: I don't think I need the other one, then.
+  * Were you a tram driver?
+    harbin: Ned Harbin. Number Four, harbour line. I used to stop on the viaduct, and let them all have a look. It wasn't on the timetable.
+    harbin: Then there was nothing to look at. I still stopped, though. I kept stopping. And after a bit I couldn't seem to start.
+    set harbintold
+  * Bye, mister. (end)
+    harbin: I'm just going to stand here a minute. I've a lot of standing to catch up on.
+
+# marl
+talk, use
+  go marl-talk
+use litpole
+  marl: Mind the beard, son.
+use glass
+  marl: No, no, you hang on to it. It's a memento. Of... well. Of me, mostly.
+use scarf
+  marl: I'm not cold, son. I'm not wet, either. That's the trouble.
+use form
+  marl: I'd sign it, son, but I'm only in charge of a gap.
+
+# glasses
+take, use [glass]
+  tobin: One's plenty.
+take, use
+  tobin: They're Mr Marl's. I'll ask him. He'll want to talk about it first.
+
+# stove
+use fish
+  tobin: Mr Marl's had enough disappointments.
+use pole [back]
+  tobin: It's not dark enough to show off.
+use pole
+  reach
+  wait 500
+  sound whoomp
+  lose pole
+  gain litpole quietly
+  lower
+  marl: Help yourself, son. It's only the kettle that'll mind.
+
+# ticket
+use
+  go marl-talk
+
+# signal
+use glass
+  reach
+  wait 600
+  lose glass
+  set glassup
+  lower
+  sound get
+  tobin: It fits! 'I SAW THE EDGE-FALL', back to front, in red. Now it wants a flame.
+use litpole [not glassup]
+  tobin: If I light it like that, it'll just be a light. The sign says show RED.
+  marl: Red for stop! Anything else, and they wave!
+use litpole
+  face right
+  reach
+  wait 700
+  sound whoomp
+  run red-light
+  wait 900
+  lower
+  tobin: Red as anything. Now what?
+  sound chug
+  marl: Now you hear THAT.
+  run train-pulls-up
+  sound hiss
+  wait 300
+  marl: She's stopped! She's actually STOPPED! Somebody's getting ON! Here! At MY waterfall!
+  tobin: Thank you, Mr Marl! I'll be back!
+  marl: Everybody says that! ...You've got my glass, though, so you might!
+  lose litpole
+  gain pole
+  voyage train
+  run train-gone
+  enter train 420 880
+  rime: OI. Everything on this train's either ice or crew. Which are you?
+  tobin: I'm a lamp-boy, miss.
+  rime: Do you melt?
+  tobin: Not so far.
+  rime: Crew, then. Hanneke Rime, brakes. Sit where you like, as long as it's not on the...
+  sound brake
+  run short-brake
+  sound hiss
+  wait 500
+  tobin: Was that supposed to happen?
+  rime: No. That was Cold Halt, top of the pass. We don't stop there. Nobody stops there. There's a hut and a hole.
+  rime: Hop down and see what's on the line, will you, pet? I'd go, but if I let go of this lever we all go.
+  enter summit 380 880
+  tobin: It's so cold my eyelashes have stopped working.
+  tobin: And there's something on the line. Something with HAIR.
+
+# fsign
+look
+  tobin: 'The Edge-fall. Wonder of the Skies.' And underneath: 'temporarily paused'.
+  tobin: Somebody's repainted 'temporarily'. A lot.
+
+# sluice
+use key
+  face right
+  run to-the-wheel
+  reach
+  sound snip
+  wait 600
+  tobin: It turns! It TURNS! Mr Marl, it's...
+  lower
+  sound rumble
+  wait 900
+  marl: Son? Son, the crockery's shaking.
+  wait 500
+  set wet
+  music lit
+  sound roar
+  face left
+  watch 1080
+  run water-falls
+  wait 700
+  run back-away
+  watch 960
+  run umbrella-up
+  wait 900
+  marl: It's loud.
+  wait 300
+  marl: I'd forgotten it was LOUD.
+  wait 1000
+  marl: NEXT FALL: NOW! TICKETS! Never mind the tickets! COME AND LOOK!
+  sound cheer
+  wait 900
+  tobin: There's people on the viaduct. There's people on the ROOFS. They're holding their little ones up to see.
+  tobin: And listen. The drill's stopped. It's got no water.
+  wait 400
+  marl: They'll have it shut off again by morning, son. They always do.
+  tobin: I know. But it RAN. Today. Everybody saw. Nobody's ever going to be able to say that today didn't happen.
+  wait 1200
+  marl: ...It's in my hair.
+  wait 1200
+  set done2
+  run meanwhile
+  begin 3
+
+# channel
+look
+  tobin: That's where it came down. The whole river, right across the continent and off the edge. You can see how smooth it wore the rock.
+  tobin: It looks like a place where somebody used to sing.
+
+# fleft
+use [back]
+  tobin: Not yet. I've got a key and a waterfall.
+use
+  enter edge 1930 870 left
+
+== marl-talk [back]
+  marl: You're back! I fetched my glass in. You've left a lovely light up there, mind.
+  tobin: Mr Marl, I've got the key.
+  marl: What key?
+  tobin: THE key.
+  marl: ...
+  marl: I'll get my umbrella.
+
+== marl-talk
+  [not metmarl]
+    set metmarl
+    marl: Welcome to the Edge-fall! Wonder of the Skies! Mind the spray!
+    tobin: There isn't any spray.
+    marl: No. You've come at a quiet time.
+    tobin: When was the last busy one?
+    marl: Nineteen years ago. It was a Gratia. You couldn't hear yourself THINK.
+  * Can I have the tour, please? [not glass]
+    marl: The... You want the TOUR?
+    marl: Hang on. Hang on, I've got a voice for this. AHEM.
+    marl: BEHOLD! A whole river, all the way across the continent, and straight off the EDGE! Forty fathom to the first cloud! The roar of it shook the crockery in Ropewind!
+    marl: Mams lost their bonnets! Dads put their babbies up on their shoulders! And the mist got in your hair, and stayed there till bedtime, and you'd go to sleep smelling of... of sky.
+    wait 500
+    tobin: And then?
+    marl: Then they put it in a pipe.
+    marl: ...That's the end of the tour. It used to end better.
+    tobin: It was a really good tour, Mr Marl.
+    marl: First one in nineteen years. You get a glass with it. Go on. Have a red 'un.
+    set glass
+    borrow glass
+    tobin: I'll bring it back.
+    marl: It's a souvenir, son. It's yours.
+    tobin: I'll bring it back anyway. I'm on a run.
+  * Why are you still here?
+    marl: Well, somebody's got to be. What if it came back, and there was nobody in?
+  * How do I catch the ice train?
+    marl: Falls Halt! Request stop! Hang a red light on that post, and she'll pull up on the viaduct, sweet as you like.
+    marl: Only the red glass fell out. And I'm not allowed to touch railway property. And nobody's wanted to get off here since there stopped being a here.
+  * Bye, Mr Marl. (end)
+    marl: Tell your friends! ...Tell anyone, really.
