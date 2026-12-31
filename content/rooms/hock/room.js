@@ -3,8 +3,6 @@ import { npc, tween } from '../../../src/engine/move.js';
 import { F } from '../../../src/engine/state.js';
 
 const room_hock = { name: "Mother Sallow's", w: 2100, bg: 'hock.webp', mid: 'hock_mid.webp', fg: 'hock_fg.webp', y0: 815, y1: 1000, x0: 120, x1: 1960, tint: ['rgba(255,214,150,.12)', 'rgba(50,28,30,.40)'], rim: '#ffd08a', tune: 'market', glows: [[546, 372, 110], [1406, 380, 110], [1880, 350, 90]],
-  first: `t: Mother Sallow's. Half of Solgram's in here, waiting for somebody to come back for it.
-    s: Don't touch anything. ...You're a Latch. Don't LOOK at anything.`,
   npcs: [{ who: 'sallow', x: 975, y: 800, s: .88, h: 335, back: 1 }, { who: 'evidence', fn: 'cat', x: 116, y: 706, s: .72, base: 90, shadow: false, when: () => !F().ch2 && F().skim && F().crab && !F().wick, pose: () => ({ has: '' }) }, { who: 'cuthbert', x: 1560, y: 850, s: .9, h: 335, when: () => F().guard, pose: () => ({}) }],
   pieces: {
     'cat-jumps-up': async () => { const c = npc('hock', 'evidence'); c.s = .66; await tween(v => { c.x = 420 + 760 * v; c.y = 706 - 200 * Math.sin(v * Math.PI) - 62 * v; }, 0, 1, 700); },

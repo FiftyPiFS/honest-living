@@ -1,0 +1,67 @@
+// The Second Cistern
+
+# goose
+look [goosesleep]
+  tobin: She's asleep. She looks almost legal.
+look
+  tobin: That's the Admiral. She's Mr Dennick's goose. She pays rent, and nobody's ever dared ask what with.
+  tobin: She's sat on Mrs Abbot's step. Nobody goes in, and nobody comes out.
+use [goosesleep]
+  tobin: Let sleeping geese lie. It's the first rule of the stacks.
+use
+  tobin: Good morning, Admiral.
+  crowd: HONK.
+  tobin: I only want to knock on the...
+  crowd: HONK.
+  tobin: I'll come back.
+use slip
+  tobin: She's eaten a corner of it. I don't think it counts.
+use bun
+  tobin: She looked at it, and then she looked at me, and I think she pitied us both.
+use wool
+  tobin: She's a goose. She's already upholstered.
+
+# dennick
+use slip
+  dennick: I'd sign it, son, only I've got to have nothing to do with officials. I'm on a notice.
+
+# abbot
+talk, use, use slip [not goosesleep]
+  set goosetalk
+  tobin: Mrs Abbot? It's...
+  crowd: HONK!
+  abbot: Who's there? Is that thing still ON MY STEP?
+  tobin: Yes, Mrs Abbot.
+  abbot: Three DAYS I've been in here! I've had nothing but turnip and temper! I'm not opening this door till that goose is gone or quiet!
+talk, use, use slip [slipsigned]
+  abbot: I've signed one thing for you, Tobin Latch. Don't get used to it.
+talk, use, use slip [not has slip]
+  tobin: Mrs Abbot? The goose is asleep.
+  abbot: Then stop SHOUTING.
+talk, use, use slip
+  tobin: Mrs Abbot? The goose is asleep.
+  wait 500
+  abbot: ...So it is. Three days. I could kiss you. I shan't.
+  tobin: Would you sign this? It's to say I live here.
+  abbot: Well, you DO live here. I've got the headaches to prove it.
+  wait 400
+  abbot: What's it for? Is it bail?
+  tobin: It's a job.
+  wait 900
+  abbot: Say that again.
+  tobin: It's a job, Mrs Abbot. A real one. At the Lamp Office.
+  abbot: A LATCH. Give me that pen. I want my name on this. I want to be able to say I was THERE.
+  lose slip
+  gain signedslip
+  set slipsigned
+  abbot: Your grandad stole my front door in the year of the flood, you know.
+  tobin: I know. I'm sorry.
+  abbot: He brought it back! It didn't fit! He said it wasn't worth the bother! ...Go on, off with you. You'll be late for being respectable.
+
+# hockin
+use
+  enter hock 1880 870 left
+
+# cout
+use
+  enter market 1290 850

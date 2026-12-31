@@ -1,0 +1,136 @@
+// The Edge
+
+# valve
+look [crab]
+  tobin: The feed valve for Lamp Seven. Hissing nicely. No tenant.
+look
+  tobin: The feed valve for Lamp Seven. No gas is getting through, because a market crab is living in it.
+  tobin: He's put a little mat down.
+talk [crab]
+  tobin: Hello? No. Vacant.
+talk
+  tobin: Excuse me, sir. Lamp Office. Sort of. I need you to move out.
+  sound snip
+  wait 400
+  tobin: He says he has rights. He's not wrong.
+take [crab]
+  refuse
+take
+  sound snip
+  tobin: OW. I'm not evicting anyone by the claws. That's a landlord's job.
+use [crab]
+  tobin: It's open and it's hissing. All it wants is a flame. At the OTHER end.
+use
+  sound snip
+  tobin: OW. Right. He doesn't want to be moved. He wants to be persuaded.
+use bun [crab]
+  tobin: He's moved out.
+use bun
+  tobin: Sir? I've a bun here. It's bigger inside than that valve is, and it's got a view.
+  reach 500
+  lose bun
+  set crab
+  run crab-takes-bun
+  sound snip
+  wait 700
+  tobin: He's taking it! He's... he's wearing it. He's going to LIVE in it.
+  run cat-chases-crab
+  set woolfloor
+  wait 250
+  tobin: Evidence, NO. He's a householder!
+  run crab-escapes
+  sound hiss
+  tobin: And there's the gas. Lamp Seven's got breath in it again.
+use litpole [crab]
+  tobin: Fire. In a gas valve. I want to be a lamplighter, not a cautionary song.
+use litpole
+  tobin: I'm not setting fire to a crab. Mr Tull would sell it.
+
+# woolfloor
+take, use
+  clear woolfloor
+  sound get
+  gain wool quietly
+  tobin: Got it. And that's not stealing, that's fetching. It's in the ledger.
+
+# lamp
+look [lit]
+  tobin: Lamp Seven, lit. There's a bit of glitter in the light, just round the post. And it's warm. Warmer than a lamp.
+look
+  tobin: Lamp Seven. It's been out eleven weeks, since old Mr Wickes. Nobody would take the round after him.
+  tobin: Funny. It's the one spot out here that isn't cold.
+talk
+  [lit]
+    tobin: Evening, Mr Wickes.
+  otherwise
+    tobin: Evening, Mr Wickes. If you're... Well. I'm going to have a go at your lamp.
+  wait 600
+use [lit]
+  tobin: It's lit. I lit it. I'm going to look at it some more.
+use
+  tobin: It's ten feet up. I'd need a pole. A lit one.
+use pole [crab]
+  tobin: The gas is on, but my pole's not lit. I've got the stick half of a lamplighter.
+use pole
+  tobin: The pole's not lit, there's no gas and there's a crab. Otherwise I'm ready.
+use litpole [not crab]
+  tobin: Nothing. No gas.
+  tobin: It'll be that crab in the valve.
+use litpole [lit]
+  tobin: It's as lit as it gets.
+use litpole
+  tobin: Right, Mr Wickes. Here goes.
+  face right
+  reach
+  run raise-pole
+  wait 1100
+  sound whoomp
+  set lit
+  settle fire
+  music lit
+  wait 2300
+  lower
+  run lower-pole
+  mood happy
+  tobin: Oh.
+  wait 500
+  tobin: Oh, that's GOOD.
+  tobin: Mr Tull can have his flame back whenever he likes. He can see it from there.
+  wait 300
+  lose litpole
+  gain pole quietly
+  walk 1790 850
+  tobin: Hang on. There's writing. I can read the wall.
+  go show-notice
+
+# notice
+look, use [not lit]
+  tobin: A notice. Brand new. Too dark to read it.
+  tobin: Which is a very good way to tell people something without telling them.
+look, use
+  go show-notice
+take [lit]
+  tobin: Leave it up. People ought to be able to read it, now they can.
+take
+  tobin: It's not mine, and I don't even know what it says.
+
+# hole
+look [not lit]
+  tobin: Chalk, I think. Too dark to make it out. Somebody should see to that lamp.
+
+# gap
+use bun
+  tobin: Somebody down there might need it. But I need it more.
+
+# exit
+use
+  enter market 2150 830 left
+
+== show-notice
+  run notice
+  [not read]
+    set read
+    tobin: They've cancelled tomorrow.
+    tobin: The whole undercity's rent is due the day after tomorrow. If there's no tomorrow... it's due tomorrow. Nobody's got it. Nobody COULD have it.
+    tobin: And they hung it by the one lamp that was out.
+    tobin: I'd better get these things back to people. While there's still a today to do it in.

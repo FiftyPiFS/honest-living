@@ -9,14 +9,10 @@ import { music, sfx } from '../engine/sound.js';
 import { card, choose, say, voyage } from '../engine/speech.js';
 import { G, actor, chapter, has, view, wait } from '../engine/state.js';
 import { parse, parseTodo } from './scene.js';
-import { TODO } from './tables.js';
 
 const book = { chapters: {}, rooms: {} }; // chapters[n] = { rooms, shared, todo, card, start }
 const CHECKS = {}, PIECES = {}; // JavaScript that scenes can call on with "is NAME" and "run NAME"
 
-// has this place been written as a scene yet? If not, the old tables are used
-const whole = () => !!book.chapters[chapter()] && !book.chapters[chapter()].partial;
-const told = () => whole() || !!book.chapters[chapter()]?.rooms[G.room];
 const here = () => { const c = book.chapters[chapter()]; return [c?.rooms[G.room], c?.shared, book.rooms[G.room]].filter(Boolean); };
 const owes = i => G.led.some(l => l[0] === i && !l[1]);
 function test(c) {
@@ -69,17 +65,17 @@ async function arrive() {
 
 // start chapter n: put everything in its place, then play the "begin" part of its shared.scene
 async function beginChapter(n) { book.chapters[n].start?.(); drawInv(); await part('begin'); }
-const todoNow = () => !whole() ? TODO.filter(t => t[1] === chapter() && t[2]()).map(([id, , , what, ...hints]) => ({ id, what, hints })) : book.chapters[chapter()].todo.filter(t => test(t.when));
+const todoNow = () => book.chapters[chapter()].todo.filter(t => test(t.when));
 
 const read = async (path, as = parse) => { const r = await fetch(path); if (!r.ok) throw Error(`${path}: ${r.status}`); try { return as(await r.text()); } catch (e) { throw Error(`${path}:${e.line || ''} ${e.message}`); } };
 async function loadScenes(chapters, rooms) {
   await Promise.all([
     ...rooms.map(async r => { Object.assign(PIECES, ROOMS[r].pieces); book.rooms[r] = await read(`content/rooms/${r}/${r}.scene`); }),
     ...chapters.map(async c => {
-      const b = book.chapters[c.number] = { rooms: {}, card: c.card, partial: c.partial, start: c.start?.bind(c), todo: c.partial ? [] : await read(`content/chapters/${c.folder}/todo.scene`, parseTodo) }; Object.assign(PIECES, c.pieces); Object.assign(CHECKS, c.checks);
+      const b = book.chapters[c.number] = { rooms: {}, card: c.card, start: c.start?.bind(c), todo: await read(`content/chapters/${c.folder}/todo.scene`, parseTodo) }; Object.assign(PIECES, c.pieces); Object.assign(CHECKS, c.checks);
       await Promise.all(c.scenes.map(async s => { const scene = await read(`content/chapters/${c.folder}/${s}.scene`); if (s === 'shared') b.shared = scene; else b.rooms[s] = scene; }));
     })
   ]);
 }
 
-export { arrive, beginChapter, combine, itemRule, loadScenes, spotRule, tapKind, todoNow, told, whole };
+export { arrive, beginChapter, combine, itemRule, loadScenes, spotRule, tapKind, todoNow };

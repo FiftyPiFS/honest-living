@@ -69,14 +69,13 @@ export function check(world) {
 
   for (const [id, r] of Object.entries(rooms)) scene(r, r.spots, Object.keys(r.scene.parts), true);
   for (const c of chapters) {
-    const shared = Object.keys(c.shared?.scene.parts || {}), goes = new Set(['begin']); if (!c.partial && !shared.includes('begin')) errors.push(`${c.shared?.file || `chapter ${c.number}`}: needs a "== begin" part, which opens the chapter`);
+    const shared = Object.keys(c.shared?.scene.parts || {}), goes = new Set(['begin']); if (!shared.includes('begin')) errors.push(`${c.shared?.file || `chapter ${c.number}`}: needs a "== begin" part, which opens the chapter`);
     for (const [room, f] of Object.entries(c.scenes)) { const mine = Object.keys(f.scene.parts), went = scene(f, rooms[room]?.spots || [], [...mine, ...shared, ...Object.keys(rooms[room]?.scene.parts || {})], false); went.forEach(g => goes.add(g)); mine.filter(p => !went.has(p)).forEach(p => warnings.push(`${f.file}:${f.scene.parts[p][0].line}: nothing goes to "== ${p}"`)); }
     if (c.shared) scene(c.shared, null, shared, false).forEach(g => goes.add(g)); shared.filter(p => !goes.has(p)).forEach(p => warnings.push(`${c.shared.file}:${c.shared.scene.parts[p][0].line}: nothing goes to "== ${p}"`));
     for (const t of c.todo.list) { condition(t.when, `${c.todo.file}:${t.line}`); if (!t.what) errors.push(`${c.todo.file}:${t.line}: says when, but not what to do`); }
     c.owes.forEach(i => { gained.add(i); if (!owed.has(i)) owed.set(i, `chapter ${c.number}'s start`); });
     c.gives.forEach(i => gained.add(i)); c.settled.forEach(i => paid.add(i));
   }
-  if (world.partial) return { errors, warnings };
   for (const [f, at] of flags.read) if (!flags.set.has(f) && !f.startsWith('v_')) errors.push(`${at}: "${f}" is checked, but nothing ever sets it`);
   for (const f of flags.set) if (!flags.read.has(f) && !world.flagsInCode.read.includes(f)) warnings.push(`the flag "${f}" is set, but nothing checks it`);
   for (const [i, at] of owed) if (!paid.has(i) && i !== 'goose') errors.push(`${at}: "${i}" is borrowed but can never be returned, so the ending can't be reached`);

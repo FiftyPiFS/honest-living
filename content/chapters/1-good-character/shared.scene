@@ -1,0 +1,17 @@
+// Anywhere in this chapter
+
+# combine pole + wick
+  lose wick
+  set wicked
+  sound get
+  tobin: There. Threaded, trimmed, and only a bit singed. Mr Wickes used to do it with one hand.
+  tobin: Now it just wants a flame.
+
+# combine litpole + wick
+  tobin: It's already going.
+
+== begin
+  wait 600
+  tobin: Right. My name's Tobin Latch. I come from eleven generations of thieves.
+  tobin: And today I'm going to get a job.
+  tobin: The Lamp Office wants a lamp-boy. That's Mrs Quibb, in the hatch.

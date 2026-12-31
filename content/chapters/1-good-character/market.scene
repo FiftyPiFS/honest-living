@@ -1,0 +1,360 @@
+// Sump Street
+
+# cat
+look
+  tobin: That's Evidence. She's a thread cat. They live on washing lines and other people's things.
+  [not skim] tobin: She's got a skimmer in her mouth. That's Mr Tull's skimmer. Oh, Evidence.
+take, use [skim]
+  tobin: She'll come down when she's bored of being up.
+take, use
+  tobin: I can't reach. And she'll only swap. She doesn't give things up; she upgrades.
+use wool [skim]
+  tobin: One swap a day. She gets ideas.
+use wool
+  tobin: Evidence. Look. It's red, it's round and it's somebody else's. Your three favourite things.
+  reach
+  wait 500
+  sound meow
+  wait 400
+  lose wool
+  set skim
+  lower
+  sound get
+  borrow skimmer quietly
+  tobin: One skimmer! And she's got the wool. Which I have to give back. So that's worse, in a way.
+use bun
+  tobin: She only wants it if it's somebody else's.
+
+# wool
+take [wool]
+  tobin: I've had my wool.
+take
+  tobin: It's just sitting there. Which is what Gran used to say about the Bishop's silver.
+  tobin: I'll ask.
+
+# pel
+talk, use
+  [not metpel]
+    set metpel
+    pel: You've got a face on you like a dropped pie. When did you last eat?
+    tobin: I had a...
+    pel: Not 'had a'. EAT. Here. Bread. Get that down you and tell me what's wrong.
+    tobin: Mm mm mmf mm honest job, Mmf Pel.
+    pel: An honest job! Saints in shoes. Come here, then, you're buttoned up wrong. ...No. Leave it. It suits you.
+  [woolback and not ref and lit]
+    go pel-ref
+    stop
+  * Could I borrow some wool, please? [not wool]
+    pel: What for?
+    [job]
+      tobin: I need to trade it to a cat for a skimmer, so I can get a fire.
+    otherwise
+      tobin: I don't know yet. I've a feeling.
+    [job]
+      pel: Well, that's the first sensible thing I've heard today.
+    otherwise
+      pel: Best reason there is.
+    pel: Take the red. It was going to be a hat for the Dennick baby, so mind it comes back.
+    set wool
+    borrow wool
+    tobin: I'm writing it down.
+    pel: I can see you're writing it down. You've your tongue out.
+  * Do you look after everybody?
+    pel: Everybody who'll hold still.
+    tobin: What about the ones who won't?
+    pel: I leave the door on the latch, and I go on to the next one. There's a fella comes by every day to tell me he's fine. 'Good,' I say. I've forty others who aren't.
+    tobin: Isn't that sad?
+    pel: Course it is. You can be sad and still have your hands free.
+  * Could you sort out Uncle Maddock? [job]
+    pel: Eleven years I fed that man. He stole the spoons.
+    tobin: He gave one back.
+    pel: He stole it again. Some can't be helped, pet. Not till they're tired of it. You can't carry a man who's enjoying the ride.
+    wait 300
+    pel: But you came and asked for a job. So I've time for YOU.
+  * Would you be my reference? [job and not ref]
+    pel: 'Respectable person,' is it? I've been a pirate, you know.
+    tobin: Have you?
+    pel: Two years. Good bunch. Terrible singers.
+    pel: I'll vouch for you when there's something to vouch for. Bring back what you borrow and light what you said you'd light.
+  * Tell me about Lamp Seven. [job and not lit]
+    pel: Haddon Wickes's lamp. He'd light it last, then sit on that bench and tell it about his day.
+    pel: When the good ones go they leave a bit of warm behind. Go and stand by it. You'll see.
+    tobin: Topside says that's superstition.
+    pel: Topside says a lot of things. It's the thin air.
+  * What's wrong with the lady under the tarp?
+    pel: A long sickness, pet.
+    tobin: Can't you mend her?
+    pel: She's got to do the mending. I do the soup. Some nights she eats it, and that's her still in there doing the eating. So I'll keep on.
+    tobin: And the ones who just walk about?
+    wait 500
+    pel: ...I knew that one. She made lace. I looked after her till there was nobody left to look after.
+    pel: And then I came back here and sat down. There are others who can still be helped.
+  * What are you knitting?
+    pel: A scarf.
+    tobin: Who for?
+    pel: Whoever's cold when I've finished.
+  * Nothing. Bye, Aunt Pel. (end)
+    pel: Then stop talking and start doing. And finish that crust.
+use bun
+  pel: You keep it, you're like a rake. Eat half now, where I can see you.
+use wool [not skim]
+  pel: You've only just borrowed it. Go and be useful with it.
+use wool
+  return wool
+  set woolback
+  sound get
+  pel: It's chewed.
+  tobin: I'm sorry, I...
+  pel: It's chewed and it's BACK. Do you know how many people on this street have ever done the second bit?
+  go pel-ref
+use slip
+  pel: I'd sign it, love, but I don't live anywhere. I'm just always here.
+
+# quibb
+talk, use, use ref [not applied]
+  set applied
+  quibb: Name.
+  tobin: Tobin Latch, ma'am. It's about the lamp-boy job.
+  quibb: Latch. As in Maddock Latch? As in Fenella Latch? As in 'Fingers' Gran Latch?
+  tobin: As in Tobin.
+  quibb: The Department has nine Latches on file. Eight are under 'Losses'.
+  quibb: Before I may lend a pole to a member of the public, I must be satisfied that he lives somewhere. Proof of Address. To be signed by a neighbour.
+  tobin: I live just through there. You can see it from here. It's behind the goose.
+  quibb: I can see a great many things, Mr Latch. I can only FILE the signed ones.
+  borrow slip
+  tobin: Will any neighbour do?
+  quibb: Any neighbour who will put it in writing that they know you.
+  tobin: ...That's going to be Mrs Abbot, then. She's the only one who can spell us.
+talk, use, use ref [not job]
+  [has signedslip]
+    quibb: 'I have lived next to a Latch for nineteen years, and still own my door.' Good heavens. That is practically a love letter.
+    lose signedslip
+    settle slip
+    quibb: Very well. One lamp. Number Seven, out at the Edge. Light it. Then one written reference, from a respectable person.
+    tobin: In the undercity?
+    quibb: The Department did not say it would be easy. The Department has never said that.
+    quibb: You are lent one (1) pole. LENT, Mr Latch.
+    set job
+    borrow pole
+    tobin: I'll put it in my ledger, ma'am. Everything I borrow goes in, and it gets crossed out when it goes back.
+    quibb: ...How very irregular. Carry on.
+    tobin: Um. Mrs Quibb? There's no wick in it.
+    quibb: No. There would not be. The wick was issued to an M. Latch, nine years ago. I believe it may now be viewed at a pawnbroker's in the Second Cistern.
+    tobin: ...Uncle MADDOCK.
+    stop
+  * What do I need again?
+    quibb: One Proof of Address, signed by a neighbour. The Department suggests the Second Cistern, through the arch, on the grounds that you say you live there.
+  * What's wrong with singing? [dentalk and not humok]
+    quibb: Nothing whatever. It is merely forbidden. There was a complaint, eleven years ago. A tenor.
+    tobin: What about humming?
+    quibb: Humming WITH INTENT is forbidden. It says so on the notice.
+    tobin: So what about humming without any intent?
+    wait 700
+    quibb: ...I shall have to look that up.
+    wait 900
+    quibb: The Department finds no regulation against humming which means nothing by it.
+    set humok
+    tobin: Can I tell somebody that?
+    quibb: You may tell them it was not volunteered.
+  * How do I get past a goose?
+    quibb: The Department does not acknowledge the goose.
+  * Bye, Mrs Quibb. (end)
+    quibb: The Department acknowledges your departure.
+talk, use, use ref [lit and ref]
+  go finale
+talk, use, use ref
+  * What do I have to do again?
+    [not wick and lit and ref]
+      quibb: Recover the wick. Light Lamp Seven. Which I observe you have done; I could read my own handwriting for the first time since spring. Furnish one reference. Return the pole.
+    otherwise
+      [not wick and lit and not ref]
+        quibb: Recover the wick. Light Lamp Seven. Which I observe you have done; I could read my own handwriting for the first time since spring. Furnish one reference from a respectable person. Return the pole.
+      otherwise
+        [not wick and not lit and ref]
+          quibb: Recover the wick. Light Lamp Seven, at the Edge. Furnish one reference. Return the pole.
+        otherwise
+          [not wick and not lit and not ref]
+            quibb: Recover the wick. Light Lamp Seven, at the Edge. Furnish one reference from a respectable person. Return the pole.
+          otherwise
+            [wick and lit and ref]
+              quibb: Light Lamp Seven. Which I observe you have done; I could read my own handwriting for the first time since spring. Furnish one reference. Return the pole.
+            otherwise
+              [wick and lit and not ref]
+                quibb: Light Lamp Seven. Which I observe you have done; I could read my own handwriting for the first time since spring. Furnish one reference from a respectable person. Return the pole.
+              otherwise
+                [wick and not lit and ref]
+                  quibb: Light Lamp Seven, at the Edge. Furnish one reference. Return the pole.
+                otherwise
+                  [wick and not lit and not ref] quibb: Light Lamp Seven, at the Edge. Furnish one reference from a respectable person. Return the pole.
+  * Where's the wick for this pole? [not wick]
+    quibb: Ah.
+    quibb: Wicks are a separate issue. The wick for pole one was signed out nine years ago. To an M. Latch.
+    tobin: Uncle Maddock was a lamp-boy?
+    quibb: For a single morning. By lunchtime the wick was in the window of a pawnbroker's in the Second Cistern, beside a ticket. The Department has been meaning to write.
+    tobin: So I've got to get back something my own uncle pinched, so I can use something you've lent me.
+    quibb: That would be a very satisfactory symmetry, Mr Latch.
+  * Why did the last lamp-boy leave?
+    quibb: He did not leave. Mr Wickes was seventy-four. He was the lamp-boy for thirty-one years.
+    tobin: There's no promotion, then.
+    quibb: There is a slightly longer pole.
+  * Have you seen the notice at the Edge? [lit]
+    quibb: I do not read notices, Mr Latch. I issue them.
+  * Bye, Mrs Quibb. (end)
+    quibb: The Department acknowledges your departure.
+use pole, use litpole [not lit]
+  quibb: That is not a lit lamp, Mr Latch. That is a stick.
+use pole, use litpole [not ref]
+  quibb: The pole AND the reference. In that order, or any order, but both.
+use pole, use litpole
+  go finale
+use slip
+  quibb: That is not signed, Mr Latch. That is stationery.
+use signedslip
+  quibb: 'I have lived next to a Latch for nineteen years, and still own my door.' Good heavens. That is practically a love letter.
+  lose signedslip
+  settle slip
+  quibb: Very well. One lamp. Number Seven, out at the Edge. Light it. Then one written reference, from a respectable person.
+  tobin: In the undercity?
+  quibb: The Department did not say it would be easy. The Department has never said that.
+  quibb: You are lent one (1) pole. LENT, Mr Latch.
+  set job
+  borrow pole
+  tobin: I'll put it in my ledger, ma'am. Everything I borrow goes in, and it gets crossed out when it goes back.
+  quibb: ...How very irregular. Carry on.
+  tobin: Um. Mrs Quibb? There's no wick in it.
+  quibb: No. There would not be. The wick was issued to an M. Latch, nine years ago. I believe it may now be viewed at a pawnbroker's in the Second Cistern.
+  tobin: ...Uncle MADDOCK.
+use wick
+  quibb: The Department is gratified. Kindly put it in the pole.
+
+# fryer
+use wick
+  tobin: It wants to be on the pole first. Otherwise I'm just a boy holding a fire.
+use pole
+  go try-fryer
+
+# tull
+talk, use
+  go tull-talk
+use skimmer
+  return skimmer
+  set tull
+  sound get
+  tull: MY SKIMMER! Where was it?
+  tobin: Evidence had it.
+  tull: There was EVIDENCE?
+  tobin: The cat, Mr Tull.
+  tull: A Latch! Bringing a thing BACK! I've gone cold all over. Your gran must be spinning in her cell.
+  tull: Here. A bun. Yesterday's. I won't say which yesterday.
+  gain bun
+  tull: And use the fire, if you want it. Skimmer's back, so it's safe again. That's science.
+use pole
+  go try-fryer
+use slip
+  tull: I never sign ANYTHING! It's the first rule of catering!
+
+# stairs
+look
+  tobin: Two hundred and twelve steps to daylight. There's a man at the top who asks for your papers and then laughs.
+
+# edge
+use
+  enter edge 160 890
+
+# city
+use
+  enter cistern 260 880
+
+== pel-ref [ref or not woolback]
+  stop
+
+== pel-ref [not lit]
+  pel: You want your reference. Light the lamp first. I vouch for what folk have done. Going-to-do is what the Church is for.
+
+== pel-ref
+  pel: I felt it go on from here. Haddon Wickes lit that lamp thirty-one years and never missed. He'd been fretting.
+  tobin: He's been dead eleven weeks, Aunt Pel.
+  pel: Aye. He'd been fretting the whole time.
+  pel: He'll be off now, I should think. Here. Your reference. I've kept it short; the truth usually is.
+  set ref
+  gain ref
+  tobin: 'He gives things back. — Pel.'
+
+== finale
+  settle wick
+  quibb: One lamp. Lit. One reference...
+  lose ref
+  quibb: 'He gives things back.' Hm. The Department has waited nineteen years to file that under Latch.
+  lose pole
+  lose litpole
+  settle pole
+  sound get
+  quibb: Pole returned. Unbent. Mr Latch, you are appointed Lamp-Boy, Lower, Probationary.
+  mood happy
+  tobin: I've got a job. I've got an actual JOB.
+  quibb: You begin tomorrow. The Day of Filius.
+  mood sad
+  wait 900
+  tobin: ...Mrs Quibb?
+  tobin: There isn't one.
+  music end
+  wait 1200
+  set done
+  run end-card
+  begin 2
+
+== try-fryer [not wicked and has wick]
+  tobin: The wick's still in my pocket. It'll do more good on the end of the pole.
+
+== try-fryer [not wicked]
+  tobin: It's got no wick. I'd just be warming up a stick.
+  tull: I've SOLD warmer sticks! Never as sticks!
+
+== try-fryer
+  go fryer-light
+
+== tull-talk [tull]
+  * How's business?
+    tull: Booming! Nobody's come back to complain!
+    tobin: Has anybody come back?
+    tull: I choose not to count it that way!
+  * Do you know who's been out at the Edge?
+    tull: Surveyors! Topside boots, down HERE! Nobody comes down here! The WATCH won't come down here! Four of them, with chalk, and six big lads hired to walk in front! Bought nothing, wrote down everything, and asked how thick my FLOOR was!
+    tobin: How thick is it?
+    tull: I sell buns, boy. I've never once wanted to know what's underneath.
+  * Bye, Mr Tull. (end)
+
+== tull-talk
+  * What's wrong, Mr Tull?
+    tull: What's WRONG? My skimmer's gone! Forty buns in the oil and nothing to fetch them out with but courage!
+    tull: Then it walks past me! Over my head! In the mouth of a CAT!
+    tobin: ...Grey? Smug? Answers to nothing?
+    tull: You KNOW this animal?
+    tobin: We've been seen together.
+    set heard
+  * Could I light my pole at your fryer? [has pole]
+    go try-fryer
+  * Can I have a bun?
+    tull: Of course! One sol!
+    tobin: I haven't got a sol.
+    tull: Then we have learned something about each other!
+  * Bye, Mr Tull. (end)
+
+== fryer-light [lit]
+  tobin: Seven's lit. I'm not greedy.
+
+== fryer-light [not tull]
+  tull: NOT NEAR THE FRYER! Hot oil, naked flame and no skimmer? That's how we lost the old Sump Street!
+  tull: Find me my skimmer and you can light what you like.
+
+== fryer-light
+  reach
+  wait 500
+  sound whoomp
+  lose pole
+  borrow fire as litpole quietly
+  wait 300
+  lower
+  tobin: One flame, small. I'll write it down.
+  tull: You can't owe me a FIRE, boy, I've still got it!
+  tobin: It's going in the ledger, Mr Tull.
