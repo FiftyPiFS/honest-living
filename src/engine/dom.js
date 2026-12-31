@@ -1,5 +1,7 @@
 /* The page: the canvas and a shorthand for finding things. */
-const $ = s => document.querySelector(s), stage = $('#stage'), cv = $('#view'), ctx = cv.getContext('2d');
-const calm = matchMedia('(prefers-reduced-motion:reduce)').matches;
+import { settings } from './settings.js';
 
-export { $, calm, ctx, cv, stage };
+const $ = s => document.querySelector(s), stage = $('#stage'), cv = $('#view'), ctx = cv.getContext('2d');
+let calm = settings.calm; const setCalm = on => calm = on; // less movement
+
+export { $, calm, ctx, cv, setCalm, stage };

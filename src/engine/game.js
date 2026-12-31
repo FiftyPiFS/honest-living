@@ -5,9 +5,10 @@ import { drawInv } from './bag.js';
 import { $ } from './dom.js';
 import { cutTo, load, loop, setLit, showLabels, wh } from './draw.js';
 import { line, listen, run } from './input.js';
-import { ac, audio, music, toggleSound } from './sound.js';
+import { startMenus, title } from './menu.js';
+import { ac, audio, music } from './sound.js';
 import { overlay, skip } from './speech.js';
-import { G, actor, anim, fresh, has, setG } from './state.js';
+import { G, actor, anim, chapter, fresh, has, setG } from './state.js';
 import { beginChapter } from '../script/run.js';
 
 let started = false, marks = [];
@@ -37,17 +38,16 @@ async function begin(how) {
 }
 const kept = () => { try { const s = JSON.parse(localStorage.getItem('honest-living')); return !!(s?.f && ROOMS[s.room] && !s.f.end && Object.keys(s.f).length); } catch (e) { return false; } };
 function sure() { return new Promise(r => { const o = $('#over'), done = v => { o.hidden = true; r(v); }; o.innerHTML = '<div class="end"><h2>Start again?</h2><p>You have a game in progress. Starting here will replace it.</p></div><div class="row"><button class="big" id="keep">Keep my game</button><button class="big" id="wipe">Start again</button></div>'; o.hidden = false; $('#keep').onclick = () => done(false); $('#wipe').onclick = () => done(true); $('#keep').focus(); }); }
-const pitch = () => overlay($('#pitch').innerHTML, 'Back');
-function toTitle() { started = false; $('#hud').hidden = true; $('#title').hidden = false; $('#cont').hidden = true; }
+function toTitle() { started = false; $('#hud').hidden = true; $('#title').hidden = false; $('#cont').hidden = true; title(); }
 function boot() {
   marks = mark(); listen();
-  $('#hint').onclick = () => { showLabels(); }; $('#snd').onclick = e => { e.currentTarget.textContent = toggleSound() ? 'Sound on' : 'Sound off'; };
-  document.querySelectorAll('#menu [data-ch]').forEach(b => b.onclick = async () => { if (!kept() || await sure()) begin(b.dataset.ch); }); $('#cont').onclick = () => begin('cont'); $('#story').onclick = pitch; $('#map').onclick = $('#card').onclick = () => skip?.();
+  startMenus(); $('#hint').onclick = () => { showLabels(); };
+  document.querySelectorAll('[data-ch]').forEach(b => b.onclick = async () => { b.closest('dialog')?.close(); if (!kept() || await sure()) begin(b.dataset.ch); }); $('#cont').onclick = () => begin('cont'); $('#map').onclick = $('#card').onclick = () => skip?.();
   document.addEventListener('visibilitychange', () => { if (ac) document.hidden ? ac.suspend() : ac.resume(); });
-  addEventListener('keydown', e => { if (e.key === ' ' && skip && !e.target.closest('button')) { e.preventDefault(); skip(); } if (e.key === 'Escape') skip?.(); });
+  addEventListener('keydown', e => { if (e.key === ' ' && skip && !e.target.closest('button')) { e.preventDefault(); skip(); } });
   load('market', q => $('#bar i').style.width = q * 100 + '%').then(() => {
-    $('#bar').hidden = true; $('#menu').hidden = false; requestAnimationFrame(loop);
-    const start = d => { let s = d?.G; if (!s) try { s = JSON.parse(localStorage.getItem('honest-living')); } catch (e) {} if (s?.f && ROOMS[s.room] && !s.f.end && Object.keys(s.f).length) { setG(s); $('#cont').hidden = false; if (d?.started) begin('cont'); } };
+    $('#bar').hidden = true; $('#menu').hidden = false; requestAnimationFrame(loop); title();
+    const start = d => { let s = d?.G; if (!s) try { s = JSON.parse(localStorage.getItem('honest-living')); } catch (e) {} if (s?.f && ROOMS[s.room] && !s.f.end && Object.keys(s.f).length) { setG(s); $('#cont').hidden = false; $('#cont small').textContent = `Chapter ${['one', 'two', 'three', 'four', 'five'][chapter() - 1]}, ${ROOMS[s.room].name}`; $('#new').classList.add('quiet'); if (d?.started) begin('cont'); } };
     window.claude?.hot?.ready ? window.claude.hot.ready(start) : start(window.claude?.hot?.data);
   });
 }

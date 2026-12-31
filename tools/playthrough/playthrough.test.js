@@ -10,7 +10,7 @@ import { ROUTE } from './route.js';
 import { fastClock, driver } from './page.js';
 
 const root = resolve(process.env.GAME_DIR || new URL('../..', import.meta.url).pathname), SAVE = 'honest-living';
-const TYPES = { '.html': 'text/html', '.js': 'text/javascript', '.webp': 'image/webp', '.woff2': 'font/woff2' };
+const TYPES = { '.html': 'text/html', '.js': 'text/javascript', '.css': 'text/css', '.webp': 'image/webp', '.png': 'image/png', '.jpg': 'image/jpeg', '.webmanifest': 'application/manifest+json', '.woff2': 'font/woff2' };
 let server, browser, url;
 
 async function open(t) {
@@ -35,7 +35,7 @@ before(async () => {
     const path = resolve(root, '.' + decodeURIComponent(new URL(q.url, 'http://x').pathname).replace(/\/$/, '/index.html'));
     try { if (!path.startsWith(root + sep)) throw 0; const body = await readFile(path); r.writeHead(200, { 'content-type': TYPES[extname(path)] || 'application/octet-stream' }).end(body); } catch { r.writeHead(404).end(); }
   }).listen(0, '127.0.0.1');
-  await new Promise(r => server.once('listening', r)); url = `http://127.0.0.1:${server.address().port}/`;
+  await new Promise(r => server.once('listening', r)); url = `http://127.0.0.1:${server.address().port}/play.html`;
   browser = await chromium.launch({ channel: 'chrome' });
 });
 after(async () => { await browser?.close(); server?.close(); });

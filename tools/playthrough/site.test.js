@@ -1,0 +1,88 @@
+/* The pages around the game: the menus, playing by keyboard, the front page, and the copy kept for playing offline. */
+import assert from 'node:assert/strict';
+import { createHash } from 'node:crypto';
+import { readFile } from 'node:fs/promises';
+import { createServer } from 'node:http';
+import { extname, resolve, sep } from 'node:path';
+import { after, before, describe, test } from 'node:test';
+import { chromium } from 'playwright-core';
+
+const root = resolve(import.meta.dirname, '../..'), TYPES = { '.html': 'text/html', '.js': 'text/javascript', '.css': 'text/css', '.webp': 'image/webp', '.png': 'image/png', '.jpg': 'image/jpeg', '.webmanifest': 'application/manifest+json', '.woff2': 'font/woff2' };
+let browser; const servers = [];
+// a website of its own for each test. `changed` holds files that differ from the ones on disk, and `down` stops it answering
+async function site() {
+  const s = { changed: {}, down: false, asked: [] }, server = createServer(async (q, r) => {
+    if (s.down) return q.socket.destroy(); const f = decodeURIComponent(new URL(q.url, 'http://x').pathname).slice(1) || 'index.html', path = resolve(root, f); s.asked.push(f);
+    try { if (!path.startsWith(root + sep)) throw 0; const body = s.changed[f] ?? await readFile(path); r.writeHead(200, { 'content-type': TYPES[extname(path)] || 'application/octet-stream' }).end(body); } catch { r.writeHead(404).end(); }
+  }).listen(0, '127.0.0.1'); servers.push(server); await new Promise(r => server.once('listening', r)); s.url = `http://127.0.0.1:${server.address().port}/`; return s;
+}
+async function open(t, url, options = {}) {
+  const c = await browser.newContext({ viewport: { width: 1280, height: 800 }, ...options }); t.after(() => c.close()); const p = await c.newPage(); p.errors = [];
+  p.on('pageerror', e => p.errors.push(e.message)); p.on('response', r => r.status() >= 400 && p.errors.push(`${r.status()} ${r.url()}`)); await p.goto(url); return p;
+}
+const ready = p => p.waitForFunction(() => document.querySelector('#menu') && !document.querySelector('#menu').hidden), state = (p, f) => p.evaluate(`import('/src/engine/state.js').then(m => (${f})(m))`);
+const SAVE = { room: 'market', x: 1290, y: 900, inv: ['pole'], f: { seen: 1 }, led: [['pole', 0]] };
+const play = async p => { await p.evaluate(s => localStorage.setItem('honest-living', s), JSON.stringify(SAVE)); await p.reload(); await ready(p); await p.click('#cont'); await p.waitForFunction(() => document.querySelector('#title').hidden && !document.querySelector('#fade').classList.contains('on')); await p.waitForTimeout(400); };
+
+describe('site', { concurrency: 4 }, () => {
+before(async () => { browser = await chromium.launch({ channel: 'chrome' }); });
+after(async () => { await browser?.close(); for (const s of servers) { s.closeAllConnections(); s.close(); } });
+
+test('the front page leads to the game and notices a saved one', async t => {
+  const s = await site(), p = await open(t, s.url); assert.equal(await p.textContent('#play'), 'Play');
+  const lines = p.locator('#ledger button'), n = await lines.count(); for (let i = 0; i < n; i++) await lines.nth(i).click(); assert.match(await p.textContent('#sum'), /^Nothing owed/);
+  await p.evaluate(s => localStorage.setItem('honest-living', s), JSON.stringify(SAVE)); await p.reload(); assert.match(await p.textContent('#saved'), /chapter 1/);
+  await p.click('#play'); await ready(p); assert.match(await p.textContent('#cont'), /Chapter one, Sump Street/); assert.deepEqual(p.errors, []);
+});
+
+test('every picture and icon the pages and the manifest mention is there', async () => {
+  const pages = await Promise.all(['index.html', 'play.html', '404.html'].map(f => readFile(resolve(root, f), 'utf8'))), man = JSON.parse(await readFile(resolve(root, 'manifest.webmanifest'), 'utf8'));
+  const named = new Set([...pages.join('').matchAll(/(?:src|href|content)="(?:https:\/\/honestliving\.fiftypifs\.dev\/)?((?:art|styles|src)\/[^"]+)"/g)].map(m => m[1])); assert.ok(named.size > 25);
+  for (const f of named) await readFile(resolve(root, f));
+  for (const i of [...man.icons, ...man.screenshots]) { const b = await readFile(resolve(root, i.src)); if (i.type === 'image/png') assert.equal(`${b.readUInt32BE(16)}x${b.readUInt32BE(20)}`, i.sizes, i.src); }
+});
+
+test('settings are kept, and take effect', async t => {
+  const s = await site(), p = await open(t, s.url + 'play.html'); await ready(p); await p.click('#menu [data-open=settings]');
+  await p.selectOption('[data-set=size]', 'larger'); await p.selectOption('[data-set=pace]', 'tap'); await p.fill('[data-set=music]', '0'); await p.uncheck('[data-set=sound]'); await p.check('[data-set=labels]'); await p.click('#settings [data-close]');
+  await play(p); assert.equal(await p.evaluate(() => document.documentElement.dataset.size), 'larger');
+  assert.deepEqual(await p.evaluate(() => import('/src/engine/settings.js').then(m => m.settings)), { sound: false, music: 0, effects: 8, pace: 'tap', size: 'larger', labels: true, calm: false });
+  await p.evaluate(() => { import('/src/engine/speech.js').then(m => m.say('tobin', 'Hm.')).then(() => window.said = 1); }); await p.waitForTimeout(2200); assert.equal(await p.evaluate(() => window.said), undefined, 'the line waits for a tap');
+  await p.keyboard.press('Space'); await p.waitForFunction(() => window.said); assert.deepEqual(p.errors, []);
+});
+
+test('the menu holds the story still', async t => {
+  const s = await site(), p = await open(t, s.url + 'play.html'); await ready(p); await play(p); const at = () => state(p, 'm => m.actor.x');
+  await p.evaluate(() => { import('/src/engine/move.js').then(m => m.walk(700, 900)).then(() => window.there = 1); }); await p.waitForTimeout(300); await p.keyboard.press('Escape'); assert.ok(await p.isVisible('#pause')); await p.waitForTimeout(100);
+  const x = await at(); await p.waitForTimeout(700); assert.equal(await at(), x, 'he stands still'); await p.click('#pause [data-open=settings]'); await p.keyboard.press('Escape'); assert.ok(await p.isVisible('#pause'), 'Escape goes back one menu');
+  await p.click('#pause [data-close]'); await p.waitForFunction(() => window.there); assert.ok(Math.abs(await at() - 700) < 5); await p.click('#pausing'); await p.click('#quit'); await ready(p); assert.ok(await p.isVisible('#cont')); assert.deepEqual(p.errors, []);
+});
+
+test('it can be played with only a keyboard', async t => {
+  const s = await site(), p = await open(t, s.url + 'play.html'); await ready(p); await play(p); const names = new Set();
+  for (let i = 0; i < 30; i++) { await p.keyboard.press('ArrowRight'); names.add(await p.textContent('#line')); }
+  const all = await p.evaluate(() => import('/src/engine/input.js').then(m => m.spots().map(s => s[1]))); for (const n of all) assert.ok(names.has(n), `${n} can be reached`);
+  for (let i = 0; i < 30 && !/Pel/.test(await p.textContent('#line')); i++) await p.keyboard.press('ArrowLeft'); await p.keyboard.press('2'); await p.keyboard.press('Enter');
+  await p.waitForFunction(() => { document.activeElement?.blur?.(); return document.querySelectorAll('#choices button').length || document.querySelector('#speech').textContent.trim(); }, null, { timeout: 15000 });
+  for (let i = 0; i < 40 && !await p.locator('#choices button').count(); i++) { await p.keyboard.press('Space'); await p.waitForTimeout(150); }
+  assert.ok(await p.locator('#choices button').count(), 'she has something to say'); await p.keyboard.press('1'); await p.waitForFunction(() => !document.querySelectorAll('#choices button').length); assert.deepEqual(p.errors, []);
+});
+
+test('the game plays with no connection', { timeout: 120000 }, async t => {
+  const s = await site(), p = await open(t, s.url + 'play.html?offline'); await p.waitForFunction(() => document.documentElement.dataset.offline === 'ready', null, { timeout: 60000 }); s.down = true;
+  await p.goto(s.url); assert.ok(await p.isVisible('#play')); await p.click('#play'); await ready(p); await p.click('#chapters [data-ch=five]', { force: true }).catch(() => p.evaluate(() => document.querySelector('#chapters [data-ch=five]').click()));
+  await p.waitForFunction(() => document.querySelector('#title').hidden); const rooms = await p.evaluate(() => import('/content/rooms/index.js').then(m => Object.keys(m.ROOMS)));
+  const bad = await p.evaluate(async rooms => { const { load } = await import('/src/engine/draw.js'), bad = []; for (const r of rooms) await load(r).catch(() => bad.push(r)); return bad; }, rooms); assert.deepEqual(bad, []); assert.equal(rooms.length, 17); assert.deepEqual(p.errors, []);
+});
+
+test('a new version waits to be asked for, and only fetches what changed', { timeout: 120000 }, async t => {
+  const s = await site(), p = await open(t, s.url + 'play.html?offline'); await p.waitForFunction(() => document.documentElement.dataset.offline === 'ready', null, { timeout: 60000 });
+  await p.reload(); await ready(p); assert.ok(!await p.isVisible('#update'));
+  const list = await readFile(resolve(root, 'offline-files.js'), 'utf8'), css = await readFile(resolve(root, 'styles/game.css'), 'utf8') + '\n#title{--new:1}', print = createHash('sha256').update(css).digest('hex').slice(0, 12), next = f => list.replace(/("styles\/game.css": )"\w+"/, `$1"${f}"`).replace(/("version": )"\w+"/, `$1"${f}"`);
+  const look = () => p.evaluate(() => navigator.serviceWorker.getRegistration().then(r => r.update()).catch(() => {}));
+  // half published: the list is new but the file isn't
+  s.changed['offline-files.js'] = next(print); s.asked.length = 0; await look(); await p.waitForTimeout(1500); assert.ok(!await p.isVisible('#update'), 'a half-published version is turned down'); assert.deepEqual([...new Set(s.asked)].sort(), ['offline-files.js', 'styles/game.css', 'sw.js']);
+  s.changed['styles/game.css'] = css; await look(); await p.waitForSelector('#update', { state: 'visible', timeout: 15000 }); const fresh = () => p.evaluate(() => getComputedStyle(document.querySelector('#title')).getPropertyValue('--new'));
+  assert.equal(await fresh(), ''); await p.click('#update'); await p.waitForFunction(() => getComputedStyle(document.querySelector('#title')).getPropertyValue('--new') === '1'); assert.deepEqual(p.errors, []);
+});
+});

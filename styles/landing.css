@@ -1,0 +1,38 @@
+@font-face{font-family:"Chelsea Market";src:url(../fonts/chelsea.woff2);font-display:swap}@font-face{font-family:"Alegreya Sans";font-weight:500;src:url(../fonts/alegreya-500.woff2);font-display:swap}@font-face{font-family:"Alegreya Sans";font-weight:800;src:url(../fonts/alegreya-800.woff2);font-display:swap}
+:root{--ink:#1a0f1e;--night:#241530;--plum:#382243;--brass:#d9a441;--cream:#f6e6c0;--paper:#efdcae;--red:#b6362f;--show:"Chelsea Market",cursive;--side:max(20px,6vw,calc((100vw - 1500px)/2))}
+*{box-sizing:border-box}html{background:var(--ink);-webkit-text-size-adjust:100%}body{margin:0;color:var(--cream);font:500 20px/1.45 "Alegreya Sans",sans-serif;overflow-x:hidden}
+h1,h2,h3,p,ul,ol,figure{margin:0;padding:0}ul,ol{list-style:none}img{display:block;max-width:100%;height:auto}
+h2{font:400 clamp(32px,4.4vw,54px)/1.05 var(--show);color:#ffdf9a;text-wrap:balance;margin-bottom:.45em}section p{max-width:34em}section p+p{margin-top:.8em}a{color:#ffd98c;text-underline-offset:3px}
+:focus-visible{outline:3px solid #fff;outline-offset:3px;border-radius:6px}
+.play{display:inline-block;font:400 28px/1 var(--show);color:#38200a;background:var(--brass);box-shadow:inset 0 -6px 0 #96641e,0 8px 22px rgba(10,4,16,.5);border-radius:10px;padding:18px 44px 22px;text-decoration:none}.play:hover{background:#ecbb5c}.play:active{transform:translateY(2px)}
+.plain{font:800 20px/1 "Alegreya Sans",sans-serif;color:var(--cream);background:rgba(26,15,30,.7);border:2px solid #8a6a96;border-radius:10px;padding:18px 22px;cursor:pointer}.plain:hover{background:var(--plum)}
+
+/* the name hangs on its ropes from the roof of the cave, in the room where Tobin's story starts */
+.hero{position:relative;min-height:min(100svh,62vw);display:flex;flex-direction:column;justify-content:space-between;gap:20px;padding:0 var(--side) 36px;background:linear-gradient(90deg,rgba(26,12,34,.6),rgba(26,12,34,0) 62%),linear-gradient(rgba(26,15,30,0) 62%,var(--ink)),url(../art/hero.webp) 50% 40%/cover}
+.hero h1 img{width:min(46vw,calc(62svh*1.43));margin-left:-2vw;filter:drop-shadow(0 16px 20px rgba(10,4,16,.6))}
+.pitch{max-width:31em}.pitch>p:first-child{font-size:clamp(20px,1.7vw,25px);line-height:1.35;text-shadow:0 2px 10px var(--ink)}.go{display:flex;gap:14px;align-items:center;margin-top:20px}.saved{font-size:18px;margin-top:12px;color:#ffdf9a}.saved:empty{display:none}
+@media(prefers-reduced-motion:no-preference){.hero h1 img{transform-origin:50% 0;animation:settle 2.6s ease-out}@keyframes settle{0%{transform:rotate(-2.2deg)}30%{transform:rotate(1.5deg)}55%{transform:rotate(-.8deg)}78%{transform:rotate(.35deg)}}}
+
+section{padding:clamp(56px,8vw,110px) var(--side)}
+.honest{display:grid;grid-template-columns:1fr minmax(0,1.15fr);gap:clamp(32px,6vw,90px);align-items:center}
+.book{background:var(--paper) linear-gradient(90deg,rgba(90,50,20,.28),transparent 26px);color:#3a2414;border:10px solid #7c2b34;border-left-width:26px;border-radius:6px 14px 14px 6px;padding:24px clamp(14px,2.4vw,32px) 20px;box-shadow:0 26px 50px rgba(0,0,0,.45)}
+.book h3{font:400 30px/1 var(--show);color:#7c2b34}.by{font-size:18px;margin-bottom:10px}.book button{display:grid;grid-template-columns:52px 1fr auto;gap:4px 12px;align-items:center;width:100%;min-height:58px;padding:2px 6px;text-align:left;font:inherit;line-height:1.15;color:inherit;background:none;border:0;border-bottom:1px solid #c5a878;cursor:pointer}.book button:hover{background:rgba(124,43,52,.09)}.book button:focus-visible{outline-color:#7c2b34;outline-offset:-3px}
+.book img{width:52px}.book b{font-weight:800;background:linear-gradient(var(--red),var(--red)) 0 58%/0 3px no-repeat;justify-self:start}.book button span{font-size:18px;text-align:right}.book i{font-style:normal}[aria-pressed=true] b{background-size:100% 3px}.book [aria-pressed=true] img{opacity:.3}.book [aria-pressed=true]{color:#6b4d33}.sum{font-weight:800;margin-top:14px}
+@media(prefers-reduced-motion:no-preference){.book b{transition:background-size .3s}.book img{transition:opacity .3s}}
+
+.chapters{background:var(--night);padding-inline:0}.chapters h2{padding-inline:var(--side)}.chapters ol{display:flex;gap:26px;overflow-x:auto;scroll-snap-type:x proximity;scroll-padding-inline:var(--side);padding:6px var(--side) 22px;scrollbar-color:#8a6a96 transparent}.chapters li{flex:none;width:min(80vw,600px);scroll-snap-align:start}.chapters img{border-radius:4px;width:100%}.chapters h3{font:400 27px/1.1 var(--show);color:#ffb3a0;margin:16px 0 6px}
+
+/* an identity parade. Everybody is drawn to the same scale: --u is one pixel of the original drawing */
+.family{container-type:inline-size}.family h2{margin-bottom:.15em}.lineup{--n:6;--u:calc(100cqw/var(--n)*.9/338);display:grid;grid-template-columns:repeat(var(--n),1fr);margin-top:28px}.lineup figure{display:grid;grid-row:span 2;grid-template-rows:subgrid}
+.wall{display:flex;align-items:flex-end;justify-content:center;height:calc(var(--u)*800);background:repeating-linear-gradient(0deg,transparent 0,transparent calc(var(--u)*113),#6e5a74 calc(var(--u)*113),#6e5a74 calc(var(--u)*115)),#c9b9a6;border-bottom:8px solid #4d3059}.wall img{width:calc(var(--u)*var(--w))}
+figcaption{padding:14px 12px 0 0;font-size:18px;line-height:1.25}figcaption b{display:block;font:400 22px/1.15 var(--show);color:#ffdf9a}
+
+.how{display:grid;grid-template-columns:minmax(0,1.5fr) 1fr;gap:clamp(28px,5vw,70px);align-items:center;background:var(--night)}.how img{border-radius:6px;box-shadow:0 22px 50px rgba(0,0,0,.5)}.how li{padding:12px 0;border-top:1px solid #5a3f68}.how li:first-child{border:0}
+.end{text-align:center}.end p{margin:0 auto 28px}footer{display:flex;flex-wrap:wrap;gap:8px 28px;justify-content:space-between;padding:24px var(--side) max(28px,env(safe-area-inset-bottom));border-top:1px solid #45304f;font-size:18px}
+.lost main{min-height:100svh;display:flex;align-items:center;justify-content:center;gap:40px;padding:24px}.lost h1{font:400 clamp(32px,5vw,54px)/1.05 var(--show);color:#ffdf9a;margin-bottom:.4em}.lost p{margin-bottom:22px}.lost img{max-height:60svh;width:auto}
+
+@media(max-width:820px){
+.hero{min-height:min(100svh,900px);padding-bottom:28px;background-image:linear-gradient(rgba(26,15,30,0) 48%,rgba(26,15,30,.88) 78%,var(--ink)),url(../art/hero.webp);background-position:0 0,56% 0;background-size:100%,auto 100%}
+.hero h1 img{width:min(88vw,calc(46svh*1.43));margin:auto}.honest,.how{grid-template-columns:1fr}.lineup{--n:3;row-gap:0}figcaption{padding-bottom:26px}.book button{grid-template-columns:46px 1fr}.book img{width:46px;grid-row:span 2}.book b{align-self:end}.book button span{text-align:left;align-self:start}}
+@media(max-width:480px){.lost main{flex-direction:column;text-align:center;gap:20px}.lost img{max-height:40svh}figcaption{font-size:17px}figcaption b{font-size:19px}}
+@media(max-height:500px) and (orientation:landscape){.hero{min-height:100svh;flex-direction:row;align-items:flex-end;gap:24px}.hero h1{align-self:flex-start}.hero h1 img{width:calc(92svh*1.3);max-width:44vw}.pitch{flex:1;background:rgba(26,15,30,.82);border-radius:10px;padding:16px 18px}.pitch>p:first-child{font-size:18px}.play{font-size:22px;padding:13px 32px 17px}.plain{padding:14px 18px}.go{margin-top:12px}}

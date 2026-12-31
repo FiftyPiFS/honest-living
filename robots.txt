@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://honestliving.fiftypifs.dev/sitemap.xml

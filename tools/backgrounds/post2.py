@@ -47,5 +47,6 @@ for q in sys.argv[1:]:
     if q in NEW: new(q)
     elif q=='gears':
         for i in range(8): g=rd(f'out/gear{i}.png'); im=lift(g[...,:3],.8); im=im.mean(2,keepdims=True)+(im-im.mean(2,keepdims=True))*1.12; web(f'site/gear{i}.webp',np.dstack([np.clip(im,0,1),g[...,3]]),84)
+    elif q=='title': t=rd('out/title.png'); web('site/title.webp',np.dstack([np.clip(fin(lift(t[...,:3],.80),sat=1.12),0,1),t[...,3]]),88)
     elif q=='reel_drill': reel('drill',560,0,740,780,.74,1.12)
 go(sys.argv[1:])
