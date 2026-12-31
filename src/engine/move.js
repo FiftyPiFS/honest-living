@@ -2,7 +2,7 @@
 import { ROOMS } from '../../content/rooms/index.js';
 import { STRIDE } from '../art/cast.js';
 import { $, calm } from './dom.js';
-import { cutTo, load, scaleAt, setLit, wh } from './draw.js';
+import { cutTo, load, scaleAt, setLit } from './draw.js';
 import { music, sfx } from './sound.js';
 import { G, actor, paused, save, view, wait } from './state.js';
 import { arrive } from '../script/run.js';
@@ -72,7 +72,6 @@ async function enter(room, x, y, dir = 1) {
   await load(room);
   G.room = room;
   actor.visit = (actor.visit || 0) + 1;
-  wh.y = G.f.whale && room === 'ship' ? 560 : 1300;
   actor.x = x;
   actor.y = y;
   actor.dir = dir;

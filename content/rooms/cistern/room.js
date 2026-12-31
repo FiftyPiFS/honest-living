@@ -52,6 +52,18 @@ function fill(add) {
   );
 }
 
+// the goose takes four seconds to drop off, but is already asleep if he comes back later
+const asleep = () => (F().goosesleep && !F().ch3 ? 1 : 0);
+function enter() {
+  anim.doze = asleep();
+}
+function step(dt) {
+  const to = asleep(),
+    was = anim.doze ?? to;
+  anim.doze = was + Math.max(-dt, Math.min(dt, (to - was) * 4)) / 4;
+  if (Math.abs(to - anim.doze) < 0.001) anim.doze = to;
+}
+
 const room_cistern = {
   name: 'The Second Cistern',
   w: 2100,
@@ -116,6 +128,8 @@ const room_cistern = {
   },
   far,
   fill,
+  enter,
+  step,
 };
 
 export { room_cistern };

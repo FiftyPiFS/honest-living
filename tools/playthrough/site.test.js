@@ -563,11 +563,21 @@ describe('site', { concurrency: 4 }, () => {
     let broken = true;
     await p.route('**/edge.webp', r => (broken ? r.abort() : r.continue()));
     await p.evaluate(() => {
+      // noted as it happens: on a slow machine it has given up before anyone outside the page can look
+      const boot = document.querySelector('#boot');
+      window.seen = [];
+      new MutationObserver(() => {
+        const now = boot.hidden ? 'away' : boot.querySelector('button').hidden ? 'loading' : 'stuck';
+        if (now !== 'away' && now !== window.seen.at(-1)) window.seen.push(now);
+      }).observe(boot, { attributes: true, subtree: true });
       import('/src/engine/move.js').then(m => m.enter('edge', 1000, 900)).then(() => (window.there = 1));
     });
-    await p.waitForSelector('#boot', { state: 'visible' });
-    assert.ok(!(await p.isVisible('#boot button')), 'it tries again by itself first');
     await p.waitForSelector('#boot button', { state: 'visible' });
+    assert.deepEqual(
+      await p.evaluate(() => window.seen.slice(0, 2)),
+      ['loading', 'stuck'],
+      'it tries again by itself first',
+    );
     assert.match(await p.textContent('#boot p'), /Check your connection/);
     assert.equal(await state(p, 'm => m.G.room'), 'market');
     broken = false;
