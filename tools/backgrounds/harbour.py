@@ -125,3 +125,9 @@ dump('harbour',{'win':(ox+.7,oy-.7,1.5),'board':(ox-.72,oy-.75,1.35),'office':(o
 shoot(ROOT+'/out/harbour.png',spp,pct); 
 a=[o for o in bpy.data.objects if o.name.startswith('cl') and o.name!='cl']
 aux2(ROOT+'/out/harbour_aux.png',pct); aux(ROOT+'/out/harbour_d.png',200,pct)
+# the tram stop, from chapter three on. The game draws it over the finished picture, so it is rendered separately, after everything else
+navy=mat('navy','#1f3f5c','#172f48',.18,scale=2,bump=.03,island=0); white=mat('white','#f0e6cc','#dccfae',.25,bump=.02,island=0)
+X,Y,Z=-6.0,1.05,.74; cyl('tp',(X,Y+.06,0),(X,Y+.06,1.1),.045,M['iron'],12); lathe('tb',[(0,0),(.2,0),(.2,.05),(.07,.12)],(X,Y+.06,0),M['iron'],16); lathe('tk',[(0,0),(.07,.03),(.05,.1),(0,.13)],(X,Y+.06,1.1),M['iron'],12)
+box('te',(X,Y,Z),(1.3,.03,.56),white,bevel=.03); box('ti',(X,Y-.012,Z),(1.23,.03,.49),navy,bevel=.03); text('TRAM',(X+.1,Y-.035,Z+.08),.25,white); text('Terraces & Clink',(X,Y-.035,Z-.14),.125,white)
+[box('ta',c,(w_,.012,.032),white,(0,a_,0),0) for c,w_,a_ in (((X-.42,Y-.035,Z+.08),.24,0),((X-.5,Y-.035,Z+.115),.11,-.75),((X-.5,Y-.035,Z+.045),.11,.75))]
+shoot(ROOT+'/out/harbour_tram.png',spp,pct)

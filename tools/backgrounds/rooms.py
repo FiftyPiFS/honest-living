@@ -72,6 +72,8 @@ if which=='cistern':
     dirty(.95,soft=('cream','ink'),skip=('water',)); heap((1.9,2.6),.55,.4,G,4,0,24); litter(-7.5,7.5,-3.6,2.4,120,G); bucket((-.9,2.7,0),G); filthyfloor(-7,7,-3.6,1.8,9,G)
     vines([(-4.3,3.0,3.6),(-3,2.9,3.35),(-1.7,3.0,3.5)],M['leaf'],M['bulb'],M['stem'],14,3,.5,6); lantern((-5.35,2.75,2.3),M['lamp'],M['iron'],1,55); lantern((4.25,2.75,2.35),M['lamp'],M['iron'],1,55); lantern((-.2,3.5,1.5),M['lamp'],M['iron'],1,40); [light('POINT',(x,11,z),'#6fe0c8',160,.6) for x,z in((-6,2),(0,4),(6,1))]
     barrel((-6.9,-4.6,0),M['wood'],M['iron'],1,.4,idx=2); light('AREA',(-3,-7,6),'#ffd9b0',900,7,(0,2,1)); light('AREA',(5,-5,7),'#8fb8d8',620,6,(1,3,1)); world((.09,.14,.15),1.0); standard()
+    # the way back to Sump Street, with an arrow painted on. Last, so that nothing else in the room shifts
+    sign('SUMP\nSTREET',(-7.34,3.05,2.72),.88,.78,M['woodb'],M['cream'],.23,-.05); [box('ar',c,(w_,.012,.034),M['cream'],(0,a_,0),bevel=0) for c,w_,a_ in(((-7.31,3.012,2.43),.52,-.05),((-7.51,3.012,2.467),.15,-.75),((-7.51,3.012,2.373),.15,.65))]
     end({'latch':(-6.15,3,1.1),'abbot':(-2.85,2.9,1.1),'step':(-2.85,2.4,.25),'dennick':(3.6,2.9,1),'tub':(5.5,1.9,.5),'lines':(5,2.4,2.4),'hock':(7.35,2.9,1.2),'beds':(-7.5,1.9,.3),'heap':(1.9,2.6,.3),'water':(.6,5,0),'sq':(-.3,2,0),'win':(-4.95,3,1.7)})
 
 if which=='hock':
@@ -206,6 +208,9 @@ if which=='hall':
     sign('ALMANAC\nauthorised days only',(-1.75,4.98,1.2),1.3,.5,M['cream'],M['ink'],.14); shelves(-7.4,-6.9,5.2,(.5,1.1)) if 0 else None; S=Soup(); [S.box((-8.1+(i%8)*.32,5.2,2.8+(i//8)*.3),(.29,.3,.27)) for i in range(48)]; 
     clutter(-6.5,-4.8,2.7,1.06,0,.8); clutter(4.6,5.2,2.7,1.06,0,.8); lathe('fp',[(0,0),(.18,0),(.18,.03),(.03,.06),(.03,.92),(.06,.98),(0,1.04)],(5.2,-4.3,0),M['gold'],12,idx=2); [lathe('ch',[(.7,-.03),(.76,-.03),(.76,.03),(.7,.03),(.7,-.03)],(x,1.5,5.6),M['gold'],36) for x in(-4,4)]; [lantern((x+.72*cos(a),1.5+.72*sin(a),5.75),M['lamp'],M['gold'],.7,30) for x in(-4,4) for a in(.4,2.5,4.6)]
     light('AREA',(0,-7,7),'#dfe0ff',760,8,(0,4,2)); light('AREA',(0,1,8),'#ffe0b8',500,6,(0,4,2)); world((.20,.20,.30),.9); standard((0,-11.5,3.0),(0,3,2.35),31)
+    # the way out: as grand as everything else here
+    dx,dy=-9.27,5.32; box('wf',(dx,dy,1.62),(1.3,.16,3.24),M['gold']); box('wd',(dx,dy-.07,1.52),(1.06,.12,3.04),M['green']); [box('wp',(dx,dy-.14,z),(.78,.04,h_),M['green'],bevel=.03) for z,h_ in ((.62,.86),(2.05,1.6))]; box('wt',(dx,dy-.06,3.32),(1.44,.3,.14),M['gold'])
+    lathe('wk',[(0,0),(.05,0),(.05,.06),(.085,.1),(.06,.16),(0,.17)],(dx+.41,dy-.14,1.34),M['gold'],16,(pi/2,0,0)); box('wn',(-9.2,dy-.02,3.74),(1.2,.05,.62),M['gold'],bevel=.02); box('wv',(-9.2,dy-.04,3.74),(1.1,.05,.52),M['velvet']); text('WAY OUT',(-9.2,dy-.07,3.82),.24,M['cream']); text('if finished',(-9.2,dy-.07,3.6),.15,M['cream'])
     end({'losses':(-5.6,2.9,1.05),'weather':(5.5,2.9,1.05),'cal':(0,5.2,3.7),'gap':(-.71,5.15,3.06),'vault':(0,5,1),'vsign':(-1.75,5,1.2),'number':(2.55,3.35,2.55),'ticket':(-2.9,1.8,1.2),'tubes':(7.2,3.8,1.4),'rope':(0,2.3,.7),'door':(-7.6,3,1.2)})
 
 if which=='clocks':
@@ -218,6 +223,9 @@ if which=='clocks':
     cyl('lv',(3.3,2.7,0),(3.62,2.7,1.45),.05,M['iron']); lathe('lb',[(0,-.09),(.09,0),(0,.09)],(3.62,2.7,1.5),M['red'],12); box('lx',(3.3,2.7,.2),(.7,.5,.4),M['iron']); sign('CHIMES',(3.3,2.42,.24),.56,.2,M['cream'],M['ink'],.12); S=Soup(); [S.box((6.2,2.9,.3+i*.4),(.75,.06,.07)) for i in range(14)]; [S.box((6.2+a,2.95,3),(.07,.08,6)) for a in(-.4,.4)]; S.done('lad',M['wood'],.008)
     box('ds',(-8.0,2.4,.8),(1.0,.7,.08),M['wood']); clutter(-8.4,-7.6,2.4,.85,0,.9); door(8.15,3.0,.95,2.2,M['iron']); gear((-6.1,-4.6,.2),1.0,16,M['iron'],.3,(pi/2-.3,.2,0),5,0,2)
     [lantern((x,2.9,3.0),M['lamp'],M['iron'],1.1,120,hang=(x,2.9,8)) for x in(-5.1,2.1,7.2)]; light('AREA',(-4,3,8),'#ffc27a',900,5,(-3,7,3)); light('AREA',(5,3,9),'#8fb0ff',700,5,(4,7,3)); light('AREA',(0,-7,6),'#ffe0c0',420,7,(0,2,1)); world((.09,.08,.15),.9); standard((0,-11.5,3.0),(0,3,2.35),31)
+    # back to the hall: a spare dial with its one hand pointing at the door
+    X,Y,Z=7.86,2.84,2.95; lathe('hd',[(0,0),(.37,0),(.42,.03),(.42,.09),(0,.09)],(X,Y,Z),M['brass'],32,(pi/2,0,0)); lathe('hf',[(0,0),(.36,0)],(X,Y-.1,Z),M['cream'],32,(pi/2,0,0)); [box('ht',(X+.31*sin(k*pi/6),Y-.105,Z+.31*cos(k*pi/6)),(.02,.01,.06 if k%3 else .09),M['ink'],(0,k*pi/6,0),0) for k in range(12)]
+    text('HALL',(X,Y-.11,Z+.1),.2,M['ink']); box('hh',(X+.03,Y-.12,Z-.12),(.03,.012,.22),M['ink'],(0,-.2,0),0); lathe('hp',[(0,0),(.06,0),(0,.11)],(X+.05,Y-.12,Z-.21),M['ink'],3,(pi,.2,0)); lathe('hc',[(0,0),(.035,0),(0,.03)],(X,Y-.12,Z-.02),M['brass'],12,(pi/2,0,0))
     end({'cage':(0,2.3,1.5),'book':(0,2.2,1.35),'weight':(-6.6,2.4,1.3),'moon':(-3.55,2.9,1.75),'chime':(3.5,2.6,.9),'ladder':(6.2,2.8,2),'door':(8.15,2.9,1.1),'desk':(-8,2.3,.9),'pend':(.22,4.9,2.2),'topgear':(4.9,6.4,4.2),**{'g%d'%i:g[:3] for i,g in enumerate(GEARS)},**{'e%d'%i:(g[0]+g[3],g[1],g[2]) for i,g in enumerate(GEARS)}})
 
 if which=='drill':

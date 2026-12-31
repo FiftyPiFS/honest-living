@@ -72,6 +72,7 @@ function frame(ms) {
   else if (room.npcs) {
     if (G.room === 'falls') { LIFE.far(dt); if (G.f.wet) water(dt); }
     LIFE.near(); if (room.over) draw(img[room.over]);
+    for (const p of room.props || []) if (p.when()) draw(img[p.im]);
     for (const [x, y, r, col] of room.glows) glow(x, y, r, col || 'rgba(255,160,70,.5)', .3 + .08 * Math.sin(T * 8 + x) * Math.sin(T * 4.7 + y));
     if (G.room === 'falls') signalLamp();
     for (const n of room.npcs) if (!n.back) person(n);
@@ -117,7 +118,7 @@ function signalLamp() {
 }
 function snow(room, dt) { const f = room.shake ? 900 * anim.speed + 60 : 26, n = room.snow < 1 ? 46 : 90; ctx.fillStyle = ctx.strokeStyle = '#f4f8ff'; for (let i = 0; i < n; i++) { const z = .4 + (i % 7) / 7, x = ((i * 397 + (room.shake ? scroll * 900 + T * 60 : T * f) * z) % 2300) - 100, y = (i * 211 + T * (60 + 50 * z)) % 1080; ctx.globalAlpha = .25 + .5 * z; const px = (x - view.x) * view.s, py = y * view.s - view.y, r = (1.4 + 2.6 * z) * view.s; if (room.shake && anim.speed > .1 && !calm) { ctx.lineWidth = r; ctx.beginPath(); ctx.moveTo(px, py); ctx.lineTo(px - 26 * z * anim.speed * view.s, py - 2 * view.s); ctx.stroke(); } else { ctx.beginPath(); ctx.arc(px, py, r, 0, 7); ctx.fill(); } } ctx.globalAlpha = 1; }
 // pictures are fetched a room at a time; only the last few rooms stay in memory
-const files = id => { const r = ROOMS[id]; return [r.sky, r.bg, r.mid, r.over, r.fg, (id === 'edge' || id === 'rock' || id === 'harbour') && 'cloud_c.webp', ...(r.near || []), ...(r.reel?.im || []), ...(r.extra || []), ...(r.drift || []).map(d => d.im), id === 'falls' && 'water.webp'].filter(Boolean); }, recent = [];
+const files = id => { const r = ROOMS[id]; return [r.sky, r.bg, r.mid, r.over, r.fg, (id === 'edge' || id === 'rock' || id === 'harbour') && 'cloud_c.webp', ...(r.near || []), ...(r.reel?.im || []), ...(r.extra || []), ...(r.props || []).map(p => p.im), ...(r.drift || []).map(d => d.im), id === 'falls' && 'water.webp'].filter(Boolean); }, recent = [];
 function load(id, tick) { const want = files(id); recent.unshift(want); recent.length = Math.min(recent.length, 3); const keep = new Set(recent.flat()); for (const k in img) if (!keep.has(k)) delete img[k]; let n = 0; return Promise.all(want.map(f => new Promise(r => { const done = () => { tick?.(++n / want.length); r(); }; if (img[f]?.complete && img[f].naturalWidth) return done(); const i = img[f] = new Image(); i.onload = i.onerror = done; i.src = where(id, f); }))); }
 const loop = ms => { if (!window.PAUSE) frame(ms); requestAnimationFrame(loop); };
 const where = (room, f) => `content/rooms/${f === 'cloud_c.webp' ? 'shared' : room}/${f}`;
