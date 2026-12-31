@@ -1,0 +1,96 @@
+// Sump Street
+
+# pel
+talk, use
+  go pel
+use scarf
+  pel: You're a good lad. But I'm never cold, I don't sit still long enough.
+
+# quibb
+talk, use
+  go quibb
+use litpole
+  quibb: Not yet, Mr Latch. You are on duty.
+use scarf
+  quibb: The Department maintains a constant temperature.
+
+# fryer
+use pole
+  go try-fryer
+
+# tull
+talk, use
+  * How's business?
+    tull: Booming! Nobody's come back to complain!
+    tobin: Has anybody come back?
+    tull: I choose not to count it that way!
+  * Do you know who's been out at the Edge?
+    tull: Surveyors! Topside boots, down HERE! Nobody comes down here! The WATCH won't come down here! Four of them, with chalk, and six big lads hired to walk in front! Bought nothing, wrote down everything, and asked how thick my FLOOR was!
+    tobin: How thick is it?
+    tull: I sell buns, boy. I've never once wanted to know what's underneath.
+  * Bye, Mr Tull. (end)
+use pole
+  go try-fryer
+
+# stairs
+look
+  tobin: Two hundred and twelve steps to daylight. There's a man at the top who asks for your papers and then laughs.
+
+# edge
+use
+  enter edge 160 890
+
+# city
+use
+  enter cistern 260 880
+
+== try-fryer
+  tobin: Seven's lit. I'm not greedy.
+
+== pel [scarf]
+  * What about the man who did this?
+    pel: Him with the pen? He's had a warm bed and a full plate all his life, and look what he made of it. There's no soup for that.
+    tobin: So you just let him go?
+    pel: I don't spend what I've got on them as can't be helped. There's four hundred on this street who still can.
+    pel: Stopping him's your job, pet. Mending them's mine.
+  * What's Cantle Rock like?
+    pel: Cold. Stars out at dinnertime. I was there a week once, on a boat that didn't mean to be.
+  * Did you ever see the Edge-fall?
+    pel: See it? You could hear it from Ropewind. Folk took their little ones, and lifted them up to look. Then somebody worked out what it was worth.
+    pel: It's a poor sort of sum that comes out with less wonder in it than went in.
+  * Bye, Aunt Pel. (end)
+    pel: Go on. And wear a hat. ...You're wearing a hat. Good.
+
+== pel
+  pel: I heard. I've had forty through since that notice went up. Sat them down, fed them, told them to unpack.
+  tobin: I'm going to find the Astronomer Royal and get it put back.
+  pel: Course you are. Bread. Eat. And tuck that scarf in, you'll be no use to anyone with a chest.
+  pel: And here. This one's finished.
+  set scarf
+  gain scarf
+  tobin: Thank you, Aunt Pel. It's lovely and...
+  pel: It's not for you. You've got one. It's for whoever's cold.
+  tobin: How will I know?
+  pel: They'll be cold.
+
+== quibb [form]
+  * Where do I find the Astronomer Royal?
+    quibb: The Department's last address for her is Cantle Rock, High Reach. It is an isle, a long way offshore. You will want a ship. Before the ship you will want the harbour. Before the harbour you will want the ice train.
+    tobin: And before the train?
+    quibb: The Edge-fall, Mr Latch. It is a request stop. Nobody has requested it since the water left.
+  * Can't we just write to her?
+    quibb: The Department has written. The Department has a drawer for the replies. It is a very clean drawer.
+  * Bye, Mrs Quibb. (end)
+    quibb: Officially, there is no tomorrow. So do try to be back by the end of it.
+
+== quibb
+  tobin: Mrs Quibb. How do you un-cancel a day?
+  quibb: Form Nine-Eleven. 'Restoration of a Day.' I have one. I have always had one. I have waited my entire career for somebody to ask.
+  set form
+  gain form
+  quibb: It requires a single signature. The Astronomer Royal's, in person, in ink.
+  tobin: But she's the one who cancelled it.
+  quibb: Her OFFICE cancelled it. In nineteen years I have never known her get a date wrong, and that notice has the wrong sort of comma.
+  quibb: You are on duty, so you will need your pole. There is a signal lamp at the Edge-fall that is, technically, on your round. LENT, Mr Latch.
+  borrow pole2 as pole
+  tobin: It's going in the book, ma'am.

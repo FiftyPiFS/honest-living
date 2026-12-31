@@ -1,15 +1,14 @@
 /* Script for the demo: rooms, hotspots, dialogue and puzzle logic.
    say(who, line) waits for the line; every action is a plain async function. */
-import { quibbTalk } from './longer.js';
-import { pelTalk, tullTalk } from '../2-the-long-way-up/longer.js';
-import { chapterTwo, pel2 } from '../2-the-long-way-up/script.js';
+import { askSign, pelTalk, quibbTalk, trySign, tullTalk } from './longer.js';
 import { give, owe, paid, take } from '../../../src/engine/bag.js';
 import { refuse } from '../../../src/engine/input.js';
 import { enter, move, walk } from '../../../src/engine/move.js';
 import { music, sfx } from '../../../src/engine/sound.js';
 import { choose, overlay, say } from '../../../src/engine/speech.js';
-import { G, actor, cat2, crab, save, wait } from '../../../src/engine/state.js';
-import { ACT, OPEN, USE } from '../../../src/script/tables.js';
+import { G, actor, anim, cat2, crab, save, wait } from '../../../src/engine/state.js';
+import { beginChapter } from '../../../src/script/run.js';
+import { ACT, COMBO, OPEN, USE } from '../../../src/script/tables.js';
 
 const nope = () => refuse('take');
 async function getWool() { G.f.woolfloor = 0; sfx('get'); give('wool'); await say('tobin', "Got it. And that's not stealing, that's fetching. It's in the ledger."); }
@@ -21,7 +20,7 @@ async function pelRef() {
   await say('pel', "He'll be off now, I should think. Here. Your reference. I've kept it short; the truth usually is."); G.f.ref = 1; give('ref'); sfx('get'); await say('tobin', "'He gives things back. — Pel.'");
 }
 async function pelTalk1() {
-  if (G.f.ch2) return pel2();
+
   if (!G.f.metpel) { G.f.metpel = 1; await say('pel', "You've got a face on you like a dropped pie. When did you last eat?"); await say('tobin', "I had a..."); await say('pel', "Not 'had a'. EAT. Here. Bread. Get that down you and tell me what's wrong."); await say('tobin', "Mm mm mmf mm honest job, Mmf Pel."); await say('pel', "An honest job! Saints in shoes. Come here, then, you're buttoned up wrong. ...No. Leave it. It suits you."); }
   if (G.f.woolback && !G.f.ref && G.f.lit) return pelRef();
   await choose(() => [
@@ -48,7 +47,7 @@ async function tullTalk1() {
   ]);
 }
 
-async function returnPole() { if (G.f.ch2) return say('quibb', "Not yet, Mr Latch. You are on duty."); if (!G.f.lit) return say('quibb', "That is not a lit lamp, Mr Latch. That is a stick."); if (!G.f.ref) return say('quibb', "The pole AND the reference. In that order, or any order, but both."); return finale(); }
+async function returnPole() {  if (!G.f.lit) return say('quibb', "That is not a lit lamp, Mr Latch. That is a stick."); if (!G.f.ref) return say('quibb', "The pole AND the reference. In that order, or any order, but both."); return finale(); }
 
 async function crabScene() {
   G.f.crab = 1; crab.show = 1; crab.bun = 1; crab.x = 1456; crab.y = 822; sfx('snip'); await wait(700); await say('tobin', "He's taking it! He's... he's wearing it. He's going to LIVE in it.");
@@ -70,9 +69,25 @@ async function finale() {
   G.f.done = 1; save(); await endCard();
 }
 
-async function endCard() { await overlay(`<div class="end"><h2>To be continued yesterday</h2><p>Tobin has his first honest job, starting on a day that has been abolished. By morning the whole undercity will owe a day's rent it never got to earn.</p><p>Somebody will have to go and fetch tomorrow back.</p></div>`, 'On to chapter two'); await chapterTwo(); }
+async function endCard() { await overlay(`<div class="end"><h2>To be continued yesterday</h2><p>Tobin has his first honest job, starting on a day that has been abolished. By morning the whole undercity will owe a day's rent it never got to earn.</p><p>Somebody will have to go and fetch tomorrow back.</p></div>`, 'On to chapter two'); await beginChapter(2); }
 
 // ---- what everything does
+const later = () => say('tobin', "That goes along the pipe to the old Edge-fall. Nobody goes. There's nothing there. That's what's wrong with it.");
+
+async function dameTalk() {
+  if (G.f.signed) return void await say('dame', "Off you go! It's a perfectly good day, and you're standing about in it.");
+  if (!G.f.metdame) { G.f.metdame = 1; await say('dame', "Stop. What day is it? Don't guess. Everybody guesses."); await say('tobin', "It's the Day of Filius, ma'am. Only it isn't. It's been cancelled."); await say('dame', "CANCELLED? By whom?"); await say('tobin', "By you."); await wait(500); await say('dame', "I have done no such thing. I've been up here a hundred and ten days, waiting for the Office to answer my letters."); }
+  if (!G.f.letters2) { if (G.inv.includes('letters')) return giveLetters(); return; }
+  if (!G.f.asked) return askSign(); return trySign(1);
+}
+async function giveLetters() { if (!G.f.metdame) await dameTalk(); if (G.f.letters2) return; take('letters'); paid('letters'); G.f.letters2 = 1; sfx('get'); await say('tobin', "These are yours, ma'am. They never got there. Somebody's been sending them back."); await say('dame', "All eleven. Unopened. 'Refused, by order, C. Holm.'"); await say('dame', "Little Casimir. He carried my bags to the boat. 'Take the air, Dame Isolde. Await instructions, Dame Isolde.' And then he sat down in my chair, and he picked up MY PEN."); await say('dame', "He stole a day! You can't steal a DAY! People have got things ON!"); await askSign(); }
+
+async function signScene() {
+  anim.quill = 1; await say('dame', "Warm hands. Wet ink. Stand back, young man, I'm about to be official."); await wait(1300); sfx('scrub'); await wait(700); anim.quill = 0; take('form'); take('ink'); paid('ink'); give('order'); G.f.signed = 1; sfx('get'); music('lit');
+  await say('dame', "There. One Day of Filius, restored. Now listen, because this is the part they never teach."); await say('dame', "A signature won't hold a day on its own. It's got to be written into the Master Almanac by the last bell. And until it is, it needs WITNESSES."); await say('dame', "A day that nobody noticed is very easily mislaid. That's what Casimir's counting on. So make them notice it."); await say('tobin', "How do you make a whole city notice a day?"); await wait(500);
+  await say('dame', "Do you know, I've had this in my pocket for nineteen years? It's for the tides."); G.f.key = 1; give('key'); owe('key'); sfx('get'); await say('tobin', "That's the key to the Edge-fall."); await say('dame', "Is it? Well, there you are, then. I'd stand well back."); music('rock');
+}
+
 function setup1() {
 Object.assign(ACT, {
   // ---------------------------------------------------------------- market
@@ -83,7 +98,7 @@ Object.assign(ACT, {
   },
   wool: {
     look: async () => say('tobin', "Three balls of wool. One red, one blue, one the colour of being told to eat it anyway."),
-    take: async () => { if (G.f.wool || G.f.ch2) return say('tobin', "I've had my wool."); await say('tobin', "It's just sitting there. Which is what Gran used to say about the Bishop's silver."); await say('tobin', "I'll ask."); },
+    take: async () => { if (G.f.wool) return say('tobin', "I've had my wool."); await say('tobin', "It's just sitting there. Which is what Gran used to say about the Bishop's silver."); await say('tobin', "I'll ask."); },
     talk: async () => say('tobin', "No answer. Wool's like that.")
   },
   quibb: {
@@ -190,6 +205,24 @@ Object.assign(USE, {
   'ref>quibb': async () => quibbTalk()
 });
 OPEN.one = async () => { await wait(600); await say('tobin', "Right. My name's Tobin Latch. I come from eleven generations of thieves."); await say('tobin', "And today I'm going to get a job."); await say('tobin', "The Lamp Office wants a lamp-boy. That's Mrs Quibb, in the hatch."); };
+// ---- actions --------------------------------------------------------------------------
+Object.assign(ACT, {
+  pipepath: { go: true, look: later, use: async () => { return later(); if (!G.f.form) return say('tobin', "I need to see Mrs Quibb first. You don't go anywhere official without a form."); if (!G.f.scarf) return say('tobin', "I should see Aunt Pel before I go. She'd know if I didn't."); await enter('falls', 150, 870); } },
+  // Edge-fall
+
+  // Ice train
+
+  // The harbour
+
+  // Packet ship
+
+  // Cantle Rock
+
+});
+
+// ---- item uses ---------------------------------------------------------------------------
+
+COMBO['brush+pole'] = async () => { take('brush'); take('pole'); give('longbrush'); sfx('get'); await say('tobin', "If I tie the brush to the pole with my bootlace... There. One very long brush. I'm holding two things I don't own, tied together with one I do."); };
 }
 
-export { finale, nope, pelTalk1, setup1, tullTalk1 };
+export { dameTalk, finale, pelTalk1, setup1, signScene, tullTalk1 };

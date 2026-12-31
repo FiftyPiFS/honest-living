@@ -1,0 +1,43 @@
+// Anywhere in this chapter
+
+# combine brush + pole
+  lose brush
+  lose pole
+  gain longbrush
+  tobin: If I tie the brush to the pole with my bootlace... There. One very long brush. I'm holding two things I don't own, tied together with one I do.
+
+# combine line + pole [fished]
+  tobin: One fish is enough for anybody.
+
+# combine line + pole
+  lose line
+  lose pole
+  gain rod
+  tobin: Line on the end of the pole. There. If the Lamp Office asks, it's a very small lamp, and I'm lighting the sea.
+
+# combine line + litpole [fished]
+  tobin: One fish is enough for anybody.
+
+# combine line + litpole
+  sound hiss
+  lose line
+  lose litpole
+  gain rod
+  tobin: I'll put it out first. Fire on one end and string on the other is just a fuse.
+  tobin: There. Line on the end of the pole.
+
+# combine brush + litpole
+  sound hiss
+  lose litpole
+  gain pole quietly
+  tobin: I'll put it out first. She's itchy, not cold.
+  lose brush
+  lose pole
+  gain longbrush
+  tobin: If I tie the brush to the pole with my bootlace... There. One very long brush. I'm holding two things I don't own, tied together with one I do.
+
+== begin
+  enter market 960 870
+  card
+  tobin: Right. They've cancelled tomorrow. I've had a job for four minutes and I'm already unemployed.
+  tobin: Somebody signed that notice. So somebody can UN-sign it. Mrs Quibb'll know the form. She'll know ALL the forms.

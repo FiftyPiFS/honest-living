@@ -1,0 +1,75 @@
+// The Second Thoughts: the same in every chapter, unless a chapter says otherwise
+
+# teal
+look
+  tobin: Captain Ambrose Teal. Thirty years at sea, and he's never once seen it.
+take
+  tobin: I don't think anyone could.
+
+# whale
+talk
+  tobin: Hello. I'm Tobin.
+  sound whale
+  wait 1700
+  teal: WHAT WAS THAT? No. Don't tell me.
+take
+  tobin: Even my gran would've left that one.
+use
+  tobin: She's too far to reach by hand. I'd need something to scratch with. Something long.
+
+# gap
+take
+  tobin: I've got one of those at home.
+
+# scat
+look
+  tobin: Evidence. On the roof. Of a SHIP.
+  tobin: She's supposed to be a clothes-line cat. I think she thinks this is a very big clothes line.
+talk
+  sound meow
+  wait 600
+  teal: Was that the rigging? Tell me it was the rigging.
+take
+  tobin: She's having a nice time. Leave her.
+
+# helm
+look
+  tobin: The ship's wheel. The crew all walk past it, very carefully, looking at something else.
+  teal: I steer from here! By ear!
+use
+  tobin: I've been a lamp-boy for one day. I'm not going to be a captain as well.
+
+# compass
+look
+  tobin: It's got N for North, U for Up, and a D with 'NO' written next to it.
+
+# core
+look
+  tobin: The buoyancy core. That's what's holding us up. 'Do not lean.'
+  teal: Is it still glowing? Is it a GOOD glow?
+  tobin: It's a very good glow, Captain.
+take
+  tobin: And then what?
+use
+  tobin: It says do not lean. I'm not even going to stand confidently near it.
+
+# bucket
+look
+  tobin: A bucket. I'd look in it, but I've met the Captain.
+take
+  tobin: He's going to need that.
+
+# house
+look
+  tobin: 'Second Thoughts.' That's the name of the ship. I asked what happened to the first ones. He said 'Don't.'
+use
+  tobin: Locked, from the outside, with a note: 'Ambrose, you are NOT to hide in here again.'
+
+# sail
+look
+  tobin: It's been patched with a shirt, a flag and somebody's good curtains.
+
+# clouds
+look
+  tobin: I've lived my whole life under the ground, looking down at the clouds. I never thought about being ON them.
+  tobin: It just keeps going. Nobody's put a wall at the end of it.

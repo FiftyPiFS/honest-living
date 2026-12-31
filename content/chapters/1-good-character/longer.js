@@ -1,14 +1,16 @@
-import { finale } from './script.js';
-import { quibb2 } from '../2-the-long-way-up/script.js';
+import { dameTalk, finale, pelTalk1, signScene, tullTalk1 } from './script.js';
+import { LEDGER } from '../../items.js';
+import { RIGHT, dset } from '../../rooms/dome/room.js';
+import { T } from '../../../src/engine/draw.js';
 import { enter, npc, stroll, tween } from '../../../src/engine/move.js';
-import { sfx } from '../../../src/engine/sound.js';
-import { F, G, has, wait } from '../../../src/engine/state.js';
+import { music, sfx } from '../../../src/engine/sound.js';
+import { F, G, actor, anim, has, view, wait } from '../../../src/engine/state.js';
 import { A, C, D, U, menu } from '../../../src/script/dsl.js';
+import { beginChapter } from '../../../src/script/run.js';
 import { ACT, USE } from '../../../src/script/tables.js';
 
 async function quibbTalk() {
 
-  if (G.f.ch2) return quibb2();
   if (!G.f.applied) {
     G.f.applied = 1;
     await D(`q: Name.
@@ -171,6 +173,126 @@ async function ringScene() {
 }
 
 // ---- what everything does
+async function turn(i) {
+  if (F().orrery) return D(`t: It's right. I'm leaving it alone. That's harder than you'd think.`);
+  G.f['dial' + i] = (dset(i) + 1) % 4; sfx('snip'); await wait(350);
+  if (![0, 1, 2].every(j => dset(j) === RIGHT[j])) return;
+  G.f.orrery = 1; sfx('rumble'); music('lit'); await wait(1300);
+  await D(`t: It's moving! It's all MOVING!
+    ~900
+    #bell
+    t: The little moon's gone round behind the big one. And the sun's in the Hare. And there's a tiny brass flag come up, and it says...
+    t: 'DAY OF FILIUS.'
+    d: I HEARD THAT! What does it SAY?
+    t: IT SAYS IT'S TODAY, MA'AM!
+    d: I KNEW IT! Come out here, young man, and bring me something to sign!`);
+}
+
+async function askSign() { G.f.asked = 1; await D(`t: Would you sign this, please? It's Form Nine-Eleven.
+    d: A Nine-Eleven! I designed that form! Nobody's ever... Give me my quill!`); anim.quill = 1; await wait(1100); anim.quill = 0; await D(`d: Bother. I can't hold it still. My hands have been cold since Brumaris. And the ink's gone solid.
+    d: AND it says, just here, in my own handwriting, 'The Astronomer Royal shall first satisfy herself what day it is.' I put that in to annoy my predecessor.
+    t: How do you do that?
+    d: The great orrery. In the dome. It'll want setting, it's been stopped for months, and I can't get IN. The door's a glacier.
+    d: So. Warm hands, wet ink, and the heavens in working order. I don't ask much.`); }
+async function trySign(push) {
+  if (!G.f.letters2 || !G.f.asked) return dameTalk(); const f = G.f; if (f.warm && f.inkok && f.orrery) return signScene();
+  const need = [!f.warm && "my hands are still perished", !f.inkok && "the ink's still a paperweight", !f.orrery && "nobody's set the orrery"].filter(Boolean);
+  return D(`d: Nearly. But ${need.join(', and ')}.`);
+}
+
+async function cuthTalk() {
+  F().cuthknow = 1;
+  return menu(() => [
+    ["Could you guard a shop for an hour?", async () => { if (!F().sallowknow) return D(`b: What shop?
+        t: I don't know yet. I've a feeling.
+        b: Come back when it's a shop.`); if (F().goosecorner) return; F().cuthask = 1; return D(`b: Mother Sallow's? She'd pay?
+        t: She's terrified. It's a day with no law in it.
+        b: I'd like that. A shop. With a DOOR. I've never guarded anything with a door.
+        ~400
+        b: Can't, though. If I leave my corner, somebody'll have it. Six years, that's taken me.
+        t: What if somebody minded it for you?
+        b: They'd have to be somebody people are scared of. More than me.
+        ~500
+        t: ...I might know someone. She's quite short.`); }],
+    ["What do you DO on this corner?", `b: Stand on it.
+      t: And then what?
+      b: Nobody ever asks 'and then what'. That's how it works.`],
+    ["Isn't it all legal today?", `b: I know. I don't like it. If anyone can do anything, how do they know to be scared of ME?`],
+    ["Bye, Cuthbert.", `b: Mind the corner.`, 1]
+  ]);
+}
+
+async function silver() {
+  F().telling = T + 26; await D(`o: The BISHOP'S SILVER! Well. It's a Gratia, right, and there's twelve of 'em round the table, and your gran's come as the soup...
+    g: Hee hee. I DID come as the soup.
+    o: ...and he's got his eyes shut, and he's going 'For what we are about to receive...'
+    g: HA! And I went...
+    o: And she WENT...
+    g: 'Not if I receive it FIRST!' HAHAHA! Oh, my ribs!`); F().telling = T + 14; return true;
+}
+
+async function council() {
+  actor.x = 700; actor.y = 890; G.f.council = 1; view.focus = 620; await wait(300);
+  await D(`g: Is this it? Is this everyone? I've had bigger crews for a pork pie.
+    o: Hello, Fen.
+    f: Hello, Mad. You're thinner.
+    o: I'm not.
+    f: No. I was bein' nice. It's a habit I've picked up.
+    ~500
+    t: Right. Um. Thank you for coming.
+    t: This is a day. It's signed, but it's not entered. It's got to go in the Master Almanac before the last bell, or there's four hundred people in these stacks who'll be out on the Edge in the morning.
+    ~400
+    g: Where's the Almanac?
+    t: In the vault, in the Office of Days.
+    ~700
+    o: Nobody's ever done the Office of Days. Great-Grandad Silas tried. He's still in the queue.
+    t: And there's one rule. Nobody takes ANYTHING.
+    ~900
+    f: What, nothin'?
+    t: Nothing.
+    o: Not even a pen?
+    t: It's not a crime today. It isn't ANYTHING today. You could walk out with the chandeliers. That's why it matters.
+    t: If we go in there and take one single thing, then it was just a robbery, and I'm just a Latch.
+    ~900
+    g: He's got his grandad's chin.
+    ~400
+    g: All right. One job. Backwards. In, and leave it better than we found it.
+    g: Eleven generations. I never thought I'd live to see the day.
+    t: You will, if we're quick.`);
+  G.f.council = 0; await beginChapter(4);
+}
+
+const inHall = () => false;
+
+const HAUL = ['hands', 'trumpet', 'tiara', 'jailkeys', 'asterisk'];
+
+const outstanding = () => G.led.filter(l => !l[1] && LEDGER[l[0]] && l[0] !== 'goose');
+
+async function nobbyTalk() {
+  if (F().through) return enter('drill', 260, 890);
+  return menu(() => [
+    ["Do you live here?", `i: I do now. It's a good spot. Bit of a view, nobody shouts, and it's LIT.
+      ~400
+      i: You're the lamp-boy.
+      t: Yes.
+      i: I used to be a schoolteacher. I've had this book eleven weeks and couldn't see to finish it.
+      ~500
+      i: I finished it last night. It was the butler. I want you to know that.`],
+    F().holmrun && ["There's a drill under your bed.", `i: I KNOW. It's been going since half past. My cup walked off the shelf.
+      t: I need to get down there and stop it. Can I come through your house?
+      ~700
+      i: Do you know, nobody's asked me that before? They've all just walked through it.
+      i: Wipe your feet. It's behind the picture.
+      !through
+      t: Thank you, sir.
+      i: 'Sir.' Get on with you.`, 1],
+    ["Goodnight, sir.", `i: Goodnight, Lamps.`, 1]
+  ]).then(() => { if (F().through && !F().v_drill) return enter('drill', 260, 890); });
+}
+
+const pelTalk = async () => pelTalk1();
+const tullTalk = async () => {   return tullTalk1(); };
+
 function setup1b() {
 /* Chapter one, the longer road: a home, a goose, a man who isn't allowed to sing, and a wick in hock. */
 
@@ -206,7 +328,7 @@ A({
       t: Now he just does it.`, talk: async () => dennickTalk(), use: async () => dennickTalk(), take: `e: You couldn't, son. I've tried to lift me, and I've had practice.` },
   // ---- the pawnshop
   sallow: { look: `t: Mother Sallow. She isn't anybody's mother. People just find it's safer to be polite.`, talk: async () => sallowTalk(), use: async () => sallowTalk(), take: `s: Go on. I'll give you eightpence for the hand.` },
-  rings: { look: async () => F().ch2 ? D(`t: Three rings. Two of them are lying.`) : (F().ringseen = 1, D(`t: Three gold rings. A red stone, a green stone and a blue stone. They're all very shiny.
+  rings: { look: async () => (F().ringseen = 1, D(`t: Three gold rings. A red stone, a green stone and a blue stone. They're all very shiny.
       s: One's real. Two are brass and cheek. My eyes aren't what they were, and I'm NOT asking a jeweller. He'd laugh.`)), take: `s: I can see your hand, boy.
       t: I was only pointing.
       s: Point with your elbow.`, use: async () => ACT.rings.look() },
@@ -249,8 +371,47 @@ U({
 C({ 'wick+pole': `-wick !wicked #get
   t: There. Threaded, trimmed, and only a bit singed. Mr Wickes used to do it with one hand.
   t: Now it just wants a flame.`, 'wick+litpole': `t: It's already going.` });
-{ const f0 = USE['pole>fryer']; USE['pole>fryer'] = async () => { if (!F().ch2 && !F().wicked) return D(has('wick') ? `t: The wick's still in my pocket. It'll do more good on the end of the pole.` : `t: It's got no wick. I'd just be warming up a stick.
+{ const f0 = USE['pole>fryer']; USE['pole>fryer'] = async () => { if (!F().wicked) return D(has('wick') ? `t: The wick's still in my pocket. It'll do more good on the end of the pole.` : `t: It's got no wick. I'd just be warming up a stick.
     u: I've SOLD warmer sticks! Never as sticks!`); return f0(); }; }
+// Mr Marl's stove and the one at Cold Halt share an id, and only his is for lighting poles
+{ const s0 = USE['pole>stove'];  }
+A({
+  stairs: { go: true, look: async () => D(`t: Two hundred and twelve steps to daylight. There's a man at the top who asks for your papers and then laughs.`),
+    use: async () => { return D(`t: Not yet. When I go up those stairs I'm going up them with a job.`); if (!F().badge) return D(`t: The man at the top'll want papers. I should see what Mrs Quibb can do.`);
+      if (!F().climbed) { F().climbed = 1; await D(`t: Two hundred and twelve steps. I'm going up them with a job.`); await enter('terraces', 220, 880); return D(`t: He asked for my papers. I showed him the badge.
+        ~400
+        t: He didn't laugh. He said 'Evening, Lamps.'
+        ~400
+        t: I'm going to remember that when I'm OLD.`); } return enter('terraces', 220, 880); } },
+
+  // ---- the corner
+  cuthbert: { look: `t: Small Cuthbert. There was a bigger one, but he moved away. This is his corner. He's been standing on it for six years.`, talk: async () => cuthTalk(), use: async () => cuthTalk(), take: `b: You can try. I'll wait.` },
+  mgoose: { look: `t: The Admiral's got the corner. Nobody's come within twenty feet of it. Somebody threw her a shilling.`, talk: `t: Everything all right, Admiral?
+      crowd: HONK.
+      t: Very good, sir.`, take: `t: She's on duty.`, use: `t: She's on duty.` },
+  goose: { ...ACT.goose, use: async () => F().goosesleep ? D(`t: Let sleeping geese lie. It's the first rule of the stacks.`) : ACT.goose.talk() },
+  // ---- the tram
+
+  // ---- the terraces
+
+  // ---- the Clink
+
+});
+
+// everyone's home: the family council
+A({
+  // the terraces
+
+  // the belfry
+
+  // the Edge
+  nobby: { look: `t: So that's who lives under the tarp. He's got a hat, a blanket, and a book. He's holding the book up to my lamp.`, talk: async () => nobbyTalk(), use: async () => nobbyTalk() },
+  crates: { ...ACT.crates, look: async () => D(`t: 'Property of the Office of Days. Surveying equipment. NOT A DRILL.'
+      t: And underneath, in different handwriting: 'It is a drill.'
+      t: Somebody's already put a tarp over it and moved in.`), use: async () => D(`t: Nailed shut. I know four ways to open it, and I'm trying very hard to forget them.`) },
+  // under Lamp Seven
+
+});
 }
 
-export { quibbTalk, setup1b };
+export { askSign, pelTalk, quibbTalk, setup1b, trySign, tullTalk };

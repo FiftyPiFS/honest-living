@@ -1,0 +1,35 @@
+// The High Observatory: the same in every chapter, unless a chapter says otherwise
+
+# enter [first time]
+  wait 300
+  tobin: Oh.
+  tobin: Somebody's built the sky indoors.
+
+# dial1, dial2, dial3 (switch)
+take
+  tobin: It's screwed on. Not that I looked.
+
+# orrery
+take
+  tobin: Gran would. Gran would take it a bit at a time, over a year, in a hat.
+use
+  tobin: I gave it a little push. It pushed back.
+
+# dbooks
+take
+  tobin: They're heavy, and I'd have to put them back in order.
+
+# dscope
+look, use
+  tobin: I've got my eye on it. It's pointed at the harbour wall, and there's a seagull looking back at me.
+take
+  tobin: It's bigger than the Edge-fall. ...It isn't, but I felt it for a moment.
+
+# ddesk
+look
+  tobin: A half-finished cup of tea, with a skin on it you could walk across. And a note: 'Gone outside to think. I.F.'
+  tobin: That's a hundred and ten days ago.
+
+# dout (exit)
+look
+  tobin: Back out to the snow.

@@ -6,12 +6,10 @@ import { chapter as four } from './4-the-putting-back-job/chapter.js';
 import { chapter as five } from './5-the-last-bell/chapter.js';
 import { setup1b } from './1-good-character/longer.js';
 import { setup1 } from './1-good-character/script.js';
-import { setup2b } from './2-the-long-way-up/longer.js';
-import { setup2 } from './2-the-long-way-up/script.js';
 import { setupTodo } from '../todo.js';
 
 const CHAPTERS = [two, three, four, five];
-const SCENE_ROOMS = ['belfry', 'cistern', 'clink', 'clocks', 'drill', 'edge', 'falls', 'hall', 'harbour', 'hock', 'market', 'summit', 'terraces']; // rooms with a .scene of their own
-function setupChapters() { setup1(); setup2(); setup1b(); setup2b(); setupTodo(); }
+const SCENE_ROOMS = ['belfry', 'cistern', 'clink', 'clocks', 'dome', 'drill', 'edge', 'falls', 'hall', 'harbour', 'hock', 'market', 'rock', 'ship', 'summit', 'terraces', 'train']; // rooms with a .scene of their own
+function setupChapters() { setup1(); setup1b(); setupTodo(); }
 
 export { CHAPTERS, SCENE_ROOMS, setupChapters };

@@ -1,0 +1,75 @@
+// Cantle Rock: the same in every chapter, unless a chapter says otherwise
+
+# blamp
+look
+  tobin: The lantern on the front of the ship. The Captain says it's so he can see where he's going. He keeps his eyes shut, so it's more for everybody else.
+take
+  tobin: He'd never find his way home. He'd never find his way to the other end of the ship.
+use
+  tobin: That's a flame. I've got a thing for flames. It's a pole.
+
+# dame
+look
+  tobin: Dame Isolde Ferrant, Astronomer Royal. She decides what day it is. She's about the size of a coal scuttle.
+take
+  dame: People have tried to carry me off before, young man. I bite.
+
+# inkwell
+look
+  tobin: A pot of ink, frozen into a pot-shaped piece of ink.
+
+# chart
+look
+  tobin: It's a drawing of some stars, joined up to look like a hare.
+  dame: It's a warship.
+  tobin: It's got ears, ma'am.
+  dame: ...It HAS got ears. Thirty years, and nobody SAID.
+
+# globe
+look
+  tobin: All the isles there are, on little wires, and then our continent, which goes most of the way round the back. Solgram's a thumbprint on the very edge of it.
+
+# rcat
+look
+  tobin: Evidence has found the one warm spot on a frozen island. She's IT.
+talk
+  sound meow
+  wait 500
+take
+  tobin: She's like a hot brick with opinions.
+
+# tally
+look
+  tobin: She's been counting the days. A hundred and ten of them. And she's got every single one right.
+  dame: One does not simply STOP, young man, because nobody is asking.
+
+# bigscope
+look
+  tobin: You can see the whole edge of the continent, like the side of a cake. There's a bite out of it, and that's the harbour. There's the Spire. And if you go down, and down again... there's a tiny gold light, right at the bottom.
+use
+  tobin: That's Lamp Seven. That's MY lamp.
+  dame: Is that you? I noticed that. New star, I thought, very low, rather badly placed. It cheered me up no end.
+
+# rsign
+look
+  tobin: 'Please do not touch the sky.' There's a ladder leaning on the other side of it.
+
+# dome (exit) [domeopen]
+look
+  tobin: The High Observatory. That telescope's bigger than our house. And the door's one big lump of ice.
+  dame: It's been frozen shut since Brumaris. I do most of it by squinting.
+take
+  tobin: No.
+use
+  tobin: It's frozen solid. It'd take an hour with a hammer, or a minute with a flame.
+
+# packet (exit)
+look
+  teal: Take your time! I'm not looking at anything!
+use
+  tobin: I'm not going home without a tomorrow.
+
+# rsky
+look
+  tobin: It's teatime and there's stars. You don't get stars in the undercity. You get drips.
+  tobin: There's so MANY. And nobody's cancelled any of them.
