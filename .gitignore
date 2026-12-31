@@ -1,1 +1,5 @@
 node_modules/
+tools/backgrounds/out/
+tools/backgrounds/site/
+tools/backgrounds/venv/
+__pycache__/

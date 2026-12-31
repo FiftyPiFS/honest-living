@@ -21,6 +21,7 @@ A five-chapter point-and-click adventure game in plain JavaScript, drawn on one 
 | `src/engine/` | `state` (the save), `draw`, `move`, `speech`, `bag`, `input`, `sound`, `life` (passers-by), `pointer`, `game` (start-up, saves) |
 | `src/script/` | `scene.js` reads scene files, `run.js` acts them out |
 | `src/art/` | Character and item drawings |
+| `tools/backgrounds/` | The Blender scripts that render every room's pictures. Its `README.md` covers setup, rendering and adding a sign |
 | `tools/check/`, `tools/playthrough/` | The tests. `route.js` is the route through the game; `page.js` is the only part that knows the game's code |
 
 **`docs/scenes.md` explains the `.scene` format. Read it before editing one.**
@@ -33,6 +34,10 @@ These are JavaScript modules. Another module can read an exported `let` such as 
 - `G`: the saved state. `G.f` flags, `G.inv` inventory, `G.led` ledger as `[id, returned]`. Put lasting state here.
 - `anim`: temporary animation state. `begin()` must reset anything added to it.
 - Use `setpieces.js` only for things that move or need working out. Everything said, given or taken belongs in a scene, where the checker can see it.
+
+### Changing a background
+
+Change the scene in `tools/backgrounds/` and render it again. Don't paint over a `.webp`, or draw scenery on the canvas: it won't match, and the next render loses it. Never move a camera, because hotspots and characters are placed to match. Re-render the room unchanged first and compare it with the current picture, so you know any difference is yours.
 
 ## Avoiding soft-locks
 
