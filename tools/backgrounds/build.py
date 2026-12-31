@@ -6,7 +6,7 @@ ROOMS = 'cistern hock summit dome terraces clink hall clocks drill belfry'.split
 OLD = 'market edge falls train harbour ship rock'.split()
 args = [a for a in sys.argv[1:] if a != '--preview']; small = '--preview' in sys.argv
 def py(*a): print('>', *a, flush=True); subprocess.run([sys.executable, *map(str, a)], check=True)
-every = OLD + ROOMS + ['gears', 'sky']
+every = OLD + ROOMS + ['gears', 'sky', 'title']
 if not args: sys.exit(__doc__ + '\nNames: ' + ' '.join(every))
 names = every if args == ['all'] else args
 bad = [n for n in names if n not in every]
@@ -19,6 +19,9 @@ for n in names:
     elif n == 'gears':
         py('rooms.py', 'gearset', pct, spp)
         if not small: py('post2.py', 'gears')
+    elif n == 'title':                                                      # the game's name on boards, see-through
+        py('title.py', pct, 64 if not small else spp)
+        if not small: py('post2.py', 'title')
     elif n in ROOMS:
         py('rooms.py', n, pct, spp)
         if small: continue

@@ -3,11 +3,12 @@ import { ROOMS } from '../../content/rooms/index.js';
 import { LK } from '../art/cast-family.js';
 import { Cast } from '../art/cast.js';
 import { calm, ctx, cv, stage } from './dom.js';
-import { spots } from './input.js';
+import { picked, spots } from './input.js';
 import { LIFE } from './life.js';
 import { Hand } from './pointer.js';
+import { settings } from './settings.js';
 import { grown, place, speaking } from './speech.js';
-import { G, actor, anim, cat2, crab, img, view } from './state.js';
+import { G, actor, anim, busy, cat2, crab, img, paused, view } from './state.js';
 
 let T = 0, camX = 900, litA = 0, hint = 0;
 const cutTo = x => camX = x - view.w / 2, setLit = a => litA = a, showLabels = () => hint = T + 3.5;
@@ -97,7 +98,8 @@ function frame(ms) {
   draw(img[room.fg]);
   if (room.snow) snow(room, dt); if (G.f.wet && G.room === 'falls') spray();
   Hand.over(); LIFE.words();
-  if (hint > T) for (const s of spots()) { const [, n, x, y, w2, h2] = s, px = (x + w2 / 2 - view.x) * view.s, py = (y + h2 / 2) * view.s - view.y; ctx.globalAlpha = Math.min(1, (hint - T) * 2); ctx.font = `700 ${13 * dpr}px "Alegreya Sans",sans-serif`; ctx.textAlign = 'center'; const tw = ctx.measureText(n).width; ctx.fillStyle = 'rgba(24,12,32,.86)'; ctx.fillRect(px - tw / 2 - 7 * dpr, py - 10 * dpr, tw + 14 * dpr, 21 * dpr); ctx.fillStyle = '#ffe3a3'; ctx.fillText(n, px, py + 5 * dpr); ctx.globalAlpha = 1; }
+  const all = hint > T || settings.labels && !busy;
+  if (all || picked) for (const s of all ? spots() : [picked]) { const [, n, x, y, w2, h2] = s, px = (x + w2 / 2 - view.x) * view.s, py = (y + h2 / 2) * view.s - view.y; ctx.globalAlpha = settings.labels || s === picked ? 1 : Math.min(1, (hint - T) * 2); ctx.font = `700 ${13 * dpr}px "Alegreya Sans",sans-serif`; ctx.textAlign = 'center'; const tw = ctx.measureText(n).width; ctx.fillStyle = s[0] === picked?.[0] ? '#7c2b34' : 'rgba(24,12,32,.86)'; ctx.fillRect(px - tw / 2 - 7 * dpr, py - 10 * dpr, tw + 14 * dpr, 21 * dpr); ctx.fillStyle = '#ffe3a3'; ctx.fillText(n, px, py + 5 * dpr); ctx.globalAlpha = 1; }
   if (speaking) place();
 }
 const person = n => { if (n.when && !n.when()) return; sprite(Cast[n.fn || n.who], pose(n.who || '', n.x * .013 % 3, { look: lookAt(n.x, n.y - 260), walk: n.walk || 0, phase: n.phase || 0, ...Object.fromEntries(Object.entries(n.pose?.() || {}).filter(e => e[1] !== undefined)) }), n.x, n.y, grown(n), { clip: n.clip, shadow: n.shadow ?? !!n.who, sh: 80, bw: n.bw || (LK[n.who] ? 390 : 0), bh: n.bh || (LK[n.who] ? 470 : 0), flip: n.flip, base: n.base ?? (n.fn ? 90 : 34) }); };
@@ -120,7 +122,7 @@ function snow(room, dt) { const f = room.shake ? 900 * anim.speed + 60 : 26, n =
 // pictures are fetched a room at a time; only the last few rooms stay in memory
 const files = id => { const r = ROOMS[id]; return [r.sky, r.bg, r.mid, r.over, r.fg, (id === 'edge' || id === 'rock' || id === 'harbour') && 'cloud_c.webp', ...(r.near || []), ...(r.reel?.im || []), ...(r.extra || []), ...(r.props || []).map(p => p.im), ...(r.drift || []).map(d => d.im), id === 'falls' && 'water.webp'].filter(Boolean); }, recent = [];
 function load(id, tick) { const want = files(id); recent.unshift(want); recent.length = Math.min(recent.length, 3); const keep = new Set(recent.flat()); for (const k in img) if (!keep.has(k)) delete img[k]; let n = 0; return Promise.all(want.map(f => new Promise(r => { const done = () => { tick?.(++n / want.length); r(); }; if (img[f]?.complete && img[f].naturalWidth) return done(); const i = img[f] = new Image(); i.onload = i.onerror = done; i.src = where(id, f); }))); }
-const loop = ms => { if (!window.PAUSE) frame(ms); requestAnimationFrame(loop); };
+const loop = ms => { if (!window.PAUSE && !paused) frame(ms); requestAnimationFrame(loop); };
 const where = (room, f) => `content/rooms/${f === 'cloud_c.webp' ? 'shared' : room}/${f}`;
 
 export { T, airship, cutTo, glow, litA, load, lookAt, loop, pose, scaleAt, scroll, setLit, showLabels, sprite, tile, wh };

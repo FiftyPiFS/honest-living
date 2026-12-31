@@ -52,6 +52,7 @@ python post2.py hock
 | drill | under Lamp Seven, plus 5 screw frames | rooms.py | 144 | 34, frames 20 |
 | belfry | the bell tower | rooms.py | 233 | 34 |
 | gears | the 8 loose turning gears | rooms.py gearset | 7 | 34 |
+| title | the game's name on hanging boards, see-through. It goes to `art/title.webp`; run `npm run art` afterwards, because the share picture uses it | title.py | in the script | - |
 | sky | skies and cloud strips (painted, not rendered) | clouds.py | in the script | - |
 
 Samples were read from the metadata inside the original renders. Two more fixed seeds apply: 77 in grime.py (dirt and litter) and 9 in rooms.py (shelf clutter).

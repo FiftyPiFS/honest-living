@@ -3,8 +3,9 @@
   "private": true,
   "type": "module",
   "scripts": {
-    "check": "node tools/check/check.js",
-    "test": "node tools/check/check.js && node --test tools/check/rules.test.js tools/playthrough/playthrough.test.js"
+    "check": "node tools/check/check.js && node tools/offline/list.js",
+    "test": "npm run -s check && node --test tools/check/rules.test.js tools/playthrough/playthrough.test.js tools/playthrough/site.test.js",
+    "art": "node tools/art/make.mjs"
   },
   "devDependencies": {
     "playwright-core": "1.66.1"

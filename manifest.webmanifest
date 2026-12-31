@@ -1,0 +1,52 @@
+{
+  "id": "/play.html",
+  "name": "An Honest Living",
+  "short_name": "Honest Living",
+  "description": "Tobin Latch comes from eleven generations of thieves, and he'd like to earn an honest living. A five-chapter point-and-click adventure, free to play in your browser.",
+  "lang": "en-GB",
+  "dir": "ltr",
+  "start_url": "play.html",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "any",
+  "background_color": "#120a18",
+  "theme_color": "#241530",
+  "categories": [
+    "games",
+    "entertainment"
+  ],
+  "icons": [
+    {
+      "src": "art/icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png"
+    },
+    {
+      "src": "art/icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png"
+    },
+    {
+      "src": "art/icon-mask-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "maskable"
+    }
+  ],
+  "screenshots": [
+    {
+      "src": "art/screen-wide.jpg",
+      "sizes": "2560x1440",
+      "type": "image/jpeg",
+      "form_factor": "wide",
+      "label": "Tobin on the quayside at Solgram Harbour"
+    },
+    {
+      "src": "art/screen-tall.jpg",
+      "sizes": "780x1688",
+      "type": "image/jpeg",
+      "form_factor": "narrow",
+      "label": "Sump Street, played on a phone"
+    }
+  ]
+}

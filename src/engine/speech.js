@@ -5,9 +5,11 @@ import { LK } from '../art/cast-family.js';
 import { $, calm, cv, stage } from './dom.js';
 import { scaleAt } from './draw.js';
 import { LIFE } from './life.js';
+import { settings } from './settings.js';
 import { babble, sfx } from './sound.js';
-import { G, actor, anim, view, wait } from './state.js';
+import { G, actor, anim, paused, view, wait } from './state.js';
 
+const PACE = { fast: .65, normal: 1, slow: 1.7, tap: Infinity }; // how long words stay up
 let speaking = null, skip = null;
 // ---- speech ------------------------------------------------------------------
 const heads = { abbot: () => [672, 510], huddle: () => [190, 706], tobin: () => [actor.x, actor.y - 345 * scaleAt(actor.y)], pel: () => [1030, 480], quibb: () => [752, 440], tull: () => [1912, 478] };
@@ -15,7 +17,7 @@ const headOf = w => { if (w === 'crowd') return LIFE.head(); const n = ROOMS[G.r
 function place() { const [x, y] = headOf(speaking), d = cv.width / stage.clientWidth, b = $('#speech'), w = b.offsetWidth, h = b.offsetHeight, W = stage.clientWidth; b.style.left = Math.max(8, Math.min(W - w - 8, (x - view.x) * view.s / d - w / 2)) + 'px'; b.style.top = Math.max(44, Math.min(stage.clientHeight - h - 6, (y * view.s - view.y) / d - h)) + 'px'; }
 async function say(who, text) {
   const b = $('#speech'); b.textContent = text; b.style.color = talkers[who]; b.hidden = false; speaking = who; if (who !== 'tobin') { const hx = headOf(who)[0]; actor.dir = hx < actor.x ? -1 : 1; if (view.w < 1500) view.focus = Math.abs(hx - actor.x) > view.w * .72 ? hx : (hx + actor.x) / 2; } place(); babble(who, text); if (who === 'tobin') view.focus = undefined;
-  await new Promise(r => { const t = setTimeout(r, 1100 + text.length * 55); skip = () => { clearTimeout(t); r(); }; }); skip = null; speaking = null; b.hidden = true; await wait(90);
+  await new Promise(r => { const t = setTimeout(r, Math.min(2 ** 31 - 1, (1100 + text.length * 55) * PACE[settings.pace])); skip = () => { clearTimeout(t); r(); }; }); await paused; skip = null; speaking = null; b.hidden = true; await wait(90);
 }
 function choose(list) {
   return new Promise(async res => {

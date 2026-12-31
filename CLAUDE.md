@@ -4,11 +4,11 @@ A five-chapter point-and-click adventure game in plain JavaScript, drawn on one 
 
 ## Running and publishing
 
-- Serve the folder and open it: `python3 -m http.server 8731`, then http://localhost:8731. It must be served; opening `index.html` as a file does not work, because the code is in modules.
+- Serve the folder and open it: `python3 -m http.server 8731`, then http://localhost:8731/play.html for the game, or http://localhost:8731 for the front page. It must be served; opening `play.html` as a file does not work, because the code is in modules.
 - `npm install` once, then `npm test` checks the scenes and plays the game in Chrome from start to credits. It runs on every pull request.
-- `npm run check` only checks the scenes. It takes a second, so run it after every edit.
+- `npm run check` checks the scenes and brings `offline-files.js` up to date. It takes a second, so run it after every edit and commit the list with your change. Players keep their old copy until that list changes, so the pull request check fails if it's stale.
 - `main` is served by GitHub Pages at honestliving.fiftypifs.dev (`CNAME`). Merging to `main` publishes.
-- Progress autosaves to `localStorage['honest-living']`. Clear it for a clean start.
+- Progress autosaves to `localStorage['honest-living']`. Clear it for a clean start. Settings are kept apart, in `localStorage['honest-living-settings']`.
 
 ## Where things are
 
@@ -21,8 +21,12 @@ A five-chapter point-and-click adventure game in plain JavaScript, drawn on one 
 | `src/engine/` | `state` (the save), `draw`, `move`, `speech`, `bag`, `input`, `sound`, `life` (passers-by), `pointer`, `game` (start-up, saves) |
 | `src/script/` | `scene.js` reads scene files, `run.js` acts them out |
 | `src/art/` | Character and item drawings |
+| `index.html`, `styles/landing.css`, `src/landing.js` | The front page |
+| `play.html`, `styles/game.css`, `src/engine/menu.js`, `src/engine/settings.js` | The game's page, its menus, and what the player can set |
+| `sw.js`, `src/offline.js`, `offline-files.js` | The copy kept for playing offline, installing, and offering new versions |
+| `art/` | Icons, the share picture and the front page's pictures. `npm run art` makes them from the game, except `title.webp`, which is `build.py title` in `tools/backgrounds/` |
 | `tools/backgrounds/` | The Blender scripts that render every room's pictures. Its `README.md` covers setup, rendering and adding a sign |
-| `tools/check/`, `tools/playthrough/` | The tests. `route.js` is the route through the game; `page.js` is the only part that knows the game's code |
+| `tools/check/`, `tools/playthrough/` | The tests. `route.js` is the route through the game; `page.js` is the only part that knows the game's code. `site.test.js` covers the menus, keyboard, front page and offline copy |
 
 **`docs/scenes.md` explains the `.scene` format. Read it before editing one.**
 
@@ -34,6 +38,8 @@ These are JavaScript modules. Another module can read an exported `let` such as 
 - `content/items.js` and `Cast.Items`: every item needs a name, description and icon. Anything borrowed or owed needs an `owed` entry.
 - `G`: the saved state. `G.f` flags, `G.inv` inventory, `G.led` ledger as `[id, returned]`. Put lasting state here.
 - `anim`: temporary animation state. `begin()` must reset anything added to it.
+- Time that the player should be able to stop goes through `wait`, `tween` or `move`, which hold still while the menu is open. A bare `setTimeout` doesn't.
+- `settings` holds what the player chose. `calm` means less movement; check it before adding anything that shakes, flashes or drifts.
 - Use `setpieces.js` only for things that move or need working out. Everything said, given or taken belongs in a scene, where the checker can see it.
 
 ### Changing a background
@@ -52,6 +58,10 @@ This has been the main source of serious bugs. The game autosaves, so a lost ite
 - If a released bug could leave saves stuck, repair them in `mend()` in `src/engine/game.js`.
 
 When adding a puzzle, also add its `todo.scene` entry. When adding state a later chapter relies on, also set it in that chapter's `start()` in `chapter.js`, so chapter select still works.
+
+### Offline play
+
+Everything the game needs must be in `art/`, `content/`, `fonts/`, `src/` or `styles/`, or named in `tools/offline/list.js`. Nothing may be loaded from another website. The offline copy is off on localhost, so it can't hide your edits; open `play.html?offline` to try it.
 
 ## Checking a change
 
