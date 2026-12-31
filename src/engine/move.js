@@ -2,7 +2,7 @@
 import { ROOMS } from '../../content/rooms/index.js';
 import { STRIDE } from '../art/cast.js';
 import { $, calm } from './dom.js';
-import { cutTo, load } from './draw.js';
+import { cutTo, load, warm } from './draw.js';
 import { scaleAt } from './paint.js';
 import { play, sfx } from './sound.js';
 import { G, actor, paused, save, setLit, tween, view, wait } from './state.js';
@@ -55,8 +55,7 @@ const music = n =>
 // puts him in another room. What happens there is up to arrive, in run.js
 async function enter(room, x, y, dir = 1) {
   $('#fade').classList.add('on');
-  await wait(calm ? 30 : 380);
-  await load(room);
+  await Promise.all([wait(calm ? 30 : 380), load(room).then(() => warm(room))]);
   G.room = room;
   actor.visit = (actor.visit || 0) + 1;
   actor.x = x;

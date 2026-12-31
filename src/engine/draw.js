@@ -114,6 +114,7 @@ function frame(ms) {
   LIFE.words();
   names(dpr);
   if (speaking) place();
+  unpack();
 }
 function tobin() {
   const pole = actor.reach && actor.pole;
@@ -252,6 +253,27 @@ function load(id, tick) {
   );
   return tick ? all : during(all);
 }
+// a browser only unpacks a picture when it is first drawn on this very canvas, and a phone can take a quarter of a second over a room's worth.
+// So while the screen fades out they are drawn one a frame, all but one pixel cut away. Hidden underneath the old room won't do: the browser notices, and skips them
+let packed = [];
+const warm = id => {
+  const { sky, bg, mid, over, fg, near = [], drift = [], props = [], w } = ROOMS[id],
+    out = props.filter(p => !p.when || p.when());
+  packed = [sky, bg, mid, over, fg, ...near, ...[...drift, ...out].map(p => p.im)]
+    .filter(f => img[f])
+    .map(f => [img[f], w]);
+};
+function unpack() {
+  if (!packed.length) return;
+  const [im, w] = packed.shift(),
+    s = Math.max(cv.height / 1080, cv.width / w);
+  ctx.save();
+  ctx.beginPath();
+  ctx.rect(0, 0, 1, 1);
+  ctx.clip();
+  ctx.drawImage(im, 0, 0, im.naturalWidth * s, im.naturalHeight * s);
+  ctx.restore();
+}
 // one frame that can't be drawn must not be the last: ask for the next one first, then put the pen back as it was
 const told = new Set();
 function loop(ms) {
@@ -272,4 +294,4 @@ function loop(ms) {
 }
 const where = (room, f) => `content/rooms/${f === 'cloud_c.webp' ? 'shared' : room}/${f}`;
 
-export { cutTo, load, loop, showLabels };
+export { cutTo, load, loop, showLabels, warm };
