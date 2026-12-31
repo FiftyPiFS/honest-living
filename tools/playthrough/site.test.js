@@ -121,7 +121,7 @@ describe('site', { concurrency: 4 }, () => {
     await ready(p);
     await play(p);
     const moving = async why => {
-      const now = () => p.evaluate(() => import('/src/engine/draw.js').then(m => m.T)),
+      const now = () => p.evaluate(() => import('/src/engine/state.js').then(m => m.T)),
         was = await now();
       await p.waitForTimeout(300);
       assert.ok((await now()) > was, why);
@@ -320,7 +320,7 @@ describe('site', { concurrency: 4 }, () => {
   const spotAt = (p, id) =>
     p.evaluate(async id => {
       const [{ G, view }, { spots, at }, { cv }] = await Promise.all(
-          ['state', 'input', 'dom'].map(f => import(`/src/engine/${f}.js`)),
+          ['state', 'hotspots', 'dom'].map(f => import(`/src/engine/${f}.js`)),
         ),
         s = spots().find(q => q[0] === id),
         [, , x, y, w, h] = s,
@@ -417,7 +417,7 @@ describe('site', { concurrency: 4 }, () => {
     const show = id =>
       p.evaluate(
         id =>
-          Promise.all([import('/src/engine/input.js'), import('/src/engine/state.js')]).then(async ([i, m]) => {
+          Promise.all([import('/src/engine/hotspots.js'), import('/src/engine/state.js')]).then(async ([i, m]) => {
             const q = i.spots().find(z => z[0] === id);
             m.actor.x = q[2] + q[4] / 2;
             await new Promise(r => setTimeout(r, 1500));
@@ -432,7 +432,7 @@ describe('site', { concurrency: 4 }, () => {
     assert.match(await p.textContent('#line'), /Evidence/);
     assert.equal(await lit(p), 'look,talk,take,use');
     const floor = await p.evaluate(async () => {
-      const { at } = await import('/src/engine/input.js'),
+      const { at } = await import('/src/engine/hotspots.js'),
         r = document.querySelector('#view').getBoundingClientRect();
       for (let y = r.bottom - 4; y > r.top; y -= 8)
         for (let x = r.left + 8; x < r.right; x += 12) if (!at({ clientX: x, clientY: y })[2]) return { x, y };
@@ -453,7 +453,7 @@ describe('site', { concurrency: 4 }, () => {
       await p.keyboard.press('ArrowRight');
       names.add(await p.textContent('#line'));
     }
-    const all = await p.evaluate(() => import('/src/engine/input.js').then(m => m.spots().map(s => s[1])));
+    const all = await p.evaluate(() => import('/src/engine/hotspots.js').then(m => m.spots().map(s => s[1])));
     for (const n of all) assert.ok(names.has(n), `${n} can be reached`);
     for (let i = 0; i < 30 && !/Pel/.test(await p.textContent('#line')); i++) await p.keyboard.press('ArrowLeft');
     assert.match(await lit(p), /talk/);

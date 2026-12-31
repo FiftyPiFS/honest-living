@@ -2,8 +2,7 @@
 import { Cast } from '../../../src/art/cast.js';
 import { X, Y, crowdsFar, pick, puff, rnd } from '../../../src/engine/distance.js';
 import { ctx } from '../../../src/engine/dom.js';
-import { T } from '../../../src/engine/draw.js';
-import { F, anim, view } from '../../../src/engine/state.js';
+import { F, T, anim, view } from '../../../src/engine/state.js';
 
 function far(dt) {
   for (let i = 0; i < 26; i++) {

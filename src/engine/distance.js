@@ -1,8 +1,7 @@
 /* Things a long way off, for the rooms to draw: distant people, boats, birds, smoke and lit windows. Each room's own view is in its room.js. */
 import { Cast } from '../art/cast.js';
 import { ctx, cv, stage } from './dom.js';
-import { T } from './draw.js';
-import { view } from './state.js';
+import { T, view } from './state.js';
 
 const pick = a => a[(Math.random() * a.length) | 0],
   rnd = (a, b) => a + Math.random() * (b - a);

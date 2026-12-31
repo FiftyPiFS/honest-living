@@ -22,12 +22,13 @@ const root = new URL('../../', import.meta.url),
   text = p => readFile(new URL(p, root), 'utf8');
 for (const a of ['cast', 'cast-journey', 'cast-harbour', 'crowd', 'cast-family']) await import(`../../src/art/${a}.js`); // the same order as main.js
 const { parse, parseTodo } = await import('../../src/script/scene.js'),
-  { check } = await import('./rules.js');
+  { check } = await import('./rules.js'),
+  { circle } = await import('./imports.js');
 const { ROOMS } = await import('../../content/rooms/index.js'),
   { CHAPTERS } = await import('../../content/chapters/index.js'),
   { NAMES, LEDGER } = await import('../../content/items.js'),
   { talkers } = await import('../../content/people.js'),
-  { ROUTE } = await import('../../src/engine/speech.js'),
+  { ROUTE } = await import('../../src/engine/covers.js'),
   state = await import('../../src/engine/state.js');
 
 state.setBusy(true); // so that nothing tries to save
@@ -76,10 +77,13 @@ for (const c of CHAPTERS) {
   });
 }
 // flags that the JavaScript uses: G.f.name, F().name, or f.name where f stands for them
-const code = [];
+const files = {};
 for (const d of ['src/', 'content/'])
   for (const f of await readdir(new URL(d, root), { recursive: true }))
-    if (f.endsWith('.js')) code.push(await text(d + f));
+    if (f.endsWith('.js')) files[d + f] = await text(d + f);
+const code = Object.values(files),
+  round = circle(files);
+if (round) broken.push(`these files import each other in a circle: ${round.join(' > ')}`);
 const names = re => [...new Set(code.flatMap(t => [...t.matchAll(re)].map(m => m[1])))];
 const flagsInCode = {
   read: names(/(?:\bG\.f|\bF\(\)|\bf)\.(\w+)/g),

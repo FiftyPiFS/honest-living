@@ -1,7 +1,5 @@
 /* Sound: all of it is made up on the spot, there are no recordings. */
 import { VOICE } from '../../content/people.js';
-import { ROOMS } from '../../content/rooms/index.js';
-import { LIFE } from './life.js';
 import { settings } from './settings.js';
 import { G, anim } from './state.js';
 
@@ -197,12 +195,9 @@ function sched() {
     nextT += tune === 'market' ? 0.27 : 0.34;
   }
 }
-const music = n => {
-  if (ROOMS[n]) tune = (n === 'edge' && G.f.lit) || (n === 'falls' && G.f.wet) ? 'lit' : ROOMS[n].tune || n;
-  else {
-    tune = n;
-    beat = 0;
-  }
+const play = (n, afresh) => {
+  tune = n;
+  if (afresh) beat = 0;
 };
 // sound is never worth stopping the game for
 const quietly = f => {
@@ -214,7 +209,7 @@ const quietly = f => {
       }
   },
   sfx = n => quietly(() => effect(n)),
-  babble = (who, text) => quietly(() => voice(who, text));
+  babble = (who, text, pitch) => quietly(() => voice(who, text, pitch));
 function effect(n) {
   const t = ac.currentTime;
   ({
@@ -319,8 +314,8 @@ function effect(n) {
     },
   })[n]?.();
 }
-function voice(who, text) {
-  const [f, ty, g] = who === 'crowd' ? [LIFE.voice(), 'triangle', 0.07] : VOICE[who],
+function voice(who, text, pitch) {
+  const [f, ty, g] = pitch ? [pitch, 'triangle', 0.07] : VOICE[who],
     n = Math.min(22, Math.ceil(text.length / 4));
   for (let i = 0; i < n; i++) {
     const t = ac.currentTime + i * 0.085;
@@ -337,4 +332,4 @@ function levels() {
   mus.gain.value = (0.32 * settings.music) / 8;
 }
 
-export { ac, audio, babble, levels, master, music, sfx, sound, tone };
+export { ac, audio, babble, levels, master, play, sfx, sound, tone };

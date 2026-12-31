@@ -2,8 +2,8 @@
 import { Cast } from '../../../src/art/cast.js';
 import { X, Y, flock, lane, puff, rnd, seen, skiff } from '../../../src/engine/distance.js';
 import { ctx } from '../../../src/engine/dom.js';
-import { T, glow, tile } from '../../../src/engine/draw.js';
-import { F, G, img, view } from '../../../src/engine/state.js';
+import { glow, tile } from '../../../src/engine/paint.js';
+import { F, G, T, img, view } from '../../../src/engine/state.js';
 
 let flash = null,
   flashT = 3; // lightning

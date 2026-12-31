@@ -2,8 +2,8 @@
 import { Cast } from '../../../src/art/cast.js';
 import { HULL, X, Y, distant, flock, lane, rnd, skiff } from '../../../src/engine/distance.js';
 import { ctx } from '../../../src/engine/dom.js';
-import { T, tile } from '../../../src/engine/draw.js';
-import { G, anim, img, view } from '../../../src/engine/state.js';
+import { tile } from '../../../src/engine/paint.js';
+import { G, T, anim, img, view } from '../../../src/engine/state.js';
 
 let shooting = null,
   star = 4; // shooting stars

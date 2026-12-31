@@ -1,10 +1,10 @@
 /* The Edge */
 import { Cast } from '../../../src/art/cast.js';
+import { overlay } from '../../../src/engine/covers.js';
 import { HULL, X, Y, flock, lane, seen, skiff } from '../../../src/engine/distance.js';
 import { ctx } from '../../../src/engine/dom.js';
-import { T, draw, glow, litA, lookAt, pose, scaleAt, sprite, tile } from '../../../src/engine/draw.js';
-import { overlay } from '../../../src/engine/speech.js';
-import { F, G, actor, img, view } from '../../../src/engine/state.js';
+import { draw, glow, lookAt, pose, scaleAt, sprite, tile } from '../../../src/engine/paint.js';
+import { F, G, T, actor, img, litA, view } from '../../../src/engine/state.js';
 
 function far(dt) {
   flock(lane(34, 300), 330 + Math.sin(T * 0.3) * 30, 7, 0.8, '#5a3f70');

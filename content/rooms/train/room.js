@@ -2,9 +2,8 @@
 import { Cast } from '../../../src/art/cast.js';
 import { X, Y, label, puff, rnd, seen, small } from '../../../src/engine/distance.js';
 import { calm, ctx } from '../../../src/engine/dom.js';
-import { T, scroll } from '../../../src/engine/draw.js';
 import { sfx } from '../../../src/engine/sound.js';
-import { G, anim, busy, view } from '../../../src/engine/state.js';
+import { G, T, anim, busy, travelled, view } from '../../../src/engine/state.js';
 
 const hut = {},
   EXTRAS = [
@@ -26,7 +25,7 @@ function layer(i) {
   if (i !== 1) return;
   // people by the line, gone in three seconds
   const W = 6800,
-    off = scroll * 640;
+    off = travelled * 640;
   EXTRAS.forEach(([px, kind, text], n) => {
     const x = ((((px + off) % W) + W) % W) - 700;
     if (!seen(x, 300)) return;

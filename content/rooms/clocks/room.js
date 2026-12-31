@@ -1,8 +1,8 @@
 /* The Works */
 import { Cast } from '../../../src/art/cast.js';
 import { calm, ctx } from '../../../src/engine/dom.js';
-import { T, glow } from '../../../src/engine/draw.js';
-import { F, G, anim, chapter, img, view } from '../../../src/engine/state.js';
+import { glow } from '../../../src/engine/paint.js';
+import { F, G, T, anim, chapter, img, view } from '../../../src/engine/state.js';
 
 const inHall = () => chapter() === 4;
 const room_clocks = {

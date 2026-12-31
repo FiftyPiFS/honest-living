@@ -1,6 +1,5 @@
 /* The parts of chapter three that move things about. The scenes call these with "run NAME", and ask the checks with "is NAME". */
-import { T } from '../../../src/engine/draw.js';
-import { G, actor } from '../../../src/engine/state.js';
+import { G, T, actor } from '../../../src/engine/state.js';
 
 const pieces = {
   // Uncle Maddock's stories keep Gran laughing for a while

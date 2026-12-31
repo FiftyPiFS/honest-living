@@ -4,7 +4,7 @@
   "type": "module",
   "scripts": {
     "check": "prettier . --write --log-level warn && node tools/check/check.js && node tools/offline/list.js",
-    "test": "npm run -s check && node --test tools/check/rules.test.js tools/playthrough/playthrough.test.js tools/playthrough/site.test.js",
+    "test": "npm run -s check && node --test tools/check/rules.test.js tools/check/book.test.js tools/playthrough/playthrough.test.js tools/playthrough/site.test.js",
     "art": "node tools/art/make.mjs"
   },
   "devDependencies": {

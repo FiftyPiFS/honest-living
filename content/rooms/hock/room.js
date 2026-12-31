@@ -1,12 +1,12 @@
 /* Mother Sallow's */
 import { Cast } from '../../../src/art/cast.js';
 import { ctx } from '../../../src/engine/dom.js';
-import { npc, tween } from '../../../src/engine/move.js';
-import { F, anim, view } from '../../../src/engine/state.js';
+import { F, anim, tween, view } from '../../../src/engine/state.js';
 
+const npc = who => room_hock.npcs.find(n => n.who === who);
 /* Evidence and the rings. anim.loot says where the green ring is: '' for in its case, or 'cat', 'floor' or 'hand'.
    The view follows her until the scene says "watch". */
-const cat = () => npc('hock', 'evidence'),
+const cat = () => npc('evidence'),
   COUNTER = 655,
   FLOOR = 850,
   DROPPED = [449, 852];

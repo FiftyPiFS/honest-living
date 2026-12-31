@@ -1,17 +1,16 @@
-/* Talking, choosing what to say, and everything that covers the screen: cards, notices and the travel map. */
+/* Talking, and choosing what to say. */
 import { talkers, tall } from '../../content/people.js';
 import { ROOMS } from '../../content/rooms/index.js';
 import { LK } from '../art/cast-family.js';
-import { $, calm, cv, stage } from './dom.js';
-import { scaleAt } from './draw.js';
-import { LIFE } from './life.js';
+import { $, cv, stage } from './dom.js';
+import { scaleAt } from './paint.js';
 import { settings } from './settings.js';
-import { babble, sfx } from './sound.js';
-import { G, actor, anim, paused, view, wait } from './state.js';
+import { babble } from './sound.js';
+import { G, actor, anim, paused, setSkip, setSpeaking, speaking, view, wait } from './state.js';
 
 const PACE = { fast: 0.65, normal: 1, slow: 1.7, tap: Infinity }; // how long words stay up
-let speaking = null,
-  skip = null;
+// the passer-by he is talking to, if there is one: where their words go, and how high their voice is. life.js fills this in
+const passer = { head: () => [actor.x, 480], pitch: () => 200 };
 // ---- speech ------------------------------------------------------------------
 const heads = {
   abbot: () => [672, 510],
@@ -22,7 +21,7 @@ const heads = {
   tull: () => [1912, 478],
 };
 const headOf = w => {
-  if (w === 'crowd') return LIFE.head();
+  if (w === 'crowd') return passer.head();
   const n = ROOMS[G.room].npcs?.find(n => n.who === w && (!n.when || n.when()));
   return n
     ? [n.x, n.y - ((n.h || tall[w] || 372) + (w === 'marl' ? anim.umb * 130 : 0)) * grown(n)]
@@ -43,25 +42,25 @@ async function say(who, text) {
   b.textContent = text;
   b.style.color = talkers[who];
   b.hidden = false;
-  speaking = who;
+  setSpeaking(who);
   if (who !== 'tobin') {
     const hx = headOf(who)[0];
     actor.dir = hx < actor.x ? -1 : 1;
     if (view.w < 1500) view.focus = Math.abs(hx - actor.x) > view.w * 0.72 ? hx : (hx + actor.x) / 2;
   }
   place();
-  babble(who, text);
+  babble(who, text, who === 'crowd' ? passer.pitch() : undefined);
   if (who === 'tobin') view.focus = view.hold;
   await new Promise(r => {
     const t = setTimeout(r, Math.min(2 ** 31 - 1, (1100 + text.length * 55) * PACE[settings.pace]));
-    skip = () => {
+    setSkip(() => {
       clearTimeout(t);
       r();
-    };
+    });
   });
   await paused;
-  skip = null;
-  speaking = null;
+  setSkip(null);
+  setSpeaking(null);
   b.hidden = true;
   await wait(90);
 }
@@ -94,79 +93,6 @@ function choose(list) {
     res();
   });
 }
-function overlay(html, btn) {
-  return new Promise(r => {
-    const o = $('#over');
-    o.innerHTML = html + `<button class="big">${btn}</button>`;
-    o.hidden = false;
-    o.scrollTop = 0;
-    o.querySelector('.big').onclick = () => {
-      o.hidden = true;
-      r();
-    };
-  });
-}
-async function card(a, b) {
-  const c = $('#card');
-  c.innerHTML = `<p>${a}</p><h2>${b}</h2>`;
-  c.hidden = false;
-  await new Promise(r => {
-    const t = setTimeout(r, 2600);
-    skip = () => {
-      clearTimeout(t);
-      r();
-    };
-  });
-  skip = null;
-  c.hidden = true;
-}
-// the travel map: a red line across the only chart Tobin has ever seen
-const ROUTE = {
-  train: ['The Number Seven, southbound', 'M486 262 C440 270 396 300 402 350 C406 384 420 400 440 408'],
-  ship: ['Down to the harbour', 'M440 408 C452 414 462 416 478 416'],
-  out: ['Out between the lights', 'M478 416 C510 418 540 420 580 412'],
-  rock: ['By whale, more or less', 'M580 412 C650 400 640 300 650 250 C660 205 690 176 726 172'],
-  home: [
-    'Down, in, and round the back',
-    'M726 172 C770 270 700 400 590 412 C540 420 510 418 478 416 C420 408 392 350 402 318 C412 284 450 268 486 262',
-  ],
-};
-async function voyage(k) {
-  const [cap, d] = ROUTE[k],
-    m = $('#map');
-  m.innerHTML = $('#chart').innerHTML;
-  {
-    const c = m.querySelector('#cap');
-    c.textContent = cap;
-    if (cap.length > 20) c.style.fontSize = Math.round(620 / cap.length) + 'px';
-  }
-  const p = m.querySelector('#way'),
-    dot = m.querySelector('#me');
-  p.setAttribute('d', d);
-  const L = p.getTotalLength();
-  m.hidden = false;
-  sfx(k === 'train' ? 'chug' : 'whoosh');
-  let stop = false;
-  skip = () => (stop = true);
-  await new Promise(r => {
-    const t0 = performance.now(),
-      go = t => {
-        const q = stop ? 1 : Math.min(1, Math.max(0, (t - t0 - 500) / 2600)),
-          e = q * q * (3 - 2 * q),
-          pt = p.getPointAtLength(L * e);
-        p.style.strokeDasharray = '9 8';
-        m.querySelector('#clipway').setAttribute('d', d);
-        m.querySelector('#clipway').style.strokeDasharray = `${L * e} ${L}`;
-        dot.setAttribute('transform', `translate(${pt.x} ${pt.y})`);
-        q < 1 ? requestAnimationFrame(go) : setTimeout(r, stop ? 60 : 700);
-      };
-    requestAnimationFrame(go);
-  });
-  skip = null;
-  $('#fade').classList.add('on');
-  await wait(calm ? 30 : 360);
-  m.hidden = true;
-}
 const grown = n => n.s * (LK[n.who] ? (LK[n.who].s || 1) * 1.27 : 1);
 
-export { ROUTE, card, choose, grown, headOf, overlay, place, say, skip, speaking, voyage };
+export { choose, grown, headOf, passer, place, say };

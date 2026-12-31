@@ -2,8 +2,7 @@
 import { Cast } from '../../../src/art/cast.js';
 import { X, Y } from '../../../src/engine/distance.js';
 import { ctx } from '../../../src/engine/dom.js';
-import { T } from '../../../src/engine/draw.js';
-import { F, chapter, view } from '../../../src/engine/state.js';
+import { F, T, chapter, view } from '../../../src/engine/state.js';
 
 const inHall = () => chapter() === 4;
 function far(dt) {

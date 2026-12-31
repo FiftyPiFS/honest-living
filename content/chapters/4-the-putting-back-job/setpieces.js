@@ -1,9 +1,10 @@
 /* The parts of chapter four that move things about. The scenes call these with "run NAME", and ask the checks with "is NAME". */
-import { MOON, mset } from '../../rooms/clocks/room.js';
-import { npc, tween } from '../../../src/engine/move.js';
+import { overlay } from '../../../src/engine/covers.js';
+import { npc } from '../../../src/engine/move.js';
 import { sfx } from '../../../src/engine/sound.js';
-import { overlay, say } from '../../../src/engine/speech.js';
-import { G, anim, wait } from '../../../src/engine/state.js';
+import { say } from '../../../src/engine/speech.js';
+import { G, anim, tween, wait } from '../../../src/engine/state.js';
+import { MOON, mset } from '../../rooms/clocks/room.js';
 
 async function climb(room, from, to, ms) {
   const fen = npc(room, 'fen');

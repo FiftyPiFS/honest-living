@@ -49,23 +49,21 @@ export function fastClock() {
 // after the game has loaded
 export async function driver() {
   const load = f => import(`/${f}.js`),
-    [state, draw, game, talk] = await Promise.all(
-      ['state', 'draw', 'game', 'speech'].map(f => load(`src/engine/${f}`)),
-    ); // state.G, draw.T and so on are read afresh each time, because they change
+    [state, game] = await Promise.all(['state', 'game'].map(f => load(`src/engine/${f}`))); // state.G, state.T and so on are read afresh each time, because they change
   const { actor, anim, chapter, has, view } = state,
     { LIFE } = await load('src/engine/life'),
     { CROWD } = await load('content/passers-by'),
     input = await load('src/engine/input'),
-    { spots, at } = input,
+    { spots, at } = await load('src/engine/hotspots'),
     { cv } = await load('src/engine/dom'),
-    { spotRule } = await load('src/script/run'),
+    { spotRule } = await load('src/script/book'),
     { ROOMS } = await load('content/rooms/index');
   const el = q => document.querySelector(q),
     lines = [];
   for (const k in CROWD) CROWD[k].max = 0;
   LIFE.over = () => null; // passers-by are random and get in the way of clicks
   new MutationObserver(() => {
-    if (talk.speaking) lines.push(`${talk.speaking}: ${el('#speech').textContent}`);
+    if (state.speaking) lines.push(`${state.speaking}: ${el('#speech').textContent}`);
   }).observe(el('#speech'), { childList: true });
   let picks = [],
     problem = '';
@@ -136,8 +134,8 @@ export async function driver() {
       return;
     }
     if ((m = /^watch (\d+)$/.exec(what))) {
-      const t = draw.T + +m[1];
-      for (let i = 0; draw.T < t; i++) {
+      const t = state.T + +m[1];
+      for (let i = 0; state.T < t; i++) {
         if (i > 5000) throw Error('the picture has frozen');
         await realSleep(2);
       }
@@ -169,7 +167,7 @@ export async function driver() {
   window.play = {
     async start(button) {
       el(button).click();
-      for (let i = 0; !game.started && i < 4000; i++) await realSleep(2);
+      for (let i = 0; !state.started && i < 4000; i++) await realSleep(2);
       await settle();
     },
     async steps(list) {

@@ -1,6 +1,6 @@
 /* Chapter two: The Long Way Up. */
-import { checks, pieces } from './setpieces.js';
 import { G, ledger } from '../../../src/engine/state.js';
+import { checks, pieces } from './setpieces.js';
 
 const chapter = {
   number: 2,

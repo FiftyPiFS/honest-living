@@ -2,7 +2,7 @@
 import { Cast, INK } from '../../../src/art/cast.js';
 import { X, Y, crowdsFar, lane, pick, puff, rnd } from '../../../src/engine/distance.js';
 import { ctx } from '../../../src/engine/dom.js';
-import { glow } from '../../../src/engine/draw.js';
+import { glow } from '../../../src/engine/paint.js';
 import { F, anim, view } from '../../../src/engine/state.js';
 
 function far(dt) {

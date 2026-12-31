@@ -2,28 +2,11 @@
 import { ROOMS } from '../../content/rooms/index.js';
 import { STRIDE } from '../art/cast.js';
 import { $, calm } from './dom.js';
-import { cutTo, load, scaleAt, setLit } from './draw.js';
-import { music, sfx } from './sound.js';
-import { G, actor, paused, save, view, wait } from './state.js';
-import { arrive } from '../script/run.js';
+import { cutTo, load } from './draw.js';
+import { scaleAt } from './paint.js';
+import { play, sfx } from './sound.js';
+import { G, actor, paused, save, setLit, tween, view, wait } from './state.js';
 
-const tween = (f, a, b, ms, ease = q => q * q * (3 - 2 * q)) =>
-  new Promise((r, no) => {
-    let t0 = performance.now(),
-      l = t0;
-    const go = t => {
-      if (paused) t0 += t - l;
-      l = t;
-      const q = Math.min(1, Math.max(0, (t - t0) / ms));
-      try {
-        f(a + (b - a) * ease(q));
-      } catch (e) {
-        return no(e);
-      }
-      q < 1 ? requestAnimationFrame(go) : r();
-    };
-    requestAnimationFrame(go);
-  });
 // ---- moving ----------------------------------------------------------------
 function move(a, x, spd, y = a.y) {
   return new Promise(done => {
@@ -66,6 +49,10 @@ const walk = (x, y) => {
   const r = ROOMS[G.room];
   return move(actor, Math.max(r.x0, Math.min(r.x1, x)), 370, Math.max(r.y0, Math.min(r.y1, y)));
 };
+// a room's own tune, or any other by name, which starts from the beginning
+const music = n =>
+  ROOMS[n] ? play((n === 'edge' && G.f.lit) || (n === 'falls' && G.f.wet) ? 'lit' : ROOMS[n].tune || n) : play(n, true);
+// puts him in another room. What happens there is up to arrive, in run.js
 async function enter(room, x, y, dir = 1) {
   $('#fade').classList.add('on');
   await wait(calm ? 30 : 380);
@@ -84,7 +71,6 @@ async function enter(room, x, y, dir = 1) {
   $('#place').textContent = ROOMS[room].name;
   save();
   $('#fade').classList.remove('on');
-  await arrive();
 }
 const npc = (room, who) => ROOMS[room].npcs.find(n => n.who === who);
 async function stroll(room, who, x) {
@@ -116,4 +102,4 @@ async function $fade(f) {
   await wait(300);
 }
 
-export { $fade, enter, move, npc, stroll, tween, walk };
+export { $fade, enter, move, music, npc, stroll, walk };

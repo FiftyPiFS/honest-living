@@ -1,8 +1,8 @@
 /* Under Lamp Seven */
 import { Cast } from '../../../src/art/cast.js';
 import { ctx } from '../../../src/engine/dom.js';
-import { T, lookAt, pose, sprite } from '../../../src/engine/draw.js';
-import { F, anim, view } from '../../../src/engine/state.js';
+import { lookAt, pose, sprite } from '../../../src/engine/paint.js';
+import { F, T, anim, view } from '../../../src/engine/state.js';
 
 const room_drill = {
   name: 'Under Lamp Seven',

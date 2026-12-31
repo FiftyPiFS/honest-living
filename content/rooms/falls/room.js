@@ -2,8 +2,8 @@
 import { Cast } from '../../../src/art/cast.js';
 import { X, Y, crowdsFar, flock, lane, pick, puff, rnd, seen } from '../../../src/engine/distance.js';
 import { ctx, cv } from '../../../src/engine/dom.js';
-import { T, glow } from '../../../src/engine/draw.js';
-import { F, G, anim, img, view } from '../../../src/engine/state.js';
+import { glow } from '../../../src/engine/paint.js';
+import { F, G, T, anim, img, view } from '../../../src/engine/state.js';
 
 function far(dt) {
   const n = !G.f.back;

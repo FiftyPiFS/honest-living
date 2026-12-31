@@ -2,10 +2,10 @@
 import { Cast } from '../../../src/art/cast.js';
 import { HULL, X, Y, flock, lane, skiff } from '../../../src/engine/distance.js';
 import { calm, ctx } from '../../../src/engine/dom.js';
-import { T, glow, piece } from '../../../src/engine/draw.js';
-import { npc, tween } from '../../../src/engine/move.js';
-import { F, G, anim, view } from '../../../src/engine/state.js';
+import { glow, piece } from '../../../src/engine/paint.js';
+import { F, G, T, anim, tween, view } from '../../../src/engine/state.js';
 
+const npc = who => room_belfry.npcs.find(n => n.who === who);
 function far(dt) {
   for (const [x, y, o] of [
     [616, 598, 0],
@@ -101,7 +101,7 @@ function bell() {
 // Mr Holm comes up the ladder and out of the hatch, and goes back the same way. Only what is above the rim shows
 const HATCH = [200, 846, [0, 0, 700, 858]];
 async function holmUp() {
-  const h = npc('belfry', 'holm');
+  const h = npc('holm');
   Object.assign(h, { x: HATCH[0], y: 1190, flip: false, climb: 1, walk: 1, shadow: false, clip: HATCH[2] });
   G.f.holmup = 1;
   await tween(
@@ -129,7 +129,7 @@ async function holmUp() {
   h.walk = 0;
 }
 async function holmDown() {
-  const h = npc('belfry', 'holm'),
+  const h = npc('holm'),
     x = h.x,
     y = h.y;
   h.flip = true;

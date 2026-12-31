@@ -1,19 +1,18 @@
 /* Starting, continuing, repairing old saves, and the title screen. */
 import { CHAPTERS } from '../../content/chapters/index.js';
 import { ROOMS } from '../../content/rooms/index.js';
+import { beginChapter } from '../script/run.js';
 import { drawInv } from './bag.js';
 import { $ } from './dom.js';
-import { cutTo, load, loop, setLit, showLabels } from './draw.js';
+import { cutTo, load, loop, showLabels } from './draw.js';
 import { line, listen, run } from './input.js';
 import { picture, progress, ready } from './loading.js';
 import { startMenus, title } from './menu.js';
-import { ac, audio, music } from './sound.js';
-import { overlay, skip } from './speech.js';
-import { G, actor, anim, chapter, fresh, has, setG } from './state.js';
-import { beginChapter } from '../script/run.js';
+import { music } from './move.js';
+import { ac, audio } from './sound.js';
+import { G, actor, anim, chapter, fresh, has, setG, setLit, setStarted, skip, started } from './state.js';
 
-let started = false,
-  marks = [];
+let marks = [];
 window.claude?.hot?.snapshot?.(() => ({ G, started }));
 // saves from before these were fixed could be stuck for good: hand back whatever went missing
 function mend() {
@@ -99,7 +98,7 @@ async function begin(how) {
   actor.y = G.y;
   cutTo(G.x);
   setLit(G.f.lit ? 1 : 0);
-  started = true;
+  setStarted(true);
   music(G.room);
   $('#place').textContent = ROOMS[G.room].name;
   drawInv();
@@ -128,13 +127,6 @@ function sure() {
     $('#wipe').onclick = () => done(true);
     $('#keep').focus();
   });
-}
-function toTitle() {
-  started = false;
-  $('#hud').hidden = true;
-  $('#title').hidden = false;
-  $('#cont').hidden = true;
-  title();
 }
 function boot(story) {
   marks = mark();
@@ -203,4 +195,4 @@ function boot(story) {
   });
 }
 
-export { boot, mend, started, toTitle };
+export { boot, mend };
