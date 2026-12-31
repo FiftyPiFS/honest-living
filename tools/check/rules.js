@@ -54,11 +54,12 @@ export function check(world) {
   // rules are tried in order, so anything after one with no condition is never reached
   function order(rules, file, what) { const done = new Set(); for (const r of rules) for (const key of what(r)) { if (done.has(key)) errors.push(`${file}:${r.line}: "${key}" is never reached: an earlier one has no condition`); if (!r.when) done.add(key); } }
 
-  function scene({ scene: s, file }, spots, parts, plain) {
+  const TAP = { exit: 'use', switch: 'use', loose: 'take', person: 'talk' }, does = (s, id, verb) => s?.spots[id]?.rules.some(r => r.on.some(o => o.verb === verb && !o.item));
+  function scene({ scene: s, file }, spots, parts, plain, under = []) {
     const ctx = { parts, goes: new Set(), plain }, each = r => { condition(r.when, `${file}:${r.line}`); if (!r.body.length) errors.push(`${file}:${r.line}: nothing happens here. Write "stop" if that's meant`); body(r.body, file, ctx); };
     for (const [id, spot] of Object.entries(s.spots)) {
       if (spots && !spots.includes(id)) errors.push(`${file}:${spot.line}: no hotspot called "${id}" in this room`);
-      condition(spot.tap?.when, `${file}:${spot.line}`); order(spot.rules, file, r => r.on.map(o => [o.verb, o.item].filter(Boolean).join(' ')));
+      condition(spot.tap?.when, `${file}:${spot.line}`); if (spot.tap && ![s, ...under].some(q => does(q, id, TAP[spot.tap.kind]))) errors.push(`${file}:${spot.line}: a plain tap on "${id}" would ${TAP[spot.tap.kind]} it, but nothing is written for "${TAP[spot.tap.kind]}"`); order(spot.rules, file, r => r.on.map(o => [o.verb, o.item].filter(Boolean).join(' ')));
       for (const r of new Set(spot.rules)) { r.on.forEach(o => { if (o.item) { known(world.items, o.item, 'item', `${file}:${r.line}`); if (!used.has(o.item)) used.set(o.item, `${file}:${r.line}`); } }); each(r); }
     }
     for (const [id, item] of Object.entries(s.items)) { known(world.items, id, 'item', `${file}:${item.line}`); order(item.rules, file, r => r.on.map(o => o.verb)); item.rules.forEach(r => each(r)); }
@@ -67,10 +68,10 @@ export function check(world) {
     order(s.enter, file, () => ['enter']); s.enter.forEach(r => each(r)); return ctx.goes;
   }
 
-  for (const [id, r] of Object.entries(rooms)) scene(r, r.spots, Object.keys(r.scene.parts), true);
+  for (const [id, r] of Object.entries(rooms)) scene(r, r.spots, Object.keys(r.scene.parts), true, chapters.flatMap(c => [c.scenes[id]?.scene, c.shared?.scene])); // what its marks lead to may be in a chapter
   for (const c of chapters) {
     const shared = Object.keys(c.shared?.scene.parts || {}), goes = new Set(['begin']); if (!shared.includes('begin')) errors.push(`${c.shared?.file || `chapter ${c.number}`}: needs a "== begin" part, which opens the chapter`);
-    for (const [room, f] of Object.entries(c.scenes)) { const mine = Object.keys(f.scene.parts), went = scene(f, rooms[room]?.spots || [], [...mine, ...shared, ...Object.keys(rooms[room]?.scene.parts || {})], false); went.forEach(g => goes.add(g)); mine.filter(p => !went.has(p)).forEach(p => warnings.push(`${f.file}:${f.scene.parts[p][0].line}: nothing goes to "== ${p}"`)); }
+    for (const [room, f] of Object.entries(c.scenes)) { const mine = Object.keys(f.scene.parts), went = scene(f, rooms[room]?.spots || [], [...mine, ...shared, ...Object.keys(rooms[room]?.scene.parts || {})], false, [c.shared?.scene, rooms[room]?.scene]); went.forEach(g => goes.add(g)); mine.filter(p => !went.has(p)).forEach(p => warnings.push(`${f.file}:${f.scene.parts[p][0].line}: nothing goes to "== ${p}"`)); }
     if (c.shared) scene(c.shared, null, shared, false).forEach(g => goes.add(g)); shared.filter(p => !goes.has(p)).forEach(p => warnings.push(`${c.shared.file}:${c.shared.scene.parts[p][0].line}: nothing goes to "== ${p}"`));
     for (const t of c.todo.list) { condition(t.when, `${c.todo.file}:${t.line}`); if (!t.what) errors.push(`${c.todo.file}:${t.line}: says when, but not what to do`); }
     c.owes.forEach(i => { gained.add(i); if (!owed.has(i)) owed.set(i, `chapter ${c.number}'s start`); });

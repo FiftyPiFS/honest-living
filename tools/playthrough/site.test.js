@@ -87,11 +87,38 @@ test('the menu holds the story still', async t => {
   await p.click('#pause [data-close]'); await p.waitForFunction(() => window.there); assert.ok(Math.abs(await at() - 700) < 5); await p.click('#pausing'); await p.click('#quit'); await ready(p); assert.ok(await p.isVisible('#cont')); assert.deepEqual(p.errors, []);
 });
 
+// where a hotspot is on the page, once the view has been moved to show it
+const spotAt = (p, id) => p.evaluate(async id => {
+  const [{ G, view }, { spots, at }, { cv }] = await Promise.all(['state', 'input', 'dom'].map(f => import(`/src/engine/${f}.js`))), s = spots().find(q => q[0] === id), [, , x, y, w, h] = s, r = cv.getBoundingClientRect(), d = cv.width / r.width;
+  for (const v of [.5, .3, .7, .1, .9]) for (const u of [.5, .3, .7, .1, .9]) { const e = { clientX: r.left + (x + w * u - view.x) * view.s / d, clientY: r.top + ((y + h * v) * view.s - view.y) / d }; if (e.clientX > r.left && e.clientX < r.right && e.clientY > r.top && e.clientY < r.bottom && at(e)[2] === s) return { x: e.clientX, y: e.clientY }; }
+  throw Error(`${id} is off screen or covered`);
+}, id);
+const lit = p => p.evaluate(() => [...document.querySelectorAll('#verbs.known .lit')].map(b => b.dataset.v).join()), idle = async p => { while (!await state(p, 'm => !m.busy && !m.actor.walk')) { await p.keyboard.press('Space'); await p.waitForTimeout(100); } };
+const inHock = async p => { await p.evaluate(() => localStorage.setItem('honest-living', JSON.stringify({ room: 'hock', x: 700, y: 880, inv: ['pole'], f: { seen: 1, skim: 1, crab: 1 }, led: [['pole', 0]] }))); await p.reload(); await ready(p); await p.click('#cont'); await p.waitForFunction(() => document.querySelector('#title').hidden); await p.waitForTimeout(300); await p.evaluate(() => import('/src/engine/life.js').then(m => { m.LIFE.over = () => null; })); };
+
+test('the mouse shows what can be done, and the buttons act on what was touched', async t => {
+  const s = await site(), p = await open(t, s.url + 'play.html'); await ready(p); await inHock(p); const name = () => p.textContent('#line'); assert.equal(await lit(p), '');
+  let q = await spotAt(p, 'hcoat'); await p.mouse.move(q.x, q.y); assert.match(await name(), /coat/i); assert.equal(await lit(p), 'look,take,use');
+  const top = await p.locator('#verbs').boundingBox(); await p.mouse.move(top.x + 5, top.y + 5); assert.match(await name(), /^Tap something/, 'nothing has been touched yet'); assert.equal(await lit(p), '');
+  await p.click('#verbs [data-v=look]'); assert.match(await name(), /^Look at \.\.\./, 'a button pressed first still waits for a tap'); q = await spotAt(p, 'hcoat'); await p.mouse.click(q.x, q.y);
+  await p.waitForFunction(() => /thirty-one/.test(document.querySelector('#speech').textContent)); await idle(p); await p.mouse.move(top.x + 5, top.y + 5); assert.match(await name(), /coat/i, 'it stays named');
+  await p.click('#verbs [data-v=take]'); await p.waitForFunction(() => /NOW/.test(document.querySelector('#speech').textContent)); await idle(p);
+  await p.click('#inv button:nth-child(2)'); assert.match(await name(), /^Use .+ with .*coat/i); await p.click('#verbs [data-v=look]'); await p.waitForFunction(() => document.body.classList.contains('busy')); await idle(p); assert.deepEqual(p.errors, []);
+});
+
+test('on a phone, tapping the cat asks her, and tapping the floor lets go', async t => {
+  const s = await site(), p = await open(t, s.url + 'play.html', { viewport: { width: 390, height: 844 }, hasTouch: true, isMobile: true }); await ready(p); await inHock(p); await p.evaluate(() => import('/src/engine/draw.js').then(m => m.cutTo(700))); await p.waitForTimeout(200);
+  const show = id => p.evaluate(id => Promise.all([import('/src/engine/input.js'), import('/src/engine/state.js')]).then(async ([i, m]) => { const q = i.spots().find(z => z[0] === id); m.actor.x = q[2] + q[4] / 2; await new Promise(r => setTimeout(r, 1500)); }), id);
+  await show('pcat'); const q = await spotAt(p, 'pcat'); await p.touchscreen.tap(q.x, q.y); await p.waitForFunction(() => /looking at those rings/.test(document.querySelector('#speech').textContent)); await idle(p);
+  assert.match(await p.textContent('#line'), /Evidence/); assert.equal(await lit(p), 'look,talk,take,use'); const floor = await p.evaluate(async () => { const { at } = await import('/src/engine/input.js'), r = document.querySelector('#view').getBoundingClientRect(); for (let y = r.bottom - 4; y > r.top; y -= 8) for (let x = r.left + 8; x < r.right; x += 12) if (!at({ clientX: x, clientY: y })[2]) return { x, y }; });
+  await p.touchscreen.tap(floor.x, floor.y); assert.equal(await lit(p), ''); assert.match(await p.textContent('#line'), /^Tap something/); assert.deepEqual(p.errors, []);
+});
+
 test('it can be played with only a keyboard', async t => {
   const s = await site(), p = await open(t, s.url + 'play.html'); await ready(p); await play(p); const names = new Set();
   for (let i = 0; i < 30; i++) { await p.keyboard.press('ArrowRight'); names.add(await p.textContent('#line')); }
   const all = await p.evaluate(() => import('/src/engine/input.js').then(m => m.spots().map(s => s[1]))); for (const n of all) assert.ok(names.has(n), `${n} can be reached`);
-  for (let i = 0; i < 30 && !/Pel/.test(await p.textContent('#line')); i++) await p.keyboard.press('ArrowLeft'); await p.keyboard.press('2'); await p.keyboard.press('Enter');
+  for (let i = 0; i < 30 && !/Pel/.test(await p.textContent('#line')); i++) await p.keyboard.press('ArrowLeft'); assert.match(await lit(p), /talk/); await p.keyboard.press('2');
   await p.waitForFunction(() => { document.activeElement?.blur?.(); return document.querySelectorAll('#choices button').length || document.querySelector('#speech').textContent.trim(); }, null, { timeout: 15000 });
   for (let i = 0; i < 40 && !await p.locator('#choices button').count(); i++) { await p.keyboard.press('Space'); await p.waitForTimeout(150); }
   assert.ok(await p.locator('#choices button').count(), 'she has something to say'); await p.keyboard.press('1'); await p.waitForFunction(() => !document.querySelectorAll('#choices button').length); assert.deepEqual(p.errors, []);

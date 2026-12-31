@@ -1,6 +1,6 @@
 // Under Lamp Seven
 
-# holm5
+# holm5 (person)
 talk, use [crabout]
   go holm-end
 talk, use [jammed]
@@ -30,7 +30,7 @@ use bunbag
   holm: No. Thank you. I couldn't eat.
   tobin: I don't think anybody could.
 
-# gauge
+# gauge (switch)
 look
   go gauge-look
 talk [crabseen]

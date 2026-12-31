@@ -19,7 +19,7 @@ export function fastClock() {
 // after the game has loaded
 export async function driver() {
   const load = f => import(`/${f}.js`), [state, draw, game, talk] = await Promise.all(['state', 'draw', 'game', 'speech'].map(f => load(`src/engine/${f}`))); // state.G, draw.T and so on are read afresh each time, because they change
-  const { actor, anim, chapter, has, view } = state, { LIFE, CROWD } = await load('src/engine/life'), { spots, at } = await load('src/engine/input'), { cv } = await load('src/engine/dom'), { spotRule } = await load('src/script/run'), { ROOMS } = await load('content/rooms/index');
+  const { actor, anim, chapter, has, view } = state, { LIFE, CROWD } = await load('src/engine/life'), input = await load('src/engine/input'), { spots, at } = input, { cv } = await load('src/engine/dom'), { spotRule } = await load('src/script/run'), { ROOMS } = await load('content/rooms/index');
   const el = q => document.querySelector(q), lines = [];
   for (const k in CROWD) CROWD[k].max = 0; LIFE.over = () => null; // passers-by are random and get in the way of clicks
   new MutationObserver(() => { if (talk.speaking) lines.push(`${talk.speaking}: ${el('#speech').textContent}`); }).observe(el('#speech'), { childList: true });
@@ -53,7 +53,10 @@ export async function driver() {
     if (m = /^watch (\d+)$/.exec(what)) { const t = draw.T + +m[1]; for (let i = 0; draw.T < t; i++) { if (i > 5000) throw Error('the picture has frozen'); await realSleep(2); } return; }
     if (m = /^(\w+) \+ (\w+)$/.exec(what)) { hold(m[1]); hold(m[2]); }
     else if (m = /^(\w+) on (\w+)$/.exec(what)) { if (!spotRule(m[2], 'use', m[1])) throw Error('the game has no such action'); hold(m[1]); click(m[2]); }
-    else if (m = /^(look|talk|take|use) (\w+)$/.exec(what)) { el(`#verbs [data-v=${m[1]}]`).click(); click(m[2]); }
+    else if (m = /^(look|talk|take|use) (\w+)$/.exec(what)) {
+      const named = input.shown(); if (named && named[0] !== m[2]) input.forget(); // as tapping the floor does
+      el(`#verbs [data-v=${m[1]}]`).click(); if (named?.[0] !== m[2]) click(m[2]);
+    }
     else throw Error('cannot read this step');
     await settle(); { const had = [...state.G.inv]; game.mend(); const extra = state.G.inv.filter(i => !had.includes(i)); if (extra.length) throw Error(`repairing a healthy save handed over ${extra}`); }
     if (problem) throw Error(problem); if (picks.length) throw Error(`never offered: ${picks}`);

@@ -81,7 +81,7 @@ use gran
 use fen
   fen: It's not climbin', it's haulin'.
 
-# moond
+# moond (switch)
 look
   run read-moon
 use [not geared]
@@ -117,7 +117,7 @@ use fen
 use maddock
   maddock: It'd take me. I don't know that it'd give me back.
 
-# cage
+# cage (switch)
 look
   set plaque
   tobin: The Master Almanac. There's a plate on the cage.

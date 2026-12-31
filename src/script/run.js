@@ -57,7 +57,9 @@ const found = r => r && (() => play(r.body));
 function rule(from, id, verb, item) { for (const s of here()) { const r = s[from][id]?.rules.find(r => r.on.some(o => o.verb === verb && o.item === item) && test(r.when)); if (r) return found(r); } }
 const spotRule = (id, verb, item) => rule('spots', id, verb, item), itemRule = (id, verb) => rule('items', id, verb);
 const combine = pair => { for (const s of here()) { const r = fits(s.combos[pair]); if (r) return found(r); } };
-// what a plain tap does, if the scene says: exit and switch use the thing, loose picks it up
+// is there anything here for this verb, besides being turned down?
+const written = (id, verb) => { for (const s of here()) { const r = s.spots[id]?.rules.find(r => r.on.some(o => o.verb === verb && !o.item) && test(r.when)); if (r) return r.body.some(b => b.do !== 'stop' && b.do !== 'refuse'); } return false; };
+// what a plain tap does, if the scene says: exit and switch use the thing, loose picks it up, person talks to it
 const tapKind = id => { for (const s of here()) { const t = s.spots[id]?.tap; if (t) return test(t.when) ? t.kind : null; } };
 async function arrive() {
   const c = book.chapters[chapter()], rules = [book.rooms[G.room], c?.rooms[G.room], c?.shared].map(s => fits(s?.enter)); // all chosen before "first time" stops being true
@@ -79,4 +81,4 @@ async function loadScenes(chapters, rooms) {
   ]);
 }
 
-export { arrive, beginChapter, combine, itemRule, loadScenes, spotRule, tapKind, todoNow };
+export { arrive, beginChapter, combine, itemRule, loadScenes, spotRule, tapKind, todoNow, written };
