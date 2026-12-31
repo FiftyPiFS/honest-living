@@ -2,7 +2,7 @@
 import { nope } from '../1-good-character/script.js';
 import { askSign, signalScene, trySign } from './longer.js';
 import { waterScene } from '../3-the-family-business/script.js';
-import { keelTalk } from '../5-the-last-bell/script.js';
+import { keelTalk } from '../4-the-putting-back-job/script.js';
 import { give, owe, paid, take } from '../../../src/engine/bag.js';
 import { enter, tween } from '../../../src/engine/move.js';
 import { music, sfx } from '../../../src/engine/sound.js';

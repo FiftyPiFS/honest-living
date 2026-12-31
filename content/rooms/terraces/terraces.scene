@@ -1,0 +1,114 @@
+// The Upper Terraces: the same in every chapter, unless a chapter says otherwise
+
+# enter [first time]
+  wait 300
+  tobin: Daylight. Well, evening light. It's got a sort of taste.
+  tobin: Nobody up here's looking where they're walking. They don't have to. There's nothing on the FLOOR.
+
+# fen
+look
+  tobin: 'Madame de Latche.' She's got gloves, and a French accent, and Auntie Fen's nose.
+talk, use
+  tobin: Auntie Fen? She's gone. She doesn't want the hat.
+  fen: ...Say zat again?
+  tobin: She's got the real parrot back, so she doesn't need one on a hat.
+  wait 500
+  fen: Eleven weeks. Eleven weeks I've been sewin' feathers on that woman's bonnet, and callin' it chic.
+  fen: I'm so BORED, Tobe. I'm so bored I've been payin' my TAXES.
+  tobin: I need you for a job.
+  fen: Now you're talkin'. What're we takin'?
+  tobin: We're not taking anything. We're putting something back.
+  wait 1200
+  fen: Puttin' it BACK.
+  tobin: In the most guarded vault in Solgram. In the dark. Past everyone. And nobody'd ever know we'd been.
+  wait 800
+  fen: ...That's never been done.
+  tobin: No.
+  fen: In eleven generations, nobody's ever done one BACKWARDS.
+  wait 400
+  fen: Oh, I'm in. I am SO in. Let me get out of these shoes.
+  set fenin
+  tobin: That's one.
+take
+  fen: One does not TOUCH ze Madame.
+
+# lady
+look
+  tobin: That's Lady Pettibone. Everything she's got on is worth more than our street, and she's been crying on all of it.
+talk, use
+  set parrotknow
+  lady: He said it! He said it AGAIN!
+  parrot: MIND THE STEP, REGINALD!
+  lady: He's a little louder than I remember.
+take
+  tobin: I'm twelve. I don't know what I'd do with one.
+
+# lady5
+look
+  tobin: Lady Pettibone. She keeps patting the top of her head, as if something ought to be there.
+talk, use
+  lady: Has anybody seen my... I had something on my head. I'm almost sure I did. I felt taller.
+
+# mossop
+look
+  tobin: The doorkeeper. 'E. Mossop.' He's got more braid than a horse. I think he comes with the building.
+talk, use
+  mossop: The Office is closed.
+  tobin: Could I just...
+  mossop: There being no today.
+  tobin: Then what are you guarding?
+  wait 600
+  mossop: ...Yesterday.
+  mossop: Nobody comes in but staff and inspectors. Good evening.
+take
+  mossop: I beg your pardon?
+use order
+  mossop: That's an order to put back a day. We've not got a day to put it back on. You see the difficulty.
+
+# down (exit)
+look
+  tobin: 'Lower Levels. Please Do Not.' It's the only sign up here that says please.
+
+# shopw
+look
+  tobin: Hats. That one's got a whole pheasant on it. It looks as if it landed there and lost heart.
+take
+  tobin: I've got a hat. It's got a past.
+use
+  tobin: 'Ring for Madame.' She's stood right there.
+
+# tstop (exit)
+look
+  tobin: The tram. She's waiting. He rings the bell every time he thinks nobody's listening.
+
+# statue
+look
+  tobin: It's a man in a tall hat, pointing at something. 'Sir Aldous Tack, who fixed the date of Gratia.'
+  tobin: It must've been broken.
+talk
+  tobin: Good evening, sir.
+  wait 600
+  tobin: He's the politest person I've met up here.
+
+# oclock
+look
+  tobin: It says ten to four. It's been ten to four since I got here. I think it's the only clock in Solgram that's lying on PURPOSE.
+
+# odoor
+look
+  tobin: The Office of Days. It's got pillars. There's a sign on the door, 'Closed, there being no today.'
+  tobin: That's where the Almanac is. That's where my day goes.
+talk
+  tobin: HELLO?
+  wait 600
+  tobin: It's a very expensive kind of nothing.
+use
+  tobin: I can't just walk in with a bit of paper. That's exactly what they're expecting NOBODY to do, so there'll be a rule about it.
+  tobin: I need people who know about getting into places. I know some people like that. I've been trying not to.
+use order
+  tobin: It's shut. I'm not posting a whole day through a letterbox.
+
+# tview
+look
+  tobin: You can see all the way down to the harbour. All those roofs. And right at the bottom there's a sort of dark bit where the picture stops.
+  tobin: That's us.

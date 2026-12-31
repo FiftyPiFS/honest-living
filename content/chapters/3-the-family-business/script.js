@@ -1,7 +1,6 @@
 /* Chapter three: The Family Business. A day outside the law, and four relatives to talk into doing something decent. */
 import { marlTalk } from '../2-the-long-way-up/script.js';
 import { chapterFour, doorTry } from '../4-the-putting-back-job/script.js';
-import { grice5, quibb5 } from '../5-the-last-bell/script.js';
 import { ROOMS } from '../../rooms/index.js';
 import { owe } from '../../../src/engine/bag.js';
 import { T } from '../../../src/engine/draw.js';
@@ -38,7 +37,7 @@ async function waterScene() {
 
 // ---- conversations
 async function quibb3() {
-  if (F().ch5) return quibb5();
+
   if (F().ch4) return D(`q: I observe you are about to do something, Mr Latch. The Department would prefer not to observe what.`);
   if (!F().badge) return D(`t: Mrs Quibb! I got it signed!
     q: So I see. And in ink. With... is that cat hair?
@@ -127,7 +126,7 @@ async function A3hock() { F().sallowknow = 1; return D(`t: It's shut. It's shut 
     ~500
     s: ...HOW big?`); }
 async function sallow3() {
-  if (F().ch5) return D(`s: They brought it all back. Half the street. I had a QUEUE. I've never had a queue of people giving me things.`);
+
   return menu(() => [
     has('pawn') && ["I've got a ticket for this.", async () => USE['pawn>sallow']()],
     !F().coat && ["Could I have Uncle Maddock's coat?", async () => coatTalk()],
@@ -272,7 +271,7 @@ async function parrotTalk() {
   ]);
 }
 async function griceTalk() {
-  if (F().ch5) return grice5();
+
   if (F().freed) return D(`j: It's very quiet. I've put the kettle on for four, out of habit.`);
   return menu(() => [
     !F().form12 && F().boardseen && ["If nobody's served today, why are they here?", `j: I'm sorry?
@@ -342,7 +341,7 @@ async function silver() {
     g: 'Not if I receive it FIRST!' HAHAHA! Oh, my ribs!`); F().telling = T + 14; return true;
 }
 async function granTalk() {
-  if (F().ch5) return D(`g: I came back on my own two feet. The kettle's here. And somebody's got to beat that Grice at whist.`);
+
   if (F().granin) return D(`g: I'm in, aren't I? Get the paperwork done. I've never been let out by the FRONT before.`);
   return menu(() => [
     !F().put && ["Gran, I need you for a job.", `g: At last! I've been waiting twelve years to hear you say that! What are we having away?

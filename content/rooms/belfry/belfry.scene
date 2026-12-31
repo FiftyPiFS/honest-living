@@ -1,0 +1,45 @@
+// The Belfry: the same in every chapter, unless a chapter says otherwise
+
+# enter [first time]
+  wait 300
+  tobin: The top of the Spire.
+  wait 400
+  tobin: You can see everything. You can see the lighthouses. You can see the ships coming in. You can see all the way down to where you can't see.
+  tobin: And that's the last bell. I've heard it every night of my life. I didn't know it was so BIG.
+
+# bell5
+look
+  tobin: 'LAST.' It weighs more than our house. There's a clapper in it the size of Mr Tull.
+  tobin: If only it was a bit... softer.
+take
+  tobin: Even my gran would've left that one.
+use
+  tobin: I knocked on it. I felt it in my teeth.
+
+# rope5
+look
+  tobin: The bell rope. It's gone all shiny where somebody's held it. A hundred years of somebody.
+take
+  tobin: It's holding the day up.
+
+# bsign
+look
+  tobin: 'One pull only. MEAN it.'
+
+# bchair
+look
+  tobin: The bell-ringer's chair. There's a cushion, and a note. 'Gone home, there being no today. Somebody fetch me if it comes back.'
+  tobin: It came back.
+
+# btable
+look
+  tobin: A cup, a candle, and a very small clock with a very large label. 'NOT YET.'
+
+# hatch (exit)
+look
+  tobin: You can hear him. He's a long way down. 'Four hundred and six... oh dear... four hundred and seven...'
+
+# bview
+look
+  tobin: There's the harbour, and the lights going round. There's the viaduct, and the Edge-fall, like a bit of white thread. There's the terraces.
+  tobin: And if you know where to look, there's a tiny warm bit right at the bottom, where all the light's coming UP.

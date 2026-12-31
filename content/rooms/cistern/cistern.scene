@@ -1,0 +1,134 @@
+// The Second Cistern: the same in every chapter, unless a chapter says otherwise
+
+# enter [first time]
+  wait 300
+  tobin: Home. The Second Cistern. It used to be full of water. Now it's full of us.
+  tobin: That's our door. The one with the curtain. We did have a door, but Uncle Maddock sold it.
+
+# goose
+look
+  tobin: The Admiral. She's awake, and she's had an idea.
+talk
+  tobin: Good morning, Admiral.
+  crowd: HONK.
+  tobin: I only want to knock on the...
+  crowd: HONK.
+  tobin: I'll come back.
+take
+  tobin: I've got ten fingers. I'd like to finish the day with most of them.
+use
+  tobin: She only goes anywhere for Mr Dennick. And only if he sings.
+
+# dennick
+look
+  tobin: Mr Dennick. He does the washing for half of topside. He used to sing while he did it, and people used to open their windows.
+  tobin: Now he just does it.
+talk, use
+  set dentalk
+  * Could you move your goose, please? [not goosesleep]
+    dennick: She won't move, son. I've asked. I've begged. She's not slept in three days, that's what it is. She gets like it.
+    tobin: Why can't she sleep?
+    dennick: I used to sing to her. Every night since she was an egg. Then the notice went up.
+    dennick: 'No singing.' And then underneath, 'We know it was you, Dennick.' In INK.
+  * Why did they ban singing?
+    dennick: I hit a top note, and four panes went in the Lamp Office. Eleven years ago. I was a tenor, son.
+    dennick: I'm a laundry now.
+  * Couldn't you just hum? [not goosesleep]
+    dennick: 'No humming with intent.' It's on the notice. And I couldn't hum WITHOUT any, could I? I mean every note.
+    tobin: What if you didn't mean it?
+    dennick: I'd need that official. I can't go losing my licence. I've got a goose to keep.
+  * Mrs Quibb says you can hum if you don't mean anything by it. [humok and not goosesleep] (end)
+    dennick: She never.
+    tobin: She looked it up. There's no rule against it. You've just got to have no intent.
+    dennick: No intent. No intent. Right. I'm just a man, stood here, with some air coming out.
+    wait 600
+    dennick: Hm hm hmmm. Hmm hm hm hmmmmm.
+    wait 900
+    tobin: Oh. That's lovely, Mr Dennick.
+    dennick: It's NOTHING. It's absolutely nothing. I'm thinking about soap.
+    dennick: Hmmm hm hm hmmmmmm...
+    set goosesleep
+    tobin: She's going. Her neck's going. She's... she's OFF. She's gone all the way round and put her head under her wing.
+    dennick: Three nights. Bless her. She's only little.
+    tobin: She's really not, Mr Dennick.
+    dennick: Eleven years I've not made a sound. Eleven YEARS, and all I had to do was not mean it.
+  * Will you sing again one day? [goosesleep]
+    dennick: With intent? I'd want a very good reason, son. And no windows.
+  * Bye, Mr Dennick. (end)
+    dennick: Mind the wet bit. It's all the wet bit.
+take
+  dennick: You couldn't, son. I've tried to lift me, and I've had practice.
+
+# latch
+look
+  tobin: 'Latch. Nothing to declare.' It's a joke. It's also a legal position.
+take
+  tobin: Somebody already did.
+use
+  tobin: Everybody's asleep. If I go in I'll have to tell them where I'm going, and then I'll have to say 'job' out loud.
+  tobin: Auntie Fen fainted last time.
+
+# beds
+look
+  tobin: Overflow. When there's more than seven of us, the extra ones go on the deck. You get a better view and slightly more rat.
+take
+  tobin: They're all somebody's. Mostly they're several people's.
+use
+  tobin: I'm not tired. I'm employed. Nearly.
+
+# lwin
+look
+  tobin: That's the window I meant when I said third one up. We've come down in the world since. Two floors.
+
+# abbot
+look
+  tobin: Mrs Abbot's front door. It's the last real door in the row.
+talk, use
+  abbot: Is it morning?
+  tobin: It's evening, Mrs Abbot.
+  abbot: Is there a tomorrow yet?
+  tobin: I'm working on it.
+  abbot: Then I'm staying IN.
+take
+  tobin: That's how we lost ours.
+
+# asign
+look
+  tobin: 'M. Abbot. NO.'
+  tobin: It doesn't say what to. She likes to keep it open.
+
+# wheap
+look
+  tobin: The neighbourhood heap. There's a bit of every house in it.
+take
+  tobin: I've already got a coat.
+
+# tub
+look
+  tobin: Mr Dennick's tub. Other people's washing goes in, and comes out a bit cleaner and slightly more mixed up.
+use
+  tobin: I had a wash at Brumaris. It's fine.
+
+# lines
+look
+  tobin: Shirts from topside. They send them down dirty and we send them back clean. It's the only thing that goes both ways.
+take
+  tobin: Taking washing is how my cousin Pip got started. And finished.
+
+# hockin (exit)
+look
+  tobin: 'Hock and Alterations.' She'll lend you money on anything, and alter it so you can't prove it was yours.
+
+# cout (exit)
+look
+  tobin: Back through the arch to Sump Street.
+
+# stacks
+look
+  tobin: All that, held up by habit.
+  tobin: There's four hundred people live in here. You can hear every one of them. After a bit you stop hearing them, and that's when you get worried.
+talk
+  tobin: MORNING!
+  wait 600
+  crowd: SHUT UP!
+  tobin: That's Mr Peel. He's nice when he's up.

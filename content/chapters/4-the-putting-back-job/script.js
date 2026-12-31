@@ -1,6 +1,8 @@
 /* Chapter four: The Putting-Back Job. The family ride along in the inventory; tap one, then tap what they should deal with. */
+import { pelTalk1, tullTalk1 } from '../1-good-character/script.js';
+import { keelTalk2 } from '../2-the-long-way-up/script.js';
 import { START3 } from '../3-the-family-business/script.js';
-import { chapterFive } from '../5-the-last-bell/script.js';
+import { LEDGER } from '../../items.js';
 import { MOON, mset } from '../../rooms/clocks/room.js';
 import { drawInv } from '../../../src/engine/bag.js';
 import { $fade, enter, npc, stroll, tween } from '../../../src/engine/move.js';
@@ -8,9 +10,10 @@ import { music, sfx } from '../../../src/engine/sound.js';
 import { card, overlay } from '../../../src/engine/speech.js';
 import { F, G, actor, anim, has, wait } from '../../../src/engine/state.js';
 import { A, C, D, U, menu } from '../../../src/script/dsl.js';
+import { beginChapter } from '../../../src/script/run.js';
 import { ACT, CREW, OPEN, START, USE } from '../../../src/script/tables.js';
 
-const inHall = () => F().ch4 && !F().ch5;
+const inHall = () => F().ch4;
 const granHint = () => G.room === 'terraces' ? `g: That door's bolted from the inside, with a man stood on it. No use to me. You want somebody to be let IN.` : G.room === 'hall' ? (F().quiet ? `g: Now it's quiet, I can hear that lock thinking. Let me at it.` : has('guardkey') ? `g: Key's half of it. Then there's a combination, and I do those by ear. I can't hear a thing with them two stampin'.` : `g: That's a two-part lock. There'll be a key somewhere. There's always a key somewhere.`) : F().geared ? `g: Them chimes'll go off if the cage opens. That lever wants a hairpin and a firm word.` : `g: I can't stop a chime while that wheel's drivin' it. One thing at a time.`;
 const madHint = () => G.room === 'terraces' ? (F().inspector ? `o: Point me at him, Tobe. I feel IMPORTANT.` : `o: I could talk my way past him. But look at me. I look like me. I'd need a hat.`) : G.room === 'hall' ? `o: I like it in here. Nobody's hit me.` : `o: That weight's eight hundredweight. I could hold it. Not if the wheel's pullin' the other way, though.`;
 const fenHint = () => G.room === 'terraces' ? `f: If anybody wants a hat, I've got a shop full. I'd not want to be seen carryin' one myself.` : G.room === 'hall' ? (F().served ? `f: I did a nice job of that number.` : `f: That number board. There's a little man inside with cards. Or there would be, if he'd not gone home. I could have that sayin' anything.`) : F().geared ? `f: She's jammed. Lovely view.` : `f: See the big gold wheel? Everythin' runs off that. One hatpin, right in the teeth.`;
@@ -125,7 +128,7 @@ async function weightJob() {
   if (F().lifted) return D(`o: I've GOT it. Don't... ask me... anything.`); if (!F().geared) return D(`o: Hnnnnngh! It's... it's pullin'! It's like arm-wrestlin' a TRAM! The wheel's got the other end!`); if (!F().chimed) return D(`o: Hnnngh! It's comin'! It's...
     #bell
     g: PUT IT DOWN! It's tripping the chimes! Let me see to them first, you great lump!`);
-  await stroll('clocks', 'maddock', 250); G.f.lifted = 1; npc('clocks', 'maddock').pose = () => ({ coat: 1, cheer: F().lifted && !F().ch5 && !F().holmin ? 1 : 0 }); return D(`o: Hnnnnnnngh.
+  await stroll('clocks', 'maddock', 250); G.f.lifted = 1; npc('clocks', 'maddock').pose = () => ({ coat: 1, cheer: F().lifted && !F().holmin ? 1 : 0 }); return D(`o: Hnnnnnnngh.
     ~500
     o: Got it. Eight hundredweight. That's... that's the most honest work... I've done... since that MORNING.
     t: You're holding up TIME, Uncle Maddock.
@@ -247,10 +250,85 @@ async function writeDay() {
     o: ...I got a few bits.
     h: I'm sorry. I truly am. But if I ring it now, they'll clear the lower levels tonight, and I can drill in the morning. I've no more time to be kind in.`);
   await stroll('clocks', 'holm', 2140); await D(`t: He's gone to ring the bell! He's going to ring it EARLY!`);
-  await overlay(`<div class="end"><h2>Everything back by midnight</h2><p>The Day of Filius is in the book, in ink, with a hair in it. That makes everything done on it a crime again.</p><p>Tobin has a family with full pockets, a man running up a tower, and a ledger.</p><p>It's a good job he kept a ledger.</p></div>`, 'On to chapter five'); await chapterFive();
+  await overlay(`<div class="end"><h2>Everything back by midnight</h2><p>The Day of Filius is in the book, in ink, with a hair in it. That makes everything done on it a crime again.</p><p>Tobin has a family with full pockets, a man running up a tower, and a ledger.</p><p>It's a good job he kept a ledger.</p></div>`, 'On to chapter five'); await beginChapter(5);
 }
 
 // ---- what everything does
+const HAUL = ['hands', 'trumpet', 'tiara', 'jailkeys', 'asterisk'];
+
+const outstanding = () => G.led.filter(l => !l[1] && LEDGER[l[0]] && l[0] !== 'goose');
+async function ACT4door() { return F().ch4 ? doorTry() : D(`t: I can't just walk in with a bit of paper. That's exactly what they're expecting NOBODY to do, so there'll be a rule about it.
+      t: I need people who know about getting into places. I know some people like that. I've been trying not to.`); }
+
+async function lady5() { return D(F().tiaraback ? `l: Do you know, I hadn't noticed it was gone until you brought it back? I wonder how much else I haven't noticed.
+      t: Quite a lot, my lady. It's all downstairs.
+      ~600
+      l: Is it? ...Perhaps I ought to go and look.` : `l: Has anybody seen my... I had something on my head. I'm almost sure I did. I felt taller.`); }
+async function nobbyTalk() {
+  if (F().through) return enter('drill', 260, 890);
+  return menu(() => [
+    ["Do you live here?", `i: I do now. It's a good spot. Bit of a view, nobody shouts, and it's LIT.
+      ~400
+      i: You're the lamp-boy.
+      t: Yes.
+      i: I used to be a schoolteacher. I've had this book eleven weeks and couldn't see to finish it.
+      ~500
+      i: I finished it last night. It was the butler. I want you to know that.`],
+    F().holmrun && ["There's a drill under your bed.", `i: I KNOW. It's been going since half past. My cup walked off the shelf.
+      t: I need to get down there and stop it. Can I come through your house?
+      ~700
+      i: Do you know, nobody's asked me that before? They've all just walked through it.
+      i: Wipe your feet. It's behind the picture.
+      !through
+      t: Thank you, sir.
+      i: 'Sir.' Get on with you.`, 1],
+    ["Goodnight, sir.", `i: Goodnight, Lamps.`, 1]
+  ]).then(() => { if (F().through && !F().v_drill) return enter('drill', 260, 890); });
+}
+
+const plankBox = async k => D(k === 'key' ? `t: Captain? Would you take something to Cantle Rock for me?
+      c: Is it a long way DOWN?
+      t: It's up.
+      c: Oh, I don't mind UP any more. I looked at it. It's just more of the same.
+      t: It's Dame Isolde's key. For the tides.
+      -key =key
+      c: I'll put it in her hand myself. I might even open my eyes for it.` : `t: This is Dame Isolde's pen, Captain. She'll want it for tomorrow.
+      -quill =quill
+      c: Tomorrow! Is there one? Is it... what's it like?
+      t: I don't know. Nobody's looked down yet.
+      c: ...I'll go first.`);
+
+const pelTalk = async () => F().ch3 ? pel3() : pelTalk1(); const keelTalk = async () => { return keelTalk2(); if (!F().trumpback) return D(`k: (...)
+    t: Pardon?
+    k: (...lost my trumpet...)
+    t: I think she said she's lost her crumpet.`); return menu(() => [!G.led.some(l => l[0] === 'gap' && l[1]) && ["Is it a real day yet?", `k: YOU TELL ME! I've still got a GAP! Show me something in WRITING!`], ["Is the storm over?", `k: IT'S BLOWN ITSELF OUT! THEY'RE ALL COMING IN! EVERY LAST ONE!`], ["Bye, Harbourmaster.", `k: BETWEEN THE LIGHTS, LAD! ALWAYS BETWEEN THE LIGHTS!`, 1]]); };
+const tullTalk = async () => {  if (F().ch3) return D(`u: It's all LEGAL, boy! There's no such thing as a crime! I could sell ANYTHING!
+    t: What are you selling?
+    u: ...Buns. I panicked.
+    ~400
+    u: A man came up and just TOOK one! And then he brought it back! He said even for FREE!`); return tullTalk1(); };
+async function pel3() {
+  return menu(() => [
+    F().freed && ["They're out, Aunt Pel. Both of them.", `p: I heard. By the FRONT door. The whole street's had to sit down.
+      t: Uncle Maddock's being ever so good.
+      p: I know he is. I've put his spoon back out.`],
+    F().spoonok && !F().freed && ["Is Uncle Maddock done with it now?", `p: He brought me something back, didn't he? That's how you can tell.
+      p: Fetch me that form when you've got it, and I'll put my name to the pair of them.`],
+    !F().spoonok && ["I need to get Gran and Uncle Maddock out.", `p: Your gran's a wicked old woman, and she knows it. I'll always have time for her.
+      p: Maddock... No. He's not done with it yet, pet. I'd know.
+      !pelspoon`],
+    ["Everything's legal today, Aunt Pel.", `p: So I hear. I've had a man round who'd helped himself to a clock. He asked me if it was all right.
+      t: What did you say?
+      p: I said, 'You're asking, aren't you?' He took it back.
+      ~400
+      p: It's never been the law that did it. The law's for them as can't tell.`],
+    ["Did you hear the Edge-fall?", `p: I felt it in the floor. The lady under the tarp sat up. She said, 'That's the water.'
+      ~600
+      p: She's had two bowls. I'm not saying anything. I'm just telling you she's had two bowls.`],
+    ["Bye, Aunt Pel.", `p: Tuck that shirt in. You're going UPSTAIRS.`, 1]
+  ]);
+}
+
 function setup4() {
 Object.assign(CREW, {
   gran: { no: ["g: It's not locked. Don't waste me.", "g: I don't DO that, love. I'm a specialist.", "g: If I touch that, I'll only end up owning it."], talk: async () => D(granHint()) },
@@ -263,7 +341,7 @@ Object.assign(CREW, {
 START.four = () => { START4(); G.room = 'terraces'; G.x = 700; G.y = 890; }; OPEN.four = () => chapterFour();
 A({
   mossop: { look: `t: The doorkeeper. 'E. Mossop.' He's got more braid than a horse. I think he comes with the building.`, talk: async () => doorTry(), use: async () => doorTry(), take: `x: I beg your pardon?` },
-  shopw: { ...ACT.shopw, take: async () => F().ch4 && !F().ch5 ? D(`t: I'd better ask Auntie Fen. It's her shop. She knows which ones are paid for.`) : D(`t: I've got a hat. It's got a past.`) },
+  shopw: { ...ACT.shopw, take: async () => F().ch4 ? D(`t: I'd better ask Auntie Fen. It's her shop. She knows which ones are paid for.`) : D(`t: I've got a hat. It's got a past.`) },
   hexit: { go: true, look: `t: The way out. I'm not using it yet.`, use: `t: Not till it's done.` },
   cdoor: { go: true, look: `t: Back up to the hall.`, use: `t: Not till it's DONE.` },
   pym: { look: `t: Miss Pym. 'Losses.' She's got a pencil behind each ear, and one she's forgotten about in her hair.`, talk: async () => pymTalk(), use: async () => pymTalk(), take: `y: I'm not lost. I've checked.` },
@@ -298,7 +376,7 @@ A({
   holm: { look: `t: Casimir Holm. I thought he'd be bigger. He looks like somebody's tired uncle. Not one of mine.`, talk: async () => holmTalk(), use: async () => holmTalk(), take: `t: I'm not taking anything off anyone.` }
 });
 U({
-  'fen>shopw': async () => { if (F().ch5) return; if (F().hatted) return D(`f: One hat's plenty. He's only got the one head.`); F().hatted = 1; return D(`f: Gentleman's silk, seven and a quarter. It's not even stolen. I MADE that.
+  'fen>shopw': async () => {  if (F().hatted) return D(`f: One hat's plenty. He's only got the one head.`); F().hatted = 1; return D(`f: Gentleman's silk, seven and a quarter. It's not even stolen. I MADE that.
     +tophat $tophat
     f: An' I want it back without a dent.`); }, 'fen>statue': `f: I've already had the shoes off him. I put 'em back. I was goin' through a phase.`,
   'tophat>mossop': `x: Very nice, sir. Whose is it?`, 'tophat>statue': `t: He's got one.`,
@@ -403,6 +481,36 @@ C({ 'maddock+tophat': `-tophat !inspector #get
   ~400
   g: Like a bailiff's funeral.
   o: I feel TALLER. I feel like I own a horse.` });
+A({
+  // the terraces
+  lady5: { look: async () => D(F().tiaraback ? `t: Lady Pettibone's got her tiara on, and a parrot on her tiara.` : `t: Lady Pettibone. She keeps patting the top of her head, as if something ought to be there.`), talk: async () => lady5(), use: async () => lady5() },
+  odoor: { ...ACT.odoor, use: async () => ACT4door(), look: async () => F().ch4 ? D(`t: The Office of Days. Big door. Bigger doorman.`) : D(`t: The Office of Days. It's got pillars. There's a sign on the door, 'Closed, there being no today.'
+      t: That's where the Almanac is. That's where my day goes.`) },
+  oclock: { look: async () => D(`t: It says ten to four. It's been ten to four since I got here. I think it's the only clock in Solgram that's lying on PURPOSE.`) },
+  // the belfry
+
+  // the Edge
+  nobby: { look: `t: So that's who lives under the tarp. He's got a hat, a blanket, and a book. He's holding the book up to my lamp.`, talk: async () => nobbyTalk(), use: async () => nobbyTalk() },
+  crates: { ...ACT.crates, look: async () => D(`t: 'Property of the Office of Days. Surveying equipment. NOT A DRILL.'
+      t: And underneath, in different handwriting: 'It is a drill.'
+      t: Somebody's already put a tarp over it and moved in.`), use: async () => D(`t: Nailed shut. I know four ways to open it, and I'm trying very hard to forget them.`) },
+  // under Lamp Seven
+
+});
+
+U({
+
+  'order>keel': async () => D(`t: It's signed, Harbourmaster. It's not in the book yet.
+    k: THEN IT'S NOT A DAY YET! IT'S A NOTE!
+    t: I'll come back when it's been entered.
+    k: I'LL KEEP THE GAP WARM!`),
+  'order>hboard': `t: The board's got a new notice. 'HARBOUR OPEN. SEE HARBOURMASTER. YOU'LL HEAR HER.'`,
+
+  'quill>quibb': `q: That is the Astronomer Royal's own pen. The Department has seen it only in engravings. Kindly do not wave it about.`,
+
+});  USE['key>plank'] = () => plankBox('key'); USE['quill>plank'] = () => plankBox('quill');
+
+{ const pl = ACT.plank; const pl0 = pl.use; pl.use = async () => F().ch3 ? D(`c: I'm not sailing tonight! I'm practising! I've looked at two whole ropes!`) : pl0(); }
 }
 
-export { START4, chapterFour, doorTry, setup4 };
+export { START4, chapterFour, doorTry, keelTalk, pelTalk, setup4, tullTalk };

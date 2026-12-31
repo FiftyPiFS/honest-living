@@ -1,0 +1,36 @@
+// The Edge-fall
+
+# harbin
+talk, use [bellask]
+  harbin: It's brass. It goes 'ting'. You'll know it. I'd know it in my sleep. I think I did.
+talk, use
+  * Are you all right, mister?
+    harbin: I was hearing it. I've been hearing it for... what year is it?
+    wait 500
+    harbin: And then I thought, that's LOUD. It was never that loud. And my feet were wet.
+    harbin: It's really there. I put my hand in it.
+    tobin: It's really there.
+    harbin: I don't think I need the other one, then.
+  * Were you a tram driver?
+    harbin: Ned Harbin. Number Four, harbour line. I used to stop on the viaduct, and let them all have a look. It wasn't on the timetable.
+    harbin: Then there was nothing to look at. I still stopped, though. I kept stopping. And after a bit I couldn't seem to start.
+    set harbintold
+  * They need a driver. Today. [harbintold] (end)
+    harbin: Me? No. Look at me. I've no boots.
+    tobin: You don't drive it with your boots.
+    wait 600
+    harbin: ...I'd need my bell. You can't take a tram out without a bell. It's the only thing people LIKE about them.
+    harbin: I put it in hock. Mother Sallow's. For... well. For something that didn't help. Here. I kept the ticket. I don't know why I kept the ticket.
+    tobin: I think you do, Mr Harbin.
+    gain pawn
+    set bellask
+  * Bye, mister. (end)
+    harbin: I'm just going to stand here a minute. I've a lot of standing to catch up on.
+
+# marl
+use trumpet
+  marl: CAN'T HEAR YOU, SON!
+
+# fleft
+use
+  enter edge 1930 870 left

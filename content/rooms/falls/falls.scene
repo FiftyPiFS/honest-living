@@ -1,0 +1,138 @@
+// The Edge-fall: the same in every chapter, unless a chapter says otherwise
+
+# enter [not seenfalls]
+  set seenfalls
+  wait 300
+  tobin: The Edge-fall. My gran saw it once. She said it was the only thing in Solgram too big to steal.
+  tobin: Somebody managed it.
+
+# harbin
+look
+  tobin: It's the man who was asleep. He's stood up. He looks like somebody who's just found out the floor's real.
+take
+  tobin: He's only just got himself back.
+
+# sleeper
+look
+  tobin: He's asleep, and he's smiling. He's got no shoes on.
+  marl: Leave him be, son. He was a tram driver. He says he can still hear the water, when he's had his... when he's not well.
+  tobin: Can he?
+  marl: I've never liked to tell him no.
+talk
+  tobin: I'm not waking him up. I think that's the nicest place he's got.
+take
+  tobin: I'd have to be a much worse Latch than I am.
+use
+  tobin: I've moved his cup so nobody kicks it.
+
+# marl
+look
+  tobin: Mr Marl. Keeper of the Falls. Oilskins, umbrella, the lot. He's the driest man in Solgram.
+talk
+  marl: Can't hear you, son! ISN'T IT MARVELLOUS!
+  tobin: Has it been running all this time?
+  marl: They sent a man to shut it off! He's over there! He's been stood looking at it for an HOUR!
+take
+  marl: I'm not a souvenir, son. Though I've been called one.
+use
+  marl: Can't hear you, son! ISN'T IT MARVELLOUS!
+use order
+  marl: Is that a whole DAY? It's smaller than I thought.
+
+# glasses
+look
+  tobin: Souvenir glasses. 'I SAW THE EDGE-FALL.' Red ones, blue ones, one yellow. There's nineteen years of dust on them, wiped off every day.
+take, use
+  tobin: One's plenty.
+
+# stove
+look
+  tobin: Mr Marl's stove. The kettle's on. I don't think it's ever off.
+take
+  tobin: I'm not taking an old man's stove. I'm not taking ANYone's stove. I'm not taking stoves.
+use
+  tobin: I could light my pole at that, if I had it in my hand.
+use pole
+  tobin: It's not dark enough to show off.
+
+# ticket
+look
+  tobin: 'Next fall: SHORTLY.'
+  marl: It's always been true. It's just been true for a long time.
+use
+  marl: Can't hear you, son! ISN'T IT MARVELLOUS!
+
+# scope
+look
+  tobin: One sol to look at the Edge-fall. It's a very good view of a wall.
+use
+  tobin: It's asking for a sol. I can see nothing from here for free.
+
+# signal
+look
+  tobin: A signal lamp. 'Falls Halt. Request stop: show RED.' It's on my round, so it's my job. Sort of.
+  [not glassup] tobin: There's a flame-holder, but the red glass has gone out of it.
+take [glassup]
+  tobin: It's doing its job. I'll fetch it back after.
+take
+  refuse
+use [glassup]
+  tobin: Red glass is in. Now it wants a light.
+use
+  tobin: It needs a red glass and a flame. I've got a pole and a good attitude.
+use pole
+  tobin: It needs to be a LIT pole. I've made that mistake before.
+
+# fsign
+look
+  tobin: 'The Edge-fall. Wonder of the Skies.' And underneath: 'temporarily paused'.
+
+# heap
+look
+  tobin: Topside throws it down the shaft, and it lands here. Then we go through it, and what's left is the heap.
+  tobin: So that's everything that even WE couldn't find a use for.
+take
+  tobin: It moved. I'm going to leave it alone.
+use
+  tobin: My coat came out of there. Most of it.
+
+# sluice
+look
+  tobin: A sluice wheel, chained, with a keyhole in the middle. 'By order: SHUT.'
+  [not key] marl: Only one key to that, and the Astronomer Royal's got it. For checking the tides.
+  [not key] tobin: What tides?
+  [not key] marl: That'll be why she's never been back.
+take
+  refuse
+use [key]
+  tobin: It wants the key.
+use
+  tobin: Chained up. And I know nine ways to open that, and I'm not going to think about any of them.
+use key
+  tobin: It's open. I'm not turning anything else today.
+
+# pipes
+look
+  tobin: Three pipes, fat as trams. They drink the river before it gets to the edge. Reservoirs and manufactories get it now.
+  tobin: There's a new one bolted on the end. 'Office of Days. Drill coolant.' It goes down towards MY lamp.
+take
+  tobin: They took the river. I'm not taking the pipes as well.
+
+# channel
+look
+  tobin: Look at it. LOOK at it.
+talk
+  tobin: Hello?
+  wait 900
+  tobin: It even echoes dry.
+
+# via
+look
+  tobin: The ice line. Trains come down from the pole with half a glacier on the back, go over the top of the fall, and on to the harbour.
+  tobin: That's topside, up there. Hats and parasols. They'll look over the wall at us, but they've never once come down.
+use
+  tobin: It's sixty feet up. I'll wait for the train to come to me.
+
+# fleft (exit)
+look
+  tobin: Back along the pipe to Lamp Seven.

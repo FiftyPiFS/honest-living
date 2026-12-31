@@ -1,0 +1,17 @@
+// Mother Sallow's
+
+# sallow
+use pole
+  sallow: They brought it all back. Half the street. I had a QUEUE. I've never had a queue of people giving me things.
+use hands
+  sallow: You bought them back? With WHAT?
+  tobin: Uncle Maddock did. He gave you his jemmy.
+  sallow: Both jemmies. I thought, that's a man who's turning a corner.
+
+# hcoat
+take, use
+  stop
+
+# hout
+use
+  enter cistern 1930 870 left

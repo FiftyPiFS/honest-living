@@ -1,0 +1,143 @@
+// The Belfry
+
+# bell5
+look [muffled]
+  tobin: It's wearing a tea cosy. It looks quite pleased.
+take [muffled and holmdone and not cosyoff]
+  clear muffled
+  set cosyoff
+  gain cosy
+  tobin: Got it. It's still warm.
+  tobin: That goes straight back to Aunt Pel.
+use [muffled and holmdone and muffled and holmdone and not cosyoff]
+  clear muffled
+  set cosyoff
+  gain cosy
+  tobin: Got it. It's still warm.
+  tobin: That goes straight back to Aunt Pel.
+use [muffled and holmdone]
+  tobin: Even my gran would've left that one.
+use cosy [muffled]
+  stop
+use cosy [cosyoff]
+  tobin: No. It's had its hush. This goes back to Aunt Pel, and then the bell gets rung properly.
+use cosy
+  reach
+  wait 600
+  set muffled
+  lose cosy
+  sound fmp
+  lower
+  tobin: Arms up. There. It's a perfect fit. It's as if she KNEW.
+  wait 600
+  holm: One thousand... and ninety-eight... one thousand... and ninety-nine...
+  tobin: Oh, crumbs.
+  set holmup
+  run holm-arrives
+  holm: Eleven... hundred.
+  wait 900
+  holm: You're... here. How did you...
+  tobin: There's a dumb waiter.
+  holm: ...Of course there is.
+  wait 500
+  holm: Don't try to stop me. Please. I've come up a great many stairs.
+  tobin: I'm not going to stop you, Mr Holm.
+  wait 400
+  stroll holm 1180
+  run bell-swings
+  sound fmp
+  wait 1300
+  run bell-still
+  wait 900
+  holm: It went 'fmp'.
+  tobin: Yes.
+  holm: Bells don't go 'fmp'.
+  wait 700
+  holm: Is that a TEA COSY?
+  tobin: It's a very good one.
+  wait 900
+  holm: Eleven HUNDRED stairs.
+  wait 600
+  holm: No. No, I can't... if it isn't to be the bell, then it'll have to be the drill. Tonight. Now. Before anybody can stop it. There's a tank. I've enough water for an hour.
+  tobin: Mr Holm, WAIT! There's people ASLEEP down there!
+  stroll holm 300
+  clear holmup
+  set holmrun
+  tobin: He's gone back DOWN them.
+  tobin: The drill's under Lamp Seven. That's MY lamp.
+
+# rope5
+use [not muffled and not cosyoff]
+  tobin: If I pull that, it's midnight, and everything anybody's got is stolen. NOT YET.
+use [not holmdone]
+  tobin: Not yet. I've still got things to put right.
+use [not cosyoff]
+  tobin: It'd only go 'fmp'. The cosy's got to come off, now it's time to do it properly.
+use [is owing]
+  run what-is-owed
+use
+  tobin: That's it. That's everything. There's not one line left in the book.
+  wait 600
+  tobin: 'One pull only. Mean it.'
+  wait 500
+  face right
+  reach
+  wait 500
+  sound toll
+  run bell-swings
+  wait 2600
+  lower
+  sound toll
+  wait 1500
+  tobin: That's the end of today.
+  wait 900
+  tobin: It was a good one. I'm glad we kept it.
+  run bell-still
+  clear goosecorner
+  settle goose
+  set ending
+  enter market 1080 880
+  music lit
+  face left
+  watch 980
+  crowd: Midnight! And all's... hang on. All's WELL!
+  wait 400
+  crowd: They've sent the Watch down! They're at the top of the stairs!
+  wait 500
+  crowd: They looked at a list. They had a LIST. Everything that'd gone missing. They went down it one by one, and it was all back.
+  maddock: Even the pie. I had to buy one. With MONEY. It was awful.
+  wait 600
+  pel: And here's you. You look done in.
+  tobin: I am a bit.
+  pel: This one's been peeling. He's terrible at it.
+  holm: I've done four. I thought there'd be a machine.
+  wait 400
+  holm: I've started a ledger. It's... quite long. The first thing in it's 'one day'. I've put your name.
+  wait 600
+  tobin: It wasn't mine, Mr Holm. It was everybody's.
+  holm: Yes. I've left room.
+  wait 700
+  quibb: Mr Latch. It is one minute past midnight. It is tomorrow.
+  quibb: You have a lamp to see to.
+  enter edge 1080 890
+  face right
+  music lit
+  wait 900
+  tobin: Evening, Mr Wickes.
+  wait 900
+  tobin: You'll never guess what I did today.
+  wait 1200
+  tobin: I'll tell you the whole thing. Shove up.
+  mood happy
+  wait 1400
+  set end
+  sound chime
+  run credits
+use cosy
+  tobin: It wants to go on the bell, not the string.
+
+# hatch
+look [muffled]
+  tobin: Eleven hundred steps. It's easier going down. You just sort of stop trying.
+use
+  enter terraces 1800 880 left

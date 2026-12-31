@@ -1,0 +1,73 @@
+// The Clink: the same in every chapter, unless a chapter says otherwise
+
+# enter [first time]
+  wait 300
+  tobin: The Clink. I've been here every Gratia since I was four. They've got a peg with my name on it.
+
+# gran
+look
+  tobin: My gran. 'Fingers' Latch. She once took the Bishop's silver off the table while he was saying grace.
+  tobin: She's got a rug, and a kettle. She says it's the nicest place she's ever been put.
+talk, use
+  gran: I'm in, aren't I? Get the paperwork done. I've never been let out by the FRONT before.
+take
+  gran: Better men have tried, and I had THEIR watches.
+use badge
+  gran: What's that, a badge? Who'd you have it off?
+  tobin: Nobody. It's mine.
+  wait 500
+  gran: Good Lord.
+
+# maddock
+look
+  tobin: Uncle Maddock. He's been in here so many times they've worn a dip in the bed for him.
+talk, use
+  * Are you ready?
+    maddock: I was born ready, Tobe. I was born with the midwife's watch.
+  * Bye, Uncle Maddock. (end)
+    maddock: Mind how you go. And whose, ha ha. ...Sorry. Habit.
+take
+  maddock: You'll want a wheelbarrow, Tobe. I know a man.
+use badge
+  maddock: I had one of them! For a morning! ...Is it as heavy as I remember?
+
+# grice
+look
+  tobin: Mr Grice, the gaoler. He always saves me a biscuit. He once locked himself in for a week, because he'd been short with somebody.
+talk, use
+  grice: It's very quiet. I've put the kettle on for four, out of habit.
+take
+  grice: I'm afraid I'm the property of the city, young Tobin.
+
+# dayboard
+look
+  set boardseen
+  tobin: 'Days served today.' And then a big nought.
+  grice: I didn't know what else to put. There isn't a today, so nobody can have served it.
+  tobin: ...Nobody's served today?
+  grice: Not a minute. It's weighing on me.
+
+# jkeys
+look
+  tobin: The keys. They're just hanging there.
+  grice: I find people don't take things if you trust them.
+  tobin: Has anybody ever...
+  grice: Your uncle. Every Gratia. He brings them back when it's teatime.
+take
+  tobin: He trusts people. I'm not going to be the reason he stops.
+
+# cellg
+look
+  tobin: It's got a rug and an armchair and a shelf of ornaments. Every one of them's from somebody else's cell.
+
+# cellm
+look
+  tobin: It's a bed and a bucket. He's been counting the days on the wall. He's got to forty-five, but he's crossed some of them twice.
+
+# vsign
+look
+  tobin: 'Visiting: Gratia, two till three.' It isn't Gratia. It isn't anything. I think that means it's always visiting.
+
+# gout (exit)
+look
+  tobin: 'Way Out (others).' My family's never been others before.

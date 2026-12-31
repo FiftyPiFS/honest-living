@@ -1,0 +1,109 @@
+// The Edge: the same in every chapter, unless a chapter says otherwise
+
+# enter [not seen]
+  set seen
+  wait 300
+  tobin: The Edge. And that's Lamp Seven, not doing anything.
+
+# nobby
+look
+  tobin: So that's who lives under the tarp. He's got a hat, a blanket, and a book. He's holding the book up to my lamp.
+talk, use
+  * Do you live here?
+    nobby: I do now. It's a good spot. Bit of a view, nobody shouts, and it's LIT.
+    wait 400
+    nobby: You're the lamp-boy.
+    tobin: Yes.
+    nobby: I used to be a schoolteacher. I've had this book eleven weeks and couldn't see to finish it.
+    wait 500
+    nobby: I finished it last night. It was the butler. I want you to know that.
+  * Goodnight, sir. (end)
+    nobby: Goodnight, Lamps.
+
+# valve
+look
+  tobin: The feed valve for Lamp Seven. Hissing nicely. No tenant.
+talk
+  tobin: Hello? No. Vacant.
+take
+  refuse
+use
+  tobin: It's open and it's hissing. All it wants is a flame. At the OTHER end.
+
+# woolfloor (loose)
+look
+  tobin: Aunt Pel's wool, with some cat in it.
+
+# lamp
+look
+  tobin: Lamp Seven, lit. There's a bit of glitter in the light, just round the post. And it's warm. Warmer than a lamp.
+talk
+  tobin: Evening, Mr Wickes.
+  wait 600
+take
+  tobin: I'm meant to light it. Taking it home would be the family approach.
+use
+  tobin: It's lit. I lit it. I'm going to look at it some more.
+use pole
+  tobin: The gas is on, but my pole's not lit. I've got the stick half of a lamplighter.
+
+# pipepath (exit)
+look, use
+  tobin: That goes along the pipe to the old Edge-fall. Nobody goes. There's nothing there. That's what's wrong with it.
+
+# notice
+look, use
+  run notice
+take
+  tobin: Leave it up. People ought to be able to read it, now they can.
+
+# hole
+look
+  tobin: A big chalk cross, and a hole drilled dead in the middle. 'No. 7. Drill here.' They've numbered it off MY lamp.
+  tobin: There's cold air coming out. And it's humming.
+take
+  tobin: It's a hole. I'd only be making it bigger.
+use
+  tobin: I'm not putting my arm in that. I need it for the career.
+
+# bench
+look
+  tobin: 'For those who like to look down on things.' There's two worn places on it. One for a person and one for a lamp pole.
+  tobin: There's a blanket on it as well. Somebody's bed. They'll be out looking for breakfast.
+take
+  tobin: It's a bench. Even my family'd need a cart.
+use
+  tobin: I'll sit down when I've got a job to sit down from.
+
+# crates
+look
+  tobin: 'Property of the Office of Days. Surveying equipment. NOT A DRILL.'
+  tobin: And underneath, in different handwriting: 'It is a drill.'
+  tobin: Somebody's already put a tarp over it and moved in.
+take
+  refuse
+use
+  tobin: Nailed shut. I know four ways to open it, and I'm trying very hard to forget them.
+
+# gap
+look
+  tobin: 'Mind the abyss.' Below that it's cloud, then more cloud, then things nobody's come back up to describe.
+take
+  tobin: You can't steal a gap. Uncle Maddock looked into it.
+use
+  tobin: I'm minding it.
+
+# exit (exit)
+look
+  tobin: Back to Sump Street. You can smell the buns*.
+
+# isles
+look
+  tobin: Late Under-sun. The light goes under the world and comes up through the clouds, and for a quarter of an hour the undercity's the best view on the whole continent.
+  tobin: All those ships are going the same way. Round the headland, into the harbour. There's no other shelter for three hundred miles.
+talk
+  tobin: HELLO!
+  wait 900
+  tobin: They never write back.
+take
+  tobin: Bit big.
