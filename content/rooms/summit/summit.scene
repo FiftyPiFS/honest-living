@@ -1,0 +1,72 @@
+// Cold Halt: the same in every chapter, unless a chapter says otherwise
+
+# stove
+look
+  tobin: A stove, right out in the snow. The latch has gone, so somebody's wedged the door shut with a stick with a ball on the end.
+  tobin: That's not a stick. That's a gong beater.
+
+# ulla
+look
+  tobin: Ulla Brill. She cuts the ice. She's got a plait like a ship's rope, and there's frost on it, and I think the frost's scared of her.
+take
+  ulla: Little man. I carry blocks bigger than you to WARM UP.
+
+# trough
+look
+  tobin: An empty trough. It's got 'DOROTHY' carved on it, with a heart.
+use
+  tobin: It wants filling, not using.
+
+# gong
+look
+  tobin: 'DINNER.' A big brass gong. Somebody polishes it, up here, with nobody to see.
+take
+  tobin: It'd be the noisiest getaway in history.
+use
+  tobin: I knocked on it. It went 'tup'.
+  ulla: That is not a dinner noise! That is a noise for a very small biscuit!
+
+# shole
+look
+  tobin: A hole in the ice with black water in it. There's something down there. It's looking up at me with a lot of interest.
+take
+  tobin: Uncle Maddock sold a hole once. The man came back for a refund and fell in it.
+use
+  tobin: I'm not putting my hand in. I've had a crab.
+
+# scrate
+look
+  tobin: A crate, with a fishing line on a reel. 'COMMUNAL. PUT IT BACK.' And no rod. 'Rod burned, Brumaris. Sorry. It was very cold.'
+
+# dorothy
+look
+  tobin: It's an ox. A woolly one. It's about the size of our house, and it's better insulated.
+  tobin: She's lying across both rails, and she's fast asleep.
+talk
+  tobin: Excuse me. EXCUSE ME.
+  wait 700
+  tobin: She breathed on me. I'm warm now, but at what cost.
+take
+  tobin: Uncle Maddock stole a cow once. It took him home and kept him.
+use
+  tobin: I pushed. I may as well have pushed Solgram.
+
+# strain (exit)
+look
+  tobin: The Number Seven. She's ticking, the way hot things do when they stop.
+  tobin: I can see the end truck from here. There's two, four, six blocks stacked up, and one more on its own at the end. Seven.
+use
+  tobin: There's no point. We're not going anywhere till she does.
+
+# hutdoor
+look
+  tobin: 'Cold Halt. Altitude 9,411 feet. Population: enough.'
+use
+  ulla: Inside is four men and one blanket! You do not want to know who is winning!
+
+# iceface
+look
+  tobin: It goes up like a cathedral. They've cut steps in it, and there's little people all the way up with little saws, going 'zz, zz, zz'.
+  tobin: In the summer it's somebody's lemonade.
+take
+  tobin: They're ahead of me.

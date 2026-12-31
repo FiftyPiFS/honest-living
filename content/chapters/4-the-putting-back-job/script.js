@@ -15,8 +15,6 @@ const granHint = () => G.room === 'terraces' ? `g: That door's bolted from the i
 const madHint = () => G.room === 'terraces' ? (F().inspector ? `o: Point me at him, Tobe. I feel IMPORTANT.` : `o: I could talk my way past him. But look at me. I look like me. I'd need a hat.`) : G.room === 'hall' ? `o: I like it in here. Nobody's hit me.` : `o: That weight's eight hundredweight. I could hold it. Not if the wheel's pullin' the other way, though.`;
 const fenHint = () => G.room === 'terraces' ? `f: If anybody wants a hat, I've got a shop full. I'd not want to be seen carryin' one myself.` : G.room === 'hall' ? (F().served ? `f: I did a nice job of that number.` : `f: That number board. There's a little man inside with cards. Or there would be, if he'd not gone home. I could have that sayin' anything.`) : F().geared ? `f: She's jammed. Lovely view.` : `f: See the big gold wheel? Everythin' runs off that. One hatpin, right in the teeth.`;
 
- 
-
 const START4 = () => { START3(); G.f = { ...G.f, ch3: 1, badge: 1, climbed: 1, tram: 1, guard: 1, goosecorner: 1, dsing: 1, coat: 1, coatback: 1, spoonok: 1, form12: 1, put: 1, thimbled: 1, granin: 1, fenin: 1, metfen: 1, ladyhappy: 1, gotparrot: 1, parrotseen: 1, phrase: 1, freed: 1, boardseen: 1 }; G.inv = ['pole', 'order', 'key', 'badge']; for (const [k, d] of [['trambell', 1], ['coat', 1], ['spoon', 1], ['thimble', 1], ['parrot', 1], ['goose', 0]]) if (!G.led.some(l => l[0] === k)) G.led.push([k, d]); };
 async function chapterFour() {
   START4(); G.f.ch4 = 1; for (const c of ['gran', 'maddock', 'fen', 'evidence']) if (!has(c)) G.inv.push(c); await enter('terraces', 880, 890); drawInv(); await card('Chapter four', 'The Putting-Back Job');
@@ -407,4 +405,4 @@ C({ 'maddock+tophat': `-tophat !inspector #get
   o: I feel TALLER. I feel like I own a horse.` });
 }
 
-export { START4, chapterFour, doorTry, inHall, setup4 };
+export { START4, chapterFour, doorTry, setup4 };

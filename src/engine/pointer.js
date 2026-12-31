@@ -6,11 +6,10 @@ import { Cast, INK } from '../art/cast.js';
 import { calm, ctx, stage } from './dom.js';
 import { T, scaleAt } from './draw.js';
 import { started } from './game.js';
-import { at, goes } from './input.js';
+import { at, tapVerb } from './input.js';
 import { LIFE } from './life.js';
 import { sfx } from './sound.js';
 import { G, actor, busy, item, verb, view } from './state.js';
-import { ACT } from '../script/tables.js';
 
 const Hand = (() => {
   const SZ = 68, HOT = SZ / 2, FR = 8, GLOW = { look: '#ffd35e', talk: '#6fe3d0', go: '#a8e86a', take: '#ff9d5c', use: '#ff9d5c', '': '#ffd35e' }, COAT = '#d9a441', PAPER = '#f6e6c0';
@@ -47,7 +46,7 @@ const Hand = (() => {
   function want() { // [kind, lit, item]
     if (busy) return ['wait', false]; const [x, y, s] = at(mouse), who = (!s || !PEOPLE.has(s[0]) && s[4] * s[5] > 90000) && !item && LIFE.over(x, y);
     if (item) return ['', !!s, item]; if (verb) return [verb, !!(s || who)]; if (who) return ['talk', true]; if (!s) return ['', false];
-    const a = ACT[s[0]]; return [goes(a) ? 'go' : PEOPLE.has(s[0]) && a.talk ? 'talk' : s[0] === 'woolfloor' ? 'take' : 'look', true];
+    const v = tapVerb(s[0]); return [v === 'use' ? 'go' : v, true];
   }
   function aim() { const [k, hot, it] = want(), c = css(k, hot, it, hot && !calm ? Math.floor(T * 9) % FR : 0); if (c !== now) stage.style.cursor = now = c; }
   const move = e => { mouse = e?.pointerType === 'mouse' ? { clientX: e.clientX, clientY: e.clientY } : null; if (mouse && started) aim(); };

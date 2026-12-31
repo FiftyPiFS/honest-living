@@ -1,0 +1,215 @@
+// Cold Halt
+
+# stove
+look [propped]
+  tobin: The stove. There's a fish holding the door shut. It looks proud.
+take, use [propped]
+  tobin: If I take the fish away the door'll open.
+take, use
+  set beaterseen
+  tobin: If I just borrow that...
+  ulla: STOP! You pull that out, the door opens, the fire goes out, and then WE go out! You want the stick, you put something there instead!
+  ulla: Something stiff! And not wood! We burned all the wood!
+use fish [propped]
+  stop
+use fish
+  set propped
+  tobin: One very stiff fish, instead of one beater. In... and OUT.
+  lose fish
+  borrow beater
+  ulla: That is a FISH!
+  tobin: It's stiff, and it's not wood.
+  ulla: ...It is GOOD. Every hour we turn him, he will be dinner by Gratia!
+use pole
+  ulla: NO! You open that door for a light, the fire goes out, and then WE go out!
+  tobin: I'll leave it unlit. There's nothing up here that wants lighting anyway.
+
+# ulla
+talk, use [fed]
+  * Will you be all right up here?
+    ulla: We have a stove, a fish and an ox. In the capital they have not so much.
+  * Bye, Miss Brill. (end)
+    ulla: Go down! It is warmer! It is ALWAYS warmer!
+talk, use
+  set metulla
+  * What is that?
+    ulla: That is Dorothy! She pulls the big blocks!
+    tobin: Why's she on the railway line?
+    ulla: Because the train comes, and the rails get warm! It is the only warm thing for ninety miles, and she has found it! She is not stupid! She is only very large!
+  * How do you get her to move?
+    ulla: Nobody gets her to move! She moves for one thing. DINNER. You bang the gong, she comes to the trough!
+    tobin: So can you bang the gong?
+    ulla: With what? The beater is holding the stove shut!
+    set gongknow
+  * Could I borrow a saw, for the hay? [hayseen and not sawed]
+    ulla: My saw? Nobody has my saw. ...But I tell you what. I have a problem in numbers.
+    ulla: The Halt must write down the weight of the train, and my cousin who does numbers has gone home with a nose. Each truck has blocks. You go and look how many. There are three trucks the same. Each block is four hundredweight.
+    ulla: You tell me how many hundredweight, I lend you the saw.
+    set sum
+    * Eighty-four. (end)
+      set sawed
+      tobin: There's seven blocks on a truck. Three sevens is twenty-one. Four twenty-ones is eighty-four.
+      ulla: He did it on his FINGERS! And he has only the ten!
+      tobin: I keep a ledger, miss.
+      ulla: Take the saw! And you bring it BACK, because I know what I have lent, and I know how to find you. It is DOWN.
+      borrow icesaw
+    * Seventy-two. (end)
+      ulla: Hm. That is a train with somebody's blocks missing! Go and count them on the truck again!
+    * Ninety-six. (end)
+      ulla: Ha! If we had cut so many, I would be sitting down! Go and count them on the truck!
+    * I'll go and count. (end)
+      ulla: Good! It is a boy who CHECKS!
+  * Is it always this cold?
+    ulla: This? This is spring! In winter, you say a word, it falls on the floor! In Gratia we sweep them up and find out who was swearing!
+  * Bye, Miss Brill. (end)
+    ulla: Keep moving your toes! Count them! It should be always the same number!
+use fish
+  ulla: You eat it! You are like a small stick with a hat!
+use scarf
+  ulla: I have a scarf! I have a beard's worth of scarf!
+
+# hay
+look
+  set hayseen
+  [hayed]
+    tobin: There's a Tobin-sized bite out of it.
+  otherwise
+    tobin: A bale of hay. It's got wet, and then it's got cold, and now it's basically a building.
+take, use
+  set hayseen
+  [hayed]
+    tobin: She's had enough.
+  otherwise
+    tobin: I can't even get a straw out. It's frozen all the way through.
+use icesaw [hayed]
+  tobin: That's plenty.
+use icesaw
+  reach
+  run sawing
+  lower
+  set hayed
+  tobin: There! One armful. It's still got frost in it, but so has she.
+  gain hay
+
+# trough
+look [troughful]
+  tobin: Dinner's ready.
+use fish
+  tobin: I don't think she's a fish person.
+use hay
+  set troughful
+  lose hay
+  tobin: There. Dinner. I've put a bit on top so it looks nice.
+  tobin: Now somebody has to tell her.
+
+# gong
+use [has beater]
+  go ring-the-gong
+use fish
+  tobin: It went 'splat'. It's a very disappointing noise.
+use beater
+  go ring-the-gong
+
+# shole
+use line
+  tobin: I can't just drop it in. I need something to hold it out with. Something long.
+use pole
+  tobin: I could stir it. I don't think stirring helps.
+use rod [fished]
+  tobin: One's plenty. I don't want to be known down there.
+use rod
+  reach
+  wait 900
+  sound splash
+  wait 500
+  lower
+  set fished
+  tobin: Got one! It's... it was wriggling. It's stopped wriggling.
+  wait 500
+  tobin: It's frozen. In the AIR. It's as stiff as a poker, and it looks furious.
+  gain fish
+  lose rod
+  gain pole
+  tobin: And that's the line back on its reel, near enough.
+
+# scrate
+take, use [lined]
+  tobin: Got it.
+take, use
+  tobin: Miss? Can I borrow the line?
+  ulla: It is for whoever is hungry! You put it back, you put it back DRY!
+  set lined
+  borrow line
+
+# dorothy
+look [fed]
+  tobin: She's having her dinner. She's making a noise like a landslide being happy.
+talk [fed]
+  tobin: Good girl, Dorothy.
+use fish
+  tobin: She opened one eye, and she forgave me, and she shut it again.
+use beater
+  tobin: I'm not hitting her. I'd break the beater, and then I'd break the law, and then she'd break me.
+use icesaw
+  tobin: NO.
+use hay
+  tobin: She sniffed it in her sleep, and smiled. But she's not getting up for a snack. It's got to be DINNER. With the gong.
+use scarf
+  tobin: She IS a scarf.
+
+# strain
+use [fed]
+  enter train 420 880
+  run full-speed
+  sound chug
+  rime: You shifted DOROTHY? Drivers have grown OLD up there.
+  tobin: She only wanted her dinner.
+  rime: Don't we all, pet. Right. Downhill from here. Four hundred tons of ice, and gravity's got opinions. I'll just touch the brake, and...
+  wait 500
+  rime: Ah.
+  tobin: What's 'ah'?
+  rime: It's froze. It's froze solid, while we were sat there. That's not good. That's the opposite of good, with snow on.
+  set brakeseen
+
+# iceface
+use icesaw
+  tobin: They've got it covered.
+
+== ring-the-gong [fed]
+  tobin: She's still on the first course.
+
+== ring-the-gong
+  reach
+  wait 300
+  sound gong
+  lower
+  wait 900
+  run ox-stands
+  wait 800
+  [not troughful]
+    set gonged
+    tobin: She's getting up! She's... there's so MUCH of her!
+    wait 600
+    tobin: She's looked in the trough.
+    wait 900
+    tobin: She's looked at ME.
+    wait 700
+    run ox-lies-down
+    tobin: She's gone back to bed.
+    ulla: You ring DINNER, there must BE dinner! Otherwise it is just an insult with a bell!
+    stop
+  tobin: Dorothy! DINNER!
+  fade
+    set fed
+    run ox-lies-down
+  sound rumble
+  tobin: The whole ground's shaking. She's coming. She's coming. She's... oh, she's DAINTY.
+  ulla: The line is clear! In four hundred years nobody has ever cleared the line with MANNERS!
+  tobin: Here's your saw, Miss Brill. And the beater. And the line. I dried it.
+  return icesaw
+  return beater
+  settle line
+  ulla: He brings them BACK! All three! Hanneke! HANNEKE! Where did you FIND this one?
+  rime: At a WATERFALL!
+  tobin: Can the fish stay? I think it's happy there.
+  ulla: The fish has a job now! It is on the payroll!

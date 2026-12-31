@@ -1,8 +1,8 @@
 /* The Office of Days */
-import { inHall } from '../../chapters/4-the-putting-back-job/script.js';
 import { ctx } from '../../../src/engine/dom.js';
-import { F, view } from '../../../src/engine/state.js';
+import { F, chapter, view } from '../../../src/engine/state.js';
 
+const inHall = () => chapter() === 4;
 const room_hall = { name: 'The Office of Days', w: 2100, bg: 'hall.webp', mid: 'hall_mid.webp', fg: 'hall_fg.webp', y0: 825, y1: 1000, x0: 120, x1: 1960, tint: ['rgba(230,225,255,.12)', 'rgba(40,34,80,.34)'], rim: '#fff0d0', tune: 'end', glows: [[160, 470, 80], [1620, 470, 80]],
   first: `t: It's like being inside a wedding cake.
     f: Look at them chandeliers.
