@@ -6,7 +6,9 @@ src=open(ROOT+'/post.py').read().split("wh=sys.argv")[0]; exec(src)
 def lift(im,g): return np.power(np.clip(im,0,1),g)
 def rd(p): return cv2.imread(p,-1).astype(np.float32)/65535
 def ax(p,sh): a=rd(p)[...,:3]; return cv2.resize(a,(sh[1],sh[0]),interpolation=cv2.INTER_LINEAR) if a.shape[:2]!=sh[:2] else a
-def fg(name,im,m,k=.8): web(f'site/{name}.webp',np.dstack([np.clip(im*k,0,1),np.clip(m,0,1)]),88)
+def fg(name,im,m,k=.8):
+    if not (np.clip(m,0,1)*255+.5).astype(np.uint8).any(): return print(name,'has nothing in it, so it was not written')
+    web(f'site/{name}.webp',np.dstack([np.clip(im*k,0,1),np.clip(m,0,1)]),88)
 def go(wh):
     if 'market' in wh:   # post.py makes the main pictures
         im=rd('out/market.png')[...,:3]; d=ax('out/market_aux.png',im.shape)[...,2]*45; states('market',lambda z:fin(fog(fog(lift(z,.76),d,(.17,.27,.24),17,34,.46),d,(.27,.23,.18),9.5,17,.12),sat=1.02),im)

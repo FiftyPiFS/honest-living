@@ -134,6 +134,12 @@ test('it can be played with only a keyboard', async t => {
   assert.ok(await p.locator('#choices button').count(), 'she has something to say'); await p.keyboard.press('1'); await p.waitForFunction(() => !document.querySelectorAll('#choices button').length); assert.deepEqual(p.errors, []);
 });
 
+test('keeping a copy does not download anything twice', { timeout: 120000 }, async t => {
+  const s = await site(), p = await open(t, s.url + 'play.html?offline'); await p.waitForFunction(() => document.documentElement.dataset.offline === 'ready', null, { timeout: 60000 });
+  const twice = [...new Set(s.asked.filter((f, i) => s.asked.indexOf(f) !== i))].filter(f => !['play.html', 'sw.js', 'offline-files.js', 'art/icon-48.png'].includes(f)); // the page itself was asked for as play.html?offline, and the browser fetches the tab's icon whenever it likes
+  assert.deepEqual(twice, []); assert.deepEqual(p.errors, []);
+});
+
 test('the game plays with no connection', { timeout: 120000 }, async t => {
   const s = await site(), p = await open(t, s.url + 'play.html?offline'); await p.waitForFunction(() => document.documentElement.dataset.offline === 'ready', null, { timeout: 60000 }); s.down = true;
   await p.goto(s.url); assert.ok(await p.isVisible('#play')); await p.click('#play'); await ready(p); await p.click('#chapters [data-ch=five]', { force: true }).catch(() => p.evaluate(() => document.querySelector('#chapters [data-ch=five]').click()));

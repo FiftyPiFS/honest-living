@@ -95,7 +95,7 @@ Each scene also renders `out/<name>_aux.png` (12 samples, no denoise, raw colour
 
 | Layer | What it is | How it is cut |
 |---|---|---|
-| `_fg` | in front of the characters, slightly darkened | the foreground mark |
+| `_fg` | in front of the characters, slightly darkened. Only written if something is marked; the room then needs `fg` in its `room.js` | the foreground mark |
 | `_mid` | what far-off moving things pass behind | nearer than a set depth. In the rooms.py rooms, nearer than a set world Y (second value in the `NEW` table in post2.py) |
 | `_near` | the ledge in front of the view | falls: near mark. edge and harbour: distance |
 

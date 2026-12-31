@@ -57,7 +57,7 @@ function frame(ms) {
   if (room.bob) view.bob = calm ? 0 : Math.sin(T * .8) * 8; else view.bob = 0;
   if (room.shake && !calm) view.y += (Math.sin(T * 31) + Math.sin(T * 47)) * .9 * view.s * anim.speed;
   LIFE.step(dt);
-  if (room.sky) { draw(img[room.sky]); scroll += dt * anim.speed; room.drift.forEach((d, i) => { tile(img[d.im], d.y + view.bob * (i + 1) * .5, scroll * d.v); LIFE.layer(i); }); if (room.bob) whale(); if (room.shake) LIFE.express(); }
+  if (room.sky) { draw(img[room.sky]); scroll += dt * anim.speed; room.drift.forEach((d, i) => { tile(img[d.im], d.y + view.bob * (i + 1) * .5, scroll * d.v); LIFE.layer(i); }); if (room.bob) whale(dt); if (room.shake) LIFE.express(); }
   draw(img[room.bg]); props(room, true, dt);
   if (room.reel) { const q = room.reel, i = img[q.im[q.stop?.() ? 0 : Math.floor(T * q.fps) % q.im.length]]; if (i?.naturalWidth) ctx.drawImage(i, (q.x - view.x) * view.s, q.y * view.s - view.y, q.w * view.s, q.h * view.s); }
   if (room.mid) { LIFE.far(dt); room.under?.(); for (const n of room.npcs || []) if (n.back) person(n); draw(img[room.mid]); }
@@ -111,7 +111,7 @@ function props(room, back, dt) { for (const p of room.props || []) if (!!p.back 
 function piece(name, at, a = 1) { const im = img[name]; if (!at) return draw(im, a); if (!im?.naturalWidth || a <= 0) return; ctx.globalAlpha = a; ctx.drawImage(im, (at[0] - view.x) * view.s, at[1] * view.s - view.y, im.naturalWidth * view.s, im.naturalHeight * view.s); ctx.globalAlpha = 1; }
 let scroll = 0; const wh = { y: 1300 };
 function tile(im, y, off) { if (!im?.naturalWidth) return; const w = im.naturalWidth, s = view.s; let x = -(((off % w) + w) % w); for (; x < ROOMS[G.room].w; x += w) { if (x + w > view.x && x < view.x + view.w) ctx.drawImage(im, (x - view.x) * s, y * s - view.y, w * s + 1, im.naturalHeight * s); } }
-function whale() { const up = G.f.whale; wh.y += ((up ? 560 : 1300) - wh.y) * .018; if (wh.y > 1250) return; ctx.save(); ctx.translate((1075 - view.x) * view.s, (wh.y + view.bob) * view.s - view.y); ctx.scale(view.s, view.s); Cast.whale(ctx, { t: T, happy: G.f.scrubbed, blink: blinkOf(1.2) }); ctx.restore(); }
+function whale(dt) { const up = G.f.whale; wh.y += ((up ? 560 : 1300) - wh.y) * (1 - .982 ** (dt * 60)); /* the same speed on any screen */ if (wh.y > 1250) return; ctx.save(); ctx.translate((1075 - view.x) * view.s, (wh.y + view.bob) * view.s - view.y); ctx.scale(view.s, view.s); Cast.whale(ctx, { t: T, happy: G.f.scrubbed, blink: blinkOf(1.2) }); ctx.restore(); }
 function water(dt) {
   const im = img['water.webp'], q = anim.water; if (!im?.naturalWidth || q <= 0) return; const top = 282, H = (1080 - top) * Math.min(1, q * 1.5), s = view.s; ctx.save(); ctx.beginPath(); ctx.moveTo((830 - view.x) * s, (top + 26) * s - view.y); ctx.quadraticCurveTo((1090 - view.x) * s, (top - 26) * s - view.y, (1350 - view.x) * s, (top + 26) * s - view.y); ctx.lineTo((1350 - view.x) * s, (top + H) * s - view.y); ctx.lineTo((830 - view.x) * s, (top + H) * s - view.y); ctx.clip();
   for (const [v, a, w, x] of [[520, .95, 520, 832], [760, .7, 470, 858]]) { ctx.globalAlpha = a * Math.min(1, q * 2); let y = top - im.naturalHeight + (T * v) % im.naturalHeight; for (; y < 1080; y += im.naturalHeight) ctx.drawImage(im, (x - view.x) * s, y * s - view.y, w * s, im.naturalHeight * s + 1); } ctx.restore();
