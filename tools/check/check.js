@@ -15,6 +15,7 @@ state.setBusy(true); // so that nothing tries to save
 const broken = [];
 async function read(file, as = parse) { try { return { file, scene: as(await text(file)) }; } catch (e) { broken.push(e.code === 'ENOENT' ? `${file}: missing` : `${file}:${e.line || '?'}: ${e.message}`); return { file, scene: as('') }; } }
 const rooms = {}; for (const r in ROOMS) rooms[r] = { spots: ROOMS[r].spots.map(s => s[0]), ...await read(`content/rooms/${r}/${r}.scene`) };
+for (const r in ROOMS) for (const s of ROOMS[r].signs || []) if (!rooms[r].spots.includes(s.to)) broken.push(`content/rooms/${r}/room.js: the "${[].concat(s.text).join(' ')}" sign is for "${s.to}", which isn't a hotspot here`);
 const chapters = []; for (const c of CHAPTERS) {
   const dir = `content/chapters/${c.folder}/`, scenes = {}, listed = [...c.scenes, 'todo'];
   for (const f of await readdir(new URL(dir, root))) if (f.endsWith('.scene') && !listed.includes(f.slice(0, -6))) broken.push(`${dir}${f}: not listed in chapter.js, so the game won't load it`);

@@ -1,4 +1,5 @@
 /* Drawing: the camera, the layers of each room, and the people in it. Scene pixels are the 1080-high renders. */
+import { drawSigns } from '../art/signs.js';
 import { ROOMS } from '../../content/rooms/index.js';
 import { LK } from '../art/cast-family.js';
 import { Cast } from '../art/cast.js';
@@ -61,6 +62,7 @@ function frame(ms) {
   room.after?.();
   if (G.room === 'market') {
     for (const [x, y, r] of room.glows) glow(x, y, r, 'rgba(255,150,60,.55)', .28 + .1 * Math.sin(T * 9 + x) * Math.sin(T * 5.3 + y));
+    drawSigns(room);
     const st = G.f.lit ? 1 : 0;
     sprite(Cast.quibb, pose('quibb', 1.3, { look: lookAt(752, 500) }), 752, 596, .80, { clip: [664, 446, 178, 152], shadow: false, rim: -1 });
     sprite(Cast.tull, pose('tull', 2.2, { look: lookAt(1925, 550), skim: G.f.tull }), 1912, 612, .84, { clip: [1780, 400, 260, 214], shadow: false });
@@ -68,10 +70,11 @@ function frame(ms) {
     sprite(Cast.pel, pose('pel', 1.9, { look: lookAt(1012, 540) }), 1012, 806, .84, { sh: 96, base: 30 });
     // fryer steam
     for (let i = 0; i < 6; i++) { const q = (T * .33 + i / 6) % 1; ctx.globalAlpha = .13 * Math.sin(q * Math.PI); ctx.fillStyle = '#ffe9d0'; ctx.beginPath(); ctx.arc((2037 + Math.sin(q * 5 + i) * 18 - view.x) * view.s, (560 - q * 170) * view.s - view.y, (14 + q * 44) * view.s, 0, 7); ctx.fill(); } ctx.globalAlpha = 1;
-  } else if (G.room === 'edge') { calm ? airship() : LIFE.far(dt); draw(img[room.near[0]]); draw(img[room.near[1]], litA); if (litA) { glow(1310, 325, 330, 'rgba(255,190,90,.6)', litA * (.5 + .05 * Math.sin(T * 11))); } }
+  } else if (G.room === 'edge') { calm ? airship() : LIFE.far(dt); draw(img[room.near[0]]); draw(img[room.near[1]], litA); drawSigns(room); if (litA) { glow(1310, 325, 330, 'rgba(255,190,90,.6)', litA * (.5 + .05 * Math.sin(T * 11))); } }
   else if (room.npcs) {
     if (G.room === 'falls') { LIFE.far(dt); if (G.f.wet) water(dt); }
     LIFE.near(); if (room.over) draw(img[room.over]);
+    drawSigns(room);
     for (const [x, y, r, col] of room.glows) glow(x, y, r, col || 'rgba(255,160,70,.5)', .3 + .08 * Math.sin(T * 8 + x) * Math.sin(T * 4.7 + y));
     if (G.room === 'falls') signalLamp();
     for (const n of room.npcs) if (!n.back) person(n);

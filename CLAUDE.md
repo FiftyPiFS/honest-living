@@ -28,6 +28,7 @@ A five-chapter point-and-click adventure game in plain JavaScript, drawn on one 
 These are JavaScript modules. Another module can read an exported `let` such as `G` or `busy` but not assign it; use the setter beside it (`setG`, `setBusy`).
 
 - `ROOMS[id]`: art, walk limits, `npcs`, `spots`. A spot is `[id, label, x, y, w, h, [walkX, walkY], when?]`. The first match under the pointer wins.
+- **Every way out needs something in the picture that shows it's there**: a door, a ladder, a gangplank or a sign. If the art has nothing, add to the room's `signs` (see `src/art/signs.js`). A way out can be hidden only if the player can do something to find it.
 - `content/items.js` and `Cast.Items`: every item needs a name, description and icon. Anything borrowed or owed needs an `owed` entry.
 - `G`: the saved state. `G.f` flags, `G.inv` inventory, `G.led` ledger as `[id, returned]`. Put lasting state here.
 - `anim`: temporary animation state. `begin()` must reset anything added to it.

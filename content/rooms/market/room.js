@@ -11,6 +11,7 @@ const room_market = {
     { who: 'holm', x: 1240, y: 838, s: .84, h: 370, when: () => F().ending, pose: () => ({ nopen: 1 }) },
     { who: 'maddock', x: 700, y: 846, s: .9, h: 350, when: () => F().ending, pose: () => ({ coat: 1 }) }
   ],
+  signs: [{ to: 'city', at: [1278, 140], w: 300, text: 'SECOND CISTERN', small: '(mind the goose)' }],
   spots: [
     ['cuthbert', 'Small Cuthbert', 1420, 480, 165, 370, [1360, 880], () => F().ch3 && !F().guard && !F().ch5],
     ['mgoose', 'the Admiral', 1430, 720, 150, 130, [1360, 880], () => F().goosecorner && !F().ch5],

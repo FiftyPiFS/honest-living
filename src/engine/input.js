@@ -1,4 +1,5 @@
 /* Verbs, tapping and pointing. What each tap leads to is in the .scene files. */
+import { signAt } from '../art/signs.js';
 import { NAMES } from '../../content/items.js';
 import { PEOPLE } from '../../content/people.js';
 import { REFUSALS } from '../../content/refusals.js';
@@ -18,7 +19,7 @@ import { combine, itemRule, spotRule, tapKind } from '../script/run.js';
 const V = { look: 'Look at', talk: 'Talk to', take: 'Pick up', use: 'Use' };
 function line(n = '') { $('#line').textContent = item ? `Use ${NAMES[item]} with ${n || '...'}` : verb ? `${V[verb]} ${n || '...'}` : n || 'Tap something. Tap the floor to walk.'; document.querySelectorAll('#verbs button').forEach(b => b.classList.toggle('on', b.dataset.v === verb)); }
 const spots = () => ROOMS[G.room].spots.filter(s => (!s[7] || s[7]()) && !(/sleeper|heap/.test(s[0]) && G.f.wet) && !(s[0] === 'whale' && !G.f.whale) && !(s[0] === 'woolfloor' && !G.f.woolfloor) && !(s[0] === 'cat' && G.f.skim && G.f.crab));
-const at = e => { const r = cv.getBoundingClientRect(), d = cv.width / r.width, x = (e.clientX - r.left) * d / view.s + view.x, y = ((e.clientY - r.top) * d + view.y) / view.s; return [x, y, spots().find(([, , a, b, w, h]) => x >= a && x <= a + w && y >= b && y <= b + h)]; };
+const at = e => { const r = cv.getBoundingClientRect(), d = cv.width / r.width, x = (e.clientX - r.left) * d / view.s + view.x, y = ((e.clientY - r.top) * d + view.y) / view.s; const to = signAt(ROOMS[G.room], x, y); return [x, y, spots().find(([id, , a, b, w, h]) => to ? id === to : x >= a && x <= a + w && y >= b && y <= b + h)]; };
 // what a plain tap does: exits and switches are used, loose things are picked up, people are talked to
 const tapVerb = id => ({ exit: 'use', switch: 'use', loose: 'take' })[tapKind(id)] || (PEOPLE.has(id) ? 'talk' : 'look');
 const tapLabel = id => ({ use: 'Go to', talk: 'Talk to', take: 'Look at', look: 'Look at' })[tapVerb(id)];
