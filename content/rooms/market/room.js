@@ -2,8 +2,8 @@
 import { Cast, INK } from '../../../src/art/cast.js';
 import { X, Y, crowdsFar, lane, pick, puff, rnd, small, windows } from '../../../src/engine/distance.js';
 import { ctx } from '../../../src/engine/dom.js';
-import { T, glow } from '../../../src/engine/draw.js';
-import { F, view } from '../../../src/engine/state.js';
+import { T, glow, lookAt, pose, sprite } from '../../../src/engine/draw.js';
+import { F, G, view } from '../../../src/engine/state.js';
 
 const boat = { L: { ...Cast.look('oldboy', 1), prop: null }, s: 0.28, v: 0, dir: 1, x: 0, haze: 'rgba(44,88,92,.3)' };
 
@@ -82,6 +82,54 @@ function fill(add) {
   }));
 }
 
+// the street lamps burn a little redder than most
+const LAMPS = [
+  [531, 420, 90],
+  [1177, 320, 60],
+  [1332, 456, 60],
+  [1673, 320, 80],
+  [1776, 460, 100],
+  [2058, 690, 120],
+];
+function behind() {
+  for (const [x, y, r] of LAMPS)
+    glow(x, y, r, 'rgba(255,150,60,.55)', 0.28 + 0.1 * Math.sin(T * 9 + x) * Math.sin(T * 5.3 + y));
+}
+// the stallholders, and Evidence on her ledge
+function middle() {
+  sprite(Cast.quibb, pose('quibb', 1.3, { look: lookAt(752, 500) }), 752, 596, 0.8, {
+    clip: [664, 446, 178, 152],
+    shadow: false,
+    rim: -1,
+  });
+  sprite(Cast.tull, pose('tull', 2.2, { look: lookAt(1925, 550), skim: G.f.tull }), 1912, 612, 0.84, {
+    clip: [1780, 400, 260, 214],
+    shadow: false,
+  });
+  if (!(G.f.skim && G.f.crab))
+    sprite(Cast.cat, pose('', 0.7, { has: G.f.skim ? 'wool' : 'skimmer', walk: 0 }), 1412, 367, 0.72, {
+      shadow: false,
+      base: 90,
+    });
+  sprite(Cast.pel, pose('pel', 1.9, { look: lookAt(1012, 540) }), 1012, 806, 0.84, { sh: 96, base: 30 });
+  // fryer steam
+  for (let i = 0; i < 6; i++) {
+    const q = (T * 0.33 + i / 6) % 1;
+    ctx.globalAlpha = 0.13 * Math.sin(q * Math.PI);
+    ctx.fillStyle = '#ffe9d0';
+    ctx.beginPath();
+    ctx.arc(
+      (2037 + Math.sin(q * 5 + i) * 18 - view.x) * view.s,
+      (560 - q * 170) * view.s - view.y,
+      (14 + q * 44) * view.s,
+      0,
+      7,
+    );
+    ctx.fill();
+  }
+  ctx.globalAlpha = 1;
+}
+
 const room_market = {
   name: 'Sump Street',
   w: 2400,
@@ -94,14 +142,7 @@ const room_market = {
   x1: 2190,
   tint: ['rgba(255,196,130,.10)', 'rgba(38,20,66,.38)'],
   rim: '#ffcf8a',
-  glows: [
-    [531, 420, 90],
-    [1177, 320, 60],
-    [1332, 456, 60],
-    [1673, 320, 80],
-    [1776, 460, 100],
-    [2058, 690, 120],
-  ],
+  glows: [],
   npcs: [
     {
       who: 'cuthbert',
@@ -171,6 +212,8 @@ const room_market = {
   },
   far,
   fill,
+  behind,
+  middle,
 };
 
 export { room_market };
