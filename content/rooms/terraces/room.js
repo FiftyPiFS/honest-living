@@ -2,8 +2,7 @@
 import { Cast, INK } from '../../../src/art/cast.js';
 import { HULL, X, Y, flock, lane, puff, skiff } from '../../../src/engine/distance.js';
 import { ctx } from '../../../src/engine/dom.js';
-import { T } from '../../../src/engine/draw.js';
-import { F, G, view } from '../../../src/engine/state.js';
+import { F, G, T, view } from '../../../src/engine/state.js';
 
 const tramcar = (x, y, s, col = '#3f6a52') => {
   ctx.save();

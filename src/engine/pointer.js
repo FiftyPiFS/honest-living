@@ -3,13 +3,13 @@
 import { PEOPLE } from '../../content/people.js';
 import { ROOMS } from '../../content/rooms/index.js';
 import { Cast, INK } from '../art/cast.js';
+import { tapKind } from '../script/book.js';
 import { calm, ctx, stage } from './dom.js';
-import { T, scaleAt } from './draw.js';
-import { started } from './game.js';
-import { at, tapKind, tapVerb } from './input.js';
+import { at, tapVerb } from './hotspots.js';
 import { LIFE } from './life.js';
+import { scaleAt } from './paint.js';
 import { sfx } from './sound.js';
-import { G, actor, busy, item, verb, view } from './state.js';
+import { G, T, actor, busy, item, started, verb, view } from './state.js';
 
 const Hand = (() => {
   const SZ = 68,

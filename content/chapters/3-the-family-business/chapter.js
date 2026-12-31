@@ -1,7 +1,7 @@
 /* Chapter three: The Family Business. */
+import { G, anim, ledger } from '../../../src/engine/state.js';
 import { chapter as before } from '../2-the-long-way-up/chapter.js';
 import { checks, pieces } from './setpieces.js';
-import { G, anim, ledger } from '../../../src/engine/state.js';
 
 const chapter = {
   number: 3,

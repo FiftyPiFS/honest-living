@@ -2,8 +2,8 @@
 import { Cast, INK } from '../../../src/art/cast.js';
 import { X, Y, crowdsFar, lane, pick, puff, rnd, small, windows } from '../../../src/engine/distance.js';
 import { ctx } from '../../../src/engine/dom.js';
-import { T, glow, lookAt, pose, sprite } from '../../../src/engine/draw.js';
-import { F, G, view } from '../../../src/engine/state.js';
+import { glow, lookAt, pose, sprite } from '../../../src/engine/paint.js';
+import { F, G, T, view } from '../../../src/engine/state.js';
 
 const boat = { L: { ...Cast.look('oldboy', 1), prop: null }, s: 0.28, v: 0, dir: 1, x: 0, haze: 'rgba(44,88,92,.3)' };
 

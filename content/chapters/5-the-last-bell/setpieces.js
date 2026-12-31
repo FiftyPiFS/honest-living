@@ -1,11 +1,12 @@
 /* The parts of chapter five that move things about. The scenes call these with "run NAME", and ask the checks with "is NAME". */
+import { overlay } from '../../../src/engine/covers.js';
+import { toTitle } from '../../../src/engine/menu.js';
+import { move } from '../../../src/engine/move.js';
+import { sfx } from '../../../src/engine/sound.js';
+import { say } from '../../../src/engine/speech.js';
+import { G, actor, anim, crab, has, tween } from '../../../src/engine/state.js';
 import { LEDGER } from '../../items.js';
 import { holmDown, holmUp } from '../../rooms/belfry/room.js';
-import { toTitle } from '../../../src/engine/game.js';
-import { move, tween } from '../../../src/engine/move.js';
-import { sfx } from '../../../src/engine/sound.js';
-import { overlay, say } from '../../../src/engine/speech.js';
-import { G, actor, anim, crab, has, wait } from '../../../src/engine/state.js';
 
 const HAUL = ['hands', 'trumpet', 'tiara', 'jailkeys', 'asterisk']; // what the family "picked up"
 const outstanding = () => G.led.filter(l => !l[1] && LEDGER[l[0]] && l[0] !== 'goose'); // the goose gives herself back, at the end

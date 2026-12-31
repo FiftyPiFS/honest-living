@@ -4,8 +4,8 @@ import { ROOMS } from '../../content/rooms/index.js';
 import { Cast } from '../art/cast.js';
 import { X, Y, rnd, seen } from './distance.js';
 import { calm, ctx } from './dom.js';
-import { T, sprite } from './draw.js';
-import { G, actor, view } from './state.js';
+import { sprite } from './paint.js';
+import { G, T, actor, view } from './state.js';
 
 const rats = [
   { x: 400, dir: 1, rest: 1 },

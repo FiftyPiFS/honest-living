@@ -1,8 +1,8 @@
 /* Chapter five: The Last Bell. */
-import { chapter as before } from '../4-the-putting-back-job/chapter.js';
-import { checks, pieces } from './setpieces.js';
 import { paid } from '../../../src/engine/bag.js';
 import { G, anim, ledger } from '../../../src/engine/state.js';
+import { chapter as before } from '../4-the-putting-back-job/chapter.js';
+import { checks, pieces } from './setpieces.js';
 
 const chapter = {
   number: 5,

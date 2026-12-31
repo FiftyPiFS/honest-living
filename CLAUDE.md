@@ -20,8 +20,8 @@ A five-chapter point-and-click adventure game in plain JavaScript, drawn on one 
 | `content/items.js`, `content/people.js` | Every item with its description and ledger entry; every speaker with their colour and voice |
 | `content/passers-by.js` | Everybody else in the city: who is out in each room, and what they say |
 | `content/refusals.js` | What Tobin says when nothing is written |
-| `src/engine/` | `state` (the save), `draw`, `move`, `speech`, `bag`, `input`, `sound`, `life` (passers-by), `distance` (tools for drawing what's far away), `squalor` (rats, flies and drips), `pointer`, `game` (start-up, saves) |
-| `src/script/` | `scene.js` reads scene files, `run.js` acts them out |
+| `src/engine/` | `state` (the save, and everything the parts share, such as the clock `T`), `paint` (tools for drawing anything), `draw` (each frame), `move`, `speech`, `covers` (notices, chapter cards, the travel map), `bag`, `hotspots` (what is under the pointer), `input`, `sound`, `life` (passers-by), `distance` (tools for drawing what's far away), `squalor` (rats, flies and drips), `pointer`, `game` (start-up, saves) |
+| `src/script/` | `scene.js` reads scene files, `load.js` fetches them, `book.js` picks the rule that fits, `run.js` acts it out |
 | `src/art/` | Character and item drawings |
 | `index.html`, `styles/landing.css`, `src/landing.js` | The front page |
 | `play.html`, `styles/game.css`, `src/engine/menu.js`, `src/engine/settings.js` | The game's page, its menus, and what the player can set |
@@ -34,6 +34,8 @@ A five-chapter point-and-click adventure game in plain JavaScript, drawn on one 
 **`docs/scenes.md` explains the `.scene` format. Read it before editing one.**
 
 These are JavaScript modules. Another module can read an exported `let` such as `G` or `busy` but not assign it; use the setter beside it (`setG`, `setBusy`).
+
+**Files must not import each other in a circle.** The check fails if they do. Shared values go in `state.js`, and drawing tools in `paint.js`. Rooms use those, and never `draw`, `move` or `input`, which import the rooms. If a low part needs something from a high one, the high one hands it over, as `life.js` fills in `passer` for `speech.js`.
 
 - `ROOMS[id]`: art, walk limits, `npcs`, `spots`. A spot is `[id, label, x, y, w, h, [walkX, walkY], when?]`. The first match under the pointer wins.
 - **Every way out needs something in the picture that shows it's there**: a door, a ladder, a gangplank or a sign. If the art has nothing, build a sign into the background (see "Adding a sign" in `tools/backgrounds/README.md`), made the way whoever put it up there would have made it. If it falls outside the hotspot, list where it is in the room's `signs` as `[hotspot, x, y, w, h, when?]`, so tapping it works. A way out can be hidden only if the player can do something to find it.
@@ -71,6 +73,7 @@ Everything the game needs must be in `art/`, `content/`, `fonts/`, `src/` or `st
 
 ## Checking a change
 
+- `node --test tools/check/*.test.js` tries the checker and the choosing of rules without a browser, in a moment.
 - Run `npm test`. If you add or move a puzzle, update `tools/playthrough/route.js`.
 - Play the affected chapter using chapter select, and try items in the wrong order as well as the right one.
 - For wider changes, play from a new game to the credits. The final card should show the same number borrowed and returned.

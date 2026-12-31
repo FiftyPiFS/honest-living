@@ -7,6 +7,6 @@ import './art/cast-family.js';
 import { CHAPTERS } from '../content/chapters/index.js';
 import { ROOMS } from '../content/rooms/index.js';
 import { boot } from './engine/game.js';
-import { loadScenes } from './script/run.js';
+import { loadScenes } from './script/load.js';
 
 boot(loadScenes(CHAPTERS, Object.keys(ROOMS)));

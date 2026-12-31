@@ -2,8 +2,8 @@
 import { Cast, INK } from '../../../src/art/cast.js';
 import { X, Y, flock, lane, seen, skiff } from '../../../src/engine/distance.js';
 import { ctx } from '../../../src/engine/dom.js';
-import { T, blinkOf, glow } from '../../../src/engine/draw.js';
-import { G, actor, view } from '../../../src/engine/state.js';
+import { blinkOf, glow } from '../../../src/engine/paint.js';
+import { G, T, actor, view } from '../../../src/engine/state.js';
 
 // the coast we have just left: it does not end
 function coast(y0, a, col, lit) {

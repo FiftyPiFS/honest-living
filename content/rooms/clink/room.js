@@ -1,6 +1,5 @@
 /* The Clink */
-import { T } from '../../../src/engine/draw.js';
-import { F } from '../../../src/engine/state.js';
+import { F, T } from '../../../src/engine/state.js';
 
 const room_clink = {
   name: 'The Clink',

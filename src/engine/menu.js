@@ -1,12 +1,11 @@
 /* The title screen's menus, the one behind the Menu button, and what the settings do. */
+import { goOffline, installer, newVersion } from '../offline.js';
+import { overlay } from './covers.js';
 import { $, setCalm } from './dom.js';
 import { showLabels } from './draw.js';
-import { started } from './game.js';
-import { levels } from './sound.js';
 import { change, settings } from './settings.js';
-import { overlay, skip } from './speech.js';
-import { setPaused } from './state.js';
-import { goOffline, installer, newVersion } from '../offline.js';
+import { levels } from './sound.js';
+import { setPaused, setStarted, skip, started } from './state.js';
 
 const root = document.documentElement;
 const APPLY = { sound: levels, music: levels, effects: levels, calm: setCalm, size: v => (root.dataset.size = v) };
@@ -93,4 +92,12 @@ const title = () =>
     b.onclick = update;
   });
 
-export { startMenus, title };
+function toTitle() {
+  setStarted(false);
+  $('#hud').hidden = true;
+  $('#title').hidden = false;
+  $('#cont').hidden = true;
+  title();
+}
+
+export { startMenus, title, toTitle };

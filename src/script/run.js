@@ -1,39 +1,12 @@
-/* Acts out what scene.js has read. For a tap it looks, in this order, at: this chapter's file for this room, this chapter's shared.scene,
-   and the room's own file. The first rule that fits wins. Nothing comes from another chapter. */
-import { insist } from '../engine/loading.js';
-import { ROOMS } from '../../content/rooms/index.js';
+/* Acts out the rules that book.js finds. */
+import { REFUSALS } from '../../content/refusals.js';
 import { drawInv, give, owe, paid, take } from '../engine/bag.js';
-import { T } from '../engine/draw.js';
-import { refuse } from '../engine/input.js';
-import { $fade, enter, stroll, walk } from '../engine/move.js';
-import { music, sfx } from '../engine/sound.js';
-import { card, choose, say, voyage } from '../engine/speech.js';
-import { G, actor, chapter, has, view, wait } from '../engine/state.js';
-import { parse, parseTodo } from './scene.js';
-
-const book = { chapters: {}, rooms: {} }; // chapters[n] = { rooms, shared, todo, card, start }
-const CHECKS = {},
-  PIECES = {}; // JavaScript that scenes can call on with "is NAME" and "run NAME"
-
-const here = () => {
-  const c = book.chapters[chapter()];
-  return [c?.rooms[G.room], c?.shared, book.rooms[G.room]].filter(Boolean);
-};
-const owes = i => G.led.some(l => l[0] === i && !l[1]);
-function test(c) {
-  if (!c) return true;
-  if (c.any) return c.any.some(test);
-  if (c.all) return c.all.every(test);
-  if (c.not) return !test(c.not);
-  if (c.flag) return !!G.f[c.flag];
-  if (c.has) return has(c.has);
-  if (c.owes) return owes(c.owes);
-  if (c.at) return G.room === c.at;
-  if (c.chapter) return chapter() === +c.chapter;
-  if (c.first) return !G.f['v_' + G.room];
-  return !!CHECKS[c.is]();
-}
-const fits = rules => rules?.find(r => test(r.when));
+import { card, voyage } from '../engine/covers.js';
+import { $fade, enter, music, stroll, walk } from '../engine/move.js';
+import { sfx } from '../engine/sound.js';
+import { choose, say } from '../engine/speech.js';
+import { G, T, actor, chapter, view, wait } from '../engine/state.js';
+import { PIECES, book, fits, here, test } from './book.js';
 
 const SIDE = { left: -1, right: 1 },
   MOOD = { happy: 1, plain: 0, sad: -1 };
@@ -81,7 +54,10 @@ const DO = {
   wait: async ms => wait(+ms),
   sound: async s => sfx(s),
   music: async t => music(t),
-  enter: async (room, x, y, side = 'right') => enter(room, +x, +y, SIDE[side]),
+  enter: async (room, x, y, side = 'right') => {
+    await enter(room, +x, +y, SIDE[side]);
+    await arrive();
+  },
   voyage: async route => voyage(route),
   card: async () => card(...book.chapters[chapter()].card),
   begin: n => beginChapter(+n),
@@ -114,6 +90,12 @@ const DO = {
   run: async (name, n) => PIECES[name](n),
 };
 
+// Tobin says why not
+let refused = 0;
+const refuse = why => {
+  const l = REFUSALS[why];
+  return say('tobin', l[(why === 'take' ? refused++ : Math.floor(T)) % l.length]);
+};
 // resolves to 'stop' or 'end' if it met one; 'end' also closes the conversation it is part of
 async function play(steps) {
   for (const s of steps) {
@@ -145,36 +127,8 @@ async function part(name) {
   throw Error(`no part called ${name}`);
 }
 
-const found = r => r && (() => play(r.body));
-function rule(from, id, verb, item) {
-  for (const s of here()) {
-    const r = s[from][id]?.rules.find(r => r.on.some(o => o.verb === verb && o.item === item) && test(r.when));
-    if (r) return found(r);
-  }
-}
-const spotRule = (id, verb, item) => rule('spots', id, verb, item),
-  itemRule = (id, verb) => rule('items', id, verb);
-const combine = pair => {
-  for (const s of here()) {
-    const r = fits(s.combos[pair]);
-    if (r) return found(r);
-  }
-};
-// is there anything here for this verb, besides being turned down?
-const written = (id, verb) => {
-  for (const s of here()) {
-    const r = s.spots[id]?.rules.find(r => r.on.some(o => o.verb === verb && !o.item) && test(r.when));
-    if (r) return r.body.some(b => b.do !== 'stop' && b.do !== 'refuse');
-  }
-  return false;
-};
-// what a plain tap does, if the scene says: exit and switch use the thing, loose picks it up, person talks to it
-const tapKind = id => {
-  for (const s of here()) {
-    const t = s.spots[id]?.tap;
-    if (t) return test(t.when) ? t.kind : null;
-  }
-};
+// a rule, as something to do
+const doing = r => r && (() => play(r.body));
 async function arrive() {
   const c = book.chapters[chapter()],
     rules = [book.rooms[G.room], c?.rooms[G.room], c?.shared].map(s => fits(s?.enter)); // all chosen before "first time" stops being true
@@ -188,40 +142,5 @@ async function beginChapter(n) {
   drawInv();
   await part('begin');
 }
-const todoNow = () => book.chapters[chapter()].todo.filter(t => test(t.when));
 
-const read = async (path, as = parse) => {
-  const text = await insist(async () => {
-    const r = await fetch(path);
-    if (!r.ok) throw Error(`${path}: ${r.status}`);
-    return r.text();
-  });
-  try {
-    return as(text);
-  } catch (e) {
-    throw Error(`${path}:${e.line || ''} ${e.message}`);
-  }
-};
-async function loadScenes(chapters, rooms) {
-  await Promise.all([
-    ...rooms.map(async r => {
-      Object.assign(PIECES, ROOMS[r].pieces);
-      book.rooms[r] = await read(`content/rooms/${r}/${r}.scene`);
-    }),
-    ...chapters.map(async c => {
-      const b = (book.chapters[c.number] = { rooms: {}, card: c.card, start: c.start?.bind(c) });
-      Object.assign(PIECES, c.pieces);
-      Object.assign(CHECKS, c.checks);
-      await Promise.all([
-        read(`content/chapters/${c.folder}/todo.scene`, parseTodo).then(t => (b.todo = t)),
-        ...c.scenes.map(async s => {
-          const scene = await read(`content/chapters/${c.folder}/${s}.scene`);
-          if (s === 'shared') b.shared = scene;
-          else b.rooms[s] = scene;
-        }),
-      ]);
-    }),
-  ]);
-}
-
-export { arrive, beginChapter, combine, itemRule, loadScenes, spotRule, tapKind, todoNow, written };
+export { beginChapter, doing, refuse };

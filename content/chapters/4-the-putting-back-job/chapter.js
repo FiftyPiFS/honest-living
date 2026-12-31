@@ -1,7 +1,7 @@
 /* Chapter four: The Putting-Back Job. */
+import { G, ledger } from '../../../src/engine/state.js';
 import { chapter as before } from '../3-the-family-business/chapter.js';
 import { checks, pieces } from './setpieces.js';
-import { G, ledger } from '../../../src/engine/state.js';
 
 const chapter = {
   number: 4,

@@ -1,17 +1,16 @@
 /* Passers-by, sharing the pavement with Tobin: coming and going, what they say, and what happens when they're tapped.
    Who they are and their words are in content/passers-by.js. What is far away is drawn by each room, with distance.js. */
-import { talkers } from '../../content/people.js';
 import { BARKS, CHAT, CROWD, LOOKS, SCENES } from '../../content/passers-by.js';
+import { talkers } from '../../content/people.js';
 import { ROOMS } from '../../content/rooms/index.js';
 import { Cast, STRIDE } from '../art/cast.js';
 import { X, Y, distant, drop, forget, label, pick, rnd, seen } from './distance.js';
 import { calm, ctx } from './dom.js';
-import { T, litA, scaleAt, sprite } from './draw.js';
-import { started } from './game.js';
+import { scaleAt, sprite } from './paint.js';
 import { ac, master, sfx, sound, tone } from './sound.js';
-import { headOf, say, speaking } from './speech.js';
+import { headOf, passer, say } from './speech.js';
 import { squalor } from './squalor.js';
-import { G, actor, anim, busy, verb, view, wait } from './state.js';
+import { G, T, actor, anim, busy, litA, speaking, started, verb, view, wait } from './state.js';
 
 let folk = [],
   room = '',
@@ -629,8 +628,10 @@ const LIFE = {
   words,
   over,
   meet,
-  head: () => (chat ? [chat.x, headY(chat)] : [actor.x, 480]),
-  voice: () => chat?.voice || 200,
 };
+Object.assign(passer, {
+  head: () => (chat ? [chat.x, headY(chat)] : [actor.x, 480]),
+  pitch: () => chat?.voice || 200,
+});
 
 export { LIFE };

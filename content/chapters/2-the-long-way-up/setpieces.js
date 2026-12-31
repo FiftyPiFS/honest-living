@@ -1,9 +1,10 @@
 /* The parts of chapter two that move things about. The scenes call these with "run NAME". */
-import { DIAL, RIGHT, dset } from '../../rooms/dome/room.js';
-import { move, tween } from '../../../src/engine/move.js';
+import { overlay } from '../../../src/engine/covers.js';
+import { move } from '../../../src/engine/move.js';
 import { sfx } from '../../../src/engine/sound.js';
-import { overlay, say } from '../../../src/engine/speech.js';
-import { G, actor, anim, wait } from '../../../src/engine/state.js';
+import { say } from '../../../src/engine/speech.js';
+import { G, actor, anim, tween, wait } from '../../../src/engine/state.js';
+import { DIAL, RIGHT, dset } from '../../rooms/dome/room.js';
 
 const pieces = {
   // the ice train and the ship

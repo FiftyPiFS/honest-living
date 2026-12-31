@@ -1,7 +1,7 @@
 /* The High Observatory */
 import { calm, ctx } from '../../../src/engine/dom.js';
-import { T, piece } from '../../../src/engine/draw.js';
-import { F, G, img, view } from '../../../src/engine/state.js';
+import { piece } from '../../../src/engine/paint.js';
+import { F, G, T, img, view } from '../../../src/engine/state.js';
 
 const room_dome = {
   name: 'The High Observatory',

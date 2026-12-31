@@ -1,11 +1,10 @@
 /* What Tobin is carrying, and the ledger of what he owes. */
-import { DESC, LEDGER, NAMES } from '../../content/items.js';
+import { LEDGER, NAMES } from '../../content/items.js';
 import { Cast } from '../art/cast.js';
+import { todoNow } from '../script/book.js';
+import { overlay } from './covers.js';
 import { $ } from './dom.js';
-import { chat, line, mix, run } from './input.js';
-import { overlay, say, skip } from './speech.js';
-import { G, busy, item, save, setBusy, setItem, setVerb, verb } from './state.js';
-import { itemRule, todoNow } from '../script/run.js';
+import { G, busy, item, save, setBusy, setItem } from './state.js';
 
 // ---- inventory and ledger -------------------------------------------------------
 function give(i) {
@@ -56,31 +55,7 @@ function drawInv() {
     b.append(icon(i));
     b.title = b.ariaLabel = i === 'ledger' ? 'Honest ledger' : NAMES[i];
     b.className = i === item ? 'on' : '';
-    b.onclick = () => {
-      if (busy) return skip?.();
-      if (i === 'ledger') return ledger();
-      if (verb === 'look') {
-        setVerb('');
-        line();
-        return run(() => say('tobin', DESC[i]));
-      }
-      if (verb === 'talk' && itemRule(i, 'talk')) {
-        setVerb('');
-        line();
-        return run(() => chat(i));
-      }
-      if (item && item !== i) {
-        const other = item;
-        setItem('');
-        line();
-        drawInv();
-        return run(() => mix(other, i));
-      }
-      setItem(item === i ? '' : i);
-      setVerb('');
-      line();
-      drawInv();
-    };
+    b.dataset.item = i;
     box.append(b);
   }
 }
@@ -137,4 +112,4 @@ function todo() {
   }
 }
 
-export { drawInv, give, owe, paid, take };
+export { drawInv, give, ledger, owe, paid, take };

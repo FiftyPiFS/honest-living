@@ -38,12 +38,12 @@ await page.goto(url);
 await page.waitForFunction(() => !document.querySelector('#menu').hidden);
 await page.evaluate(async () => {
   const get = f => import(`/${f}.js`),
-    [state, draw, life, dom, cast] = await Promise.all(
-      ['src/engine/state', 'src/engine/draw', 'src/engine/life', 'src/engine/dom', 'src/art/cast'].map(get),
+    [state, draw, people, dom, cast] = await Promise.all(
+      ['src/engine/state', 'src/engine/draw', 'content/passers-by', 'src/engine/dom', 'src/art/cast'].map(get),
     ),
     { ROOMS } = await get('content/rooms/index'),
     { grown } = await get('src/engine/speech');
-  for (const k in life.CROWD) life.CROWD[k].max = 0;
+  for (const k in people.CROWD) people.CROWD[k].max = 0;
   document.querySelector('#panel').hidden = document.querySelector('#title').hidden = true;
   const canvas = (w, h) => Object.assign(document.createElement('canvas'), { width: w, height: h });
   // a room as it looks in the game, w pixels wide. `tobin` is where he stands, `crop` is [x, y, w, h] in room pixels
@@ -60,7 +60,7 @@ await page.evaluate(async () => {
       pole: tobin[3] || 0,
     });
     anim.water = anim.umb = f.wet ? 1 : 0;
-    draw.setLit(f.lit ? 1 : 0);
+    state.setLit(f.lit ? 1 : 0);
     view.focus = ROOMS[id].w / 2;
     draw.cutTo(ROOMS[id].w / 2);
     await new Promise(r => setTimeout(r, wait));

@@ -1,25 +1,23 @@
 /* Verbs, tapping and pointing. What each tap leads to is in the .scene files. */
 import { DESC, NAMES } from '../../content/items.js';
 import { PEOPLE } from '../../content/people.js';
-import { REFUSALS } from '../../content/refusals.js';
 import { ROOMS } from '../../content/rooms/index.js';
-import { drawInv } from './bag.js';
-import { $, cv, stage } from './dom.js';
-import { T } from './draw.js';
-import { started } from './game.js';
+import { combine, itemRule, spotRule, tapKind, written } from '../script/book.js';
+import { doing, refuse } from '../script/run.js';
+import { drawInv, ledger } from './bag.js';
+import { $, stage } from './dom.js';
+import { at, setPicked, spots, tapVerb } from './hotspots.js';
 import { LIFE } from './life.js';
 import { walk } from './move.js';
 import { Hand } from './pointer.js';
-import { say, skip } from './speech.js';
-import { G, actor, busy, item, save, setBusy, setItem, setVerb, verb, view } from './state.js';
-import { combine, itemRule, spotRule, tapKind, written } from '../script/run.js';
+import { say } from './speech.js';
+import { G, actor, busy, item, save, setBusy, setItem, setVerb, skip, started, verb, view } from './state.js';
 
 // ---- verbs and tapping -------------------------------------------------------------
 const V = { look: 'Look at', talk: 'Talk to', take: 'Pick up', use: 'Use' };
 // the thing named above the buttons, and so what they act on: whatever the mouse is over, or the last thing touched
 let hover = null,
-  last = null,
-  picked = null; // picked: chosen with the arrow keys, so it's labelled in the picture
+  last = null;
 const shown = () => [hover, last].find(s => s && spots().includes(s));
 const verbs = () => document.querySelectorAll('#verbs button');
 // the name, and which buttons have something written for it. The others are dimmed, but still work: being told no is half the fun
@@ -46,40 +44,16 @@ const forget = () => {
   hover = last = null;
   line();
 };
-const spots = () => ROOMS[G.room].spots.filter(s => !s[7] || s[7]());
-// tapping the sign for a way out is the same as tapping the way out. A room lists where its signs are in the picture: [hotspot, x, y, w, h, when?]
-const signAt = (room, x, y) =>
-  (room.signs || []).find(
-    ([, a, b, w, h, when]) => (!when || when()) && x >= a && x <= a + w && y >= b && y <= b + h,
-  )?.[0];
-const at = e => {
-  const r = cv.getBoundingClientRect(),
-    d = cv.width / r.width,
-    x = ((e.clientX - r.left) * d) / view.s + view.x,
-    y = ((e.clientY - r.top) * d + view.y) / view.s;
-  const to = signAt(ROOMS[G.room], x, y);
-  return [x, y, spots().find(([id, , a, b, w, h]) => (to ? id === to : x >= a && x <= a + w && y >= b && y <= b + h))];
-};
-// what a plain tap does: exits and switches are used, loose things are picked up, people are talked to
-const tapVerb = id =>
-  ({ exit: 'use', switch: 'use', loose: 'take', person: 'talk' })[tapKind(id)] || (PEOPLE.has(id) ? 'talk' : 'look');
 const tapLabel = id => (tapKind(id) === 'exit' ? 'Go to' : V[tapVerb(id)]);
 // do something to a hotspot, or use a carried item on it, or say why not
-let refused = 0;
-const refuse = why => {
-  const l = REFUSALS[why];
-  return say('tobin', l[(why === 'take' ? refused++ : Math.floor(T)) % l.length]);
-};
 const act = (id, v, it) => {
   actor.tool = it || ''; // so that it's in his hand if he reaches
   return (
-    spotRule(id, v, it) ||
-    (it && itemRule(it, 'use')) ||
-    (() => refuse(it ? 'item' : v === 'look' ? 'take' : v))
+    doing(spotRule(id, v, it) || (it && itemRule(it, 'use'))) || (() => refuse(it ? 'item' : v === 'look' ? 'take' : v))
   )();
 };
-const mix = (a, b) => (combine([a, b].sort().join('+')) || (() => refuse('combine')))();
-const chat = it => itemRule(it, 'talk')();
+const mix = (a, b) => (doing(combine([a, b].sort().join('+'))) || (() => refuse('combine')))();
+const chat = it => doing(itemRule(it, 'talk'))();
 async function run(f) {
   if (busy) return;
   const { room } = G;
@@ -102,7 +76,7 @@ async function run(f) {
 async function tap(e) {
   if (!started) return;
   if (busy) return skip?.();
-  picked = null;
+  setPicked(null);
   view.focus = undefined;
   const [x, y, s] = at(e),
     v = verb,
@@ -132,7 +106,7 @@ async function go(s, v, it, x = s[2] + s[4] / 2, y = s[3] + s[5] / 2) {
   Hand.touch(x, y);
   const [id, n, , , , , w] = s;
   last = s;
-  picked = null;
+  setPicked(null);
   view.focus = undefined;
   line(it ? `Use ${NAMES[it]} with ${n}` : `${V[v] || tapLabel(id)} ${n}`);
   if (!(await walk(...w))) return;
@@ -160,12 +134,39 @@ function press(v) {
   setVerb(verb === v ? '' : v);
   line();
 }
+// something in his bag
+function pocket(i) {
+  if (busy) return skip?.();
+  if (i === 'ledger') return ledger();
+  if (verb === 'look') {
+    setVerb('');
+    line();
+    return run(() => say('tobin', DESC[i]));
+  }
+  if (verb === 'talk' && itemRule(i, 'talk')) {
+    setVerb('');
+    line();
+    return run(() => chat(i));
+  }
+  if (item && item !== i) {
+    const other = item;
+    setItem('');
+    line();
+    drawInv();
+    return run(() => mix(other, i));
+  }
+  setItem(item === i ? '' : i);
+  setVerb('');
+  line();
+  drawInv();
+}
 // playing by keyboard: the arrow keys go through the hotspots from left to right, and Enter taps the one that's named
 function next(step) {
   const all = spots().sort((a, b) => a[2] + a[4] / 2 - b[2] - b[4] / 2),
     i = all.indexOf(shown());
   hover = null;
-  last = picked = all[i < 0 ? (step > 0 ? 0 : all.length - 1) : (i + step + all.length) % all.length];
+  last = all[i < 0 ? (step > 0 ? 0 : all.length - 1) : (i + step + all.length) % all.length];
+  setPicked(last);
   view.focus = last[2] + last[4] / 2;
   line();
 }
@@ -209,6 +210,10 @@ function key(e) {
   }
 }
 function listen() {
+  $('#inv').addEventListener('click', e => {
+    const b = e.target.closest('button');
+    if (b) pocket(b.dataset.item);
+  });
   addEventListener('keydown', key);
   stage.addEventListener('click', e => {
     if (!e.target.closest('button')) tap(e);
@@ -237,4 +242,4 @@ function listen() {
   ); // or Space, skipping a line a moment too late, would press it again
 }
 
-export { act, at, chat, forget, line, listen, mix, picked, refuse, run, shown, spots, tapKind, tapVerb };
+export { act, forget, line, listen, run, shown };

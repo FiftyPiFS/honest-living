@@ -1,7 +1,7 @@
 /* The parts of chapter one that move things about. The scenes call these with "run NAME". */
+import { overlay } from '../../../src/engine/covers.js';
 import { move } from '../../../src/engine/move.js';
 import { sfx } from '../../../src/engine/sound.js';
-import { overlay } from '../../../src/engine/speech.js';
 import { actor, cat2, crab } from '../../../src/engine/state.js';
 
 const pieces = {
