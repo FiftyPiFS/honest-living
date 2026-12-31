@@ -14,54 +14,37 @@ A five-chapter point-and-click adventure game in plain JavaScript, drawn on one 
 
 | Folder | What it holds |
 |---|---|
-| `content/rooms/<room>/` | `room.js` (art, walk limits, people, hotspots, any drawing special to that room) and its pictures |
-| `content/chapters/<n-name>/` | What happens in each chapter: `.scene` files where it has been moved, `script.js` where it hasn't |
+| `content/rooms/<room>/` | `room.js` (art, walk limits, people, hotspots, any drawing special to that room), its pictures, and `<room>.scene`: what's true of it in every chapter |
+| `content/chapters/<n-name>/` | A `.scene` file for each room the chapter uses, `shared.scene` (anywhere in the chapter), `todo.scene` (to-do list and hints), `chapter.js` (title, and what's true when it starts), `setpieces.js` (JavaScript the scenes call) |
 | `content/items.js`, `content/people.js` | Every item with its description and ledger entry; every speaker with their colour and voice |
-| `content/todo.js` | To-do list and hints in the ledger |
+| `content/refusals.js` | What Tobin says when nothing is written |
 | `src/engine/` | `state` (the save), `draw`, `move`, `speech`, `bag`, `input`, `sound`, `life` (passers-by), `pointer`, `game` (start-up, saves) |
-| `src/script/` | `scene.js` reads scene files, `run.js` acts them out; `tables.js` and `dsl.js` are for the old scripts |
+| `src/script/` | `scene.js` reads scene files, `run.js` acts them out |
 | `src/art/` | Character and item drawings |
-| `tools/check/`, `tools/playthrough/` | The tests. `route.js` is the route; `page.js` is the only part that knows the game's code |
+| `tools/check/`, `tools/playthrough/` | The tests. `route.js` is the route through the game; `page.js` is the only part that knows the game's code |
 
-These are JavaScript modules. Another module can read an exported `let` such as `G` or `busy` but not assign it; use the setter beside it (`setG`, `setBusy`). Chapter files import each other in circles, so anything that fills a table goes in that file's `setup` function, not at the top level.
+**`docs/scenes.md` explains the `.scene` format. Read it before editing one.**
 
-### Scenes and scripts
-
-Chapters are being moved from JavaScript to `.scene` files, last chapter first. Chapters 2 to 5 have been moved so far. **`docs/scenes.md` explains the format; read it before editing one.** `told()` in `src/script/run.js` decides which to use: once a chapter has been moved, only its scenes are used there and the tables below are ignored. Don't add to the old scripts.
-
-### Main tables
+These are JavaScript modules. Another module can read an exported `let` such as `G` or `busy` but not assign it; use the setter beside it (`setG`, `setBusy`).
 
 - `ROOMS[id]`: art, walk limits, `npcs`, `spots`. A spot is `[id, label, x, y, w, h, [walkX, walkY], when?]`. The first match under the pointer wins.
-- `ACT[spotId]`: `look`, `talk`, `take`, `use`, and `go` for exits.
-- `USE['item>spotId']`: using an item on something.
-- `COMBO['a+b']`: combining two items, names in alphabetical order. `C()` sorts them for you.
-- `content/items.js` and `Cast.Items`: every item needs a name, description and icon. Anything passed to `owe()` needs an `owed` entry.
+- `content/items.js` and `Cast.Items`: every item needs a name, description and icon. Anything borrowed or owed needs an `owed` entry.
 - `G`: the saved state. `G.f` flags, `G.inv` inventory, `G.led` ledger as `[id, returned]`. Put lasting state here.
 - `anim`: temporary animation state. `begin()` must reset anything added to it.
-
-### Old script shorthand (`dsl.js`)
-
-`A`, `U` and `C` add to `ACT`, `USE` and `COMBO`. Values are functions or strings run by `D()`:
-
-```
-t: A line of speech. The letter is looked up in `content/people.js`.
-+item -item !flag $borrow =return ~500 #sound
-```
-
-Commands go on their own line, separated by spaces. `~` waits in milliseconds. `menu()` shows dialogue choices; a truthy third value closes the menu after that choice.
+- Use `setpieces.js` only for things that move or need working out. Everything said, given or taken belongs in a scene, where the checker can see it.
 
 ## Avoiding soft-locks
 
 This has been the main source of serious bugs. The game autosaves, so a lost item is lost for good.
 
-- **Spot ids are global, not per room.** `stove`, `gap` and `heap` each appear in two rooms and share one `ACT` and `USE` entry. Check `G.room`, or choose a new id.
-- **Items stay usable in later and earlier chapters than intended.** Before removing an item, ask whether it can be used too early, and whether anything later needs it.
+- **Before removing an item**, ask whether it can be used too early, and whether anything later needs it. A rule only applies in its own chapter, but Tobin carries items from one to the next.
+- **Restarting a scene that ends a chapter wipes his bag.** `begin` resets the inventory, so nothing that leads to it may be repeatable.
 - **`pole` and `litpole` are different items.** Anything that accepts one should handle the other.
 - **Scenes that can be triggered again** need a guard on a flag that never gets unset.
 - The ending requires every ledger entry to be returned except `goose`, which the ending returns itself.
 - If a released bug could leave saves stuck, repair them in `mend()` in `src/engine/game.js`.
 
-When adding a puzzle, also add its to-do entry (`todo.scene`, or `content/todo.js` for a chapter that hasn't been moved). When adding state a later chapter relies on, also set it in that chapter's `start()` or `START` function, so chapter select still works.
+When adding a puzzle, also add its `todo.scene` entry. When adding state a later chapter relies on, also set it in that chapter's `start()` in `chapter.js`, so chapter select still works.
 
 ## Checking a change
 

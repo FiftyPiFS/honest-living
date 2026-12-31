@@ -12,9 +12,7 @@ import { walk } from './move.js';
 import { Hand } from './pointer.js';
 import { say, skip } from './speech.js';
 import { G, actor, busy, item, save, setBusy, setItem, setVerb, verb, view } from './state.js';
-import { D } from '../script/dsl.js';
-import { combine, itemRule, spotRule, tapKind, told, whole } from '../script/run.js';
-import { ACT, COMBO, CREW, USE } from '../script/tables.js';
+import { combine, itemRule, spotRule, tapKind } from '../script/run.js';
 
 // ---- verbs and tapping -------------------------------------------------------------
 const V = { look: 'Look at', talk: 'Talk to', take: 'Pick up', use: 'Use' };
@@ -22,15 +20,13 @@ function line(n = '') { $('#line').textContent = item ? `Use ${NAMES[item]} with
 const spots = () => ROOMS[G.room].spots.filter(s => (!s[7] || s[7]()) && !(/sleeper|heap/.test(s[0]) && G.f.wet) && !(s[0] === 'whale' && !G.f.whale) && !(s[0] === 'woolfloor' && !G.f.woolfloor) && !(s[0] === 'cat' && G.f.skim && G.f.crab));
 const at = e => { const r = cv.getBoundingClientRect(), d = cv.width / r.width, x = (e.clientX - r.left) * d / view.s + view.x, y = ((e.clientY - r.top) * d + view.y) / view.s; return [x, y, spots().find(([, , a, b, w, h]) => x >= a && x <= a + w && y >= b && y <= b + h)]; };
 // what a plain tap does: exits and switches are used, loose things are picked up, people are talked to
-const tapVerb = id => !told() ? (goes(ACT[id]) ? 'use' : PEOPLE.has(id) ? 'talk' : id === 'woolfloor' ? 'take' : 'look') : ({ exit: 'use', switch: 'use', loose: 'take' })[tapKind(id)] || (PEOPLE.has(id) ? 'talk' : 'look');
+const tapVerb = id => ({ exit: 'use', switch: 'use', loose: 'take' })[tapKind(id)] || (PEOPLE.has(id) ? 'talk' : 'look');
 const tapLabel = id => ({ use: 'Go to', talk: 'Talk to', take: 'Look at', look: 'Look at' })[tapVerb(id)];
 // do something to a hotspot, or use a carried item on it, or say why not
 let refused = 0; const refuse = why => { const l = REFUSALS[why]; return say('tobin', l[(why === 'take' ? refused++ : Math.floor(T)) % l.length]); };
-const goes = a => typeof a?.go === 'function' ? a.go() : a?.go;
-const oldAct = (id, v, it) => (it ? USE[it + '>' + id] || CREW[it] && (() => D(CREW[it].no[Math.floor(T) % 3])) : ACT[id][v]) || (() => refuse(it ? 'item' : v === 'look' ? 'take' : v));
-const act = (id, v, it) => !told() ? oldAct(id, v, it)() : (spotRule(id, v, it) || it && itemRule(it, 'use') || (() => refuse(it ? 'item' : v === 'look' ? 'take' : v)))();
-const mix = (a, b) => ((whole() ? combine([a, b].sort().join('+')) : COMBO[[a, b].sort().join('+')]) || (() => refuse('combine')))();
-const chat = it => (told() ? itemRule(it, 'talk') : CREW[it].talk)();
+const act = (id, v, it) => (spotRule(id, v, it) || it && itemRule(it, 'use') || (() => refuse(it ? 'item' : v === 'look' ? 'take' : v)))();
+const mix = (a, b) => (combine([a, b].sort().join('+')) || (() => refuse('combine')))();
+const chat = it => itemRule(it, 'talk')();
 async function run(f) { if (busy) return; setBusy(true); document.body.classList.add('busy'); try { await f(); } finally { setBusy(false); document.body.classList.remove('busy'); view.focus = undefined; actor.reach = 0; line(); save(); } }
 async function tap(e) {
   if (!started) return; if (busy) return skip?.();

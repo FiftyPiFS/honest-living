@@ -1,0 +1,92 @@
+// Mother Sallow's
+
+# pcat
+talk, use [wick]
+  tobin: She's retired.
+talk, use [not wickask]
+  tobin: She's looking at those rings on the counter. I don't like how she's looking at those rings.
+  sallow: Is that YOUR cat?
+  tobin: ...We've been seen together.
+talk, use
+  tobin: Evidence. See those rings? They're Mother Sallow's. They're VERY precious to her. You're absolutely NOT to touch the good one.
+  wait 400
+  sallow: What are you telling it for?
+  tobin: She only steals things that are worth it. She's got standards.
+  sound meow
+  stroll evidence 420
+  run cat-jumps-up
+  sound step
+  sallow: It's on my COUNTER.
+  tobin: Shh. She's working.
+  wait 900
+  tobin: Not the red one. She sniffed it, and she looked insulted.
+  wait 600
+  tobin: Not the blue one. She sat on it.
+  wait 700
+  sound snip
+  tobin: The green one! She's got the green one!
+  sallow: HOLD THAT CAT!
+  sound meow
+  run cat-runs-off
+  wait 500
+  tobin: Evidence. Drop it. DROP it. ...She's dropped it. She's only in it for the chase.
+  sallow: The green one. Well, I'll be redeemed. Thirty years in the trade, and I'm out-valued by a cat.
+  sallow: Here. One wick. If anybody asks, you found it down the side of something.
+  borrow wick
+  set wick
+  tobin: It's not mine either, Mother Sallow. It's going back where it came from.
+  sallow: You're not very good at being a Latch, are you?
+  tobin: No. I'm getting worse every day.
+  run cat-comes-back
+use bun
+  tobin: She only wants it if it's somebody else's.
+use wool
+  tobin: She's already done that one. She likes a change.
+
+# sallow
+talk, use, use pole [wick]
+  * Do you ever give anything back?
+    sallow: When it's paid for.
+    tobin: What if they can't ever pay?
+    sallow: Then I keep it safe. You think I'm hard, boy. But there's things on these shelves I've dusted for thirty years, for folk who aren't coming back. Who else was going to?
+  * Bye, Mother Sallow. (end)
+    sallow: Show me your hands. ...Turn them over. ...Go on, then.
+talk, use, use pole
+  * Have you got a lamp wick? [job]
+    sallow: Nine years I've had that. M. Latch. Tuppence, and he owes me nine years' interest on it.
+    tobin: It belongs to the Lamp Office.
+    sallow: It belongs to whoever's holding the ticket.
+    tobin: Who's holding the ticket?
+    sallow: Your uncle ATE the ticket. He said it was evidence.
+    set wickask
+    sallow: But I'm a reasonable woman. I've a little problem with some rings. You sort that out, and I might find I'd mislaid a wick.
+  * What's the matter with the rings? [wickask]
+    set ringseen
+    sallow: Bought three off a sailor. One's gold, two are brass. I know that much, because he laughed when he said it.
+    sallow: My eyes have gone. If I sell a real one as brass, I'm ruined. If I sell brass as real, I'm in the Clink. So. Which one's worth stealing?
+    tobin: ...I don't steal, Mother Sallow.
+    sallow: You're a LATCH. It'll be in the blood.
+    tobin: I can't tell. I'm sorry. I never did the course.
+    tobin: I know somebody who could, though. She only ever takes things that are really worth something.
+  * Do you know my uncle?
+    sallow: I've got his coat, his boots, his second-best teeth and both hands off a public clock. I know him better than his mother does.
+  * Bye, Mother Sallow. (end)
+    sallow: Show me your hands. ...Turn them over. ...Go on, then.
+use slip
+  sallow: I'll give you a farthing for the paper.
+use bun
+  sallow: Is that one of Tull's? I've already got a doorstop.
+use skimmer
+  sallow: Tull's skimmer. Fourpence.
+  tobin: It's not for sale. It's going home.
+  sallow: Nothing's 'going home', boy. Things just stop somewhere different.
+
+# rings
+look, use
+  set ringseen
+  tobin: Three gold rings. A red stone, a green stone and a blue stone. They're all very shiny.
+  sallow: One's real. Two are brass and cheek. My eyes aren't what they were, and I'm NOT asking a jeweller. He'd laugh.
+
+# hout
+use
+  enter cistern 1930 870 left
