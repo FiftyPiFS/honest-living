@@ -1,0 +1,44 @@
+/* Starting, continuing, repairing old saves, and the title screen. */
+import { ROOMS } from '../../content/rooms/index.js';
+import { drawInv } from './bag.js';
+import { $ } from './dom.js';
+import { cutTo, load, loop, setLit, showLabels, wh } from './draw.js';
+import { line, listen, run } from './input.js';
+import { ac, audio, music, toggleSound } from './sound.js';
+import { overlay, skip } from './speech.js';
+import { G, actor, anim, fresh, has, setG } from './state.js';
+import { OPEN, START } from '../script/tables.js';
+
+let started = false, marks = [];
+window.claude?.hot?.snapshot?.(() => ({ G, started }));
+// saves from before these were fixed could be stuck for good: hand back whatever went missing
+function mend() {
+  const f = G.f; if (f.ch3 && !f.ch5 && !has('order')) { G.inv.push('order'); const l = G.led.find(q => q[0] === 'gap'); if (l) l[1] = 0; }
+  if (f.ch5 && f.cosyoff && f.muffled) { f.muffled = 0; if (!has('cosy') && G.led.some(l => l[0] === 'cosy' && !l[1])) G.inv.push('cosy'); }
+}
+const mark = () => Object.values(ROOMS).flatMap(r => (r.npcs || []).map(n => [n, { walk: 0, phase: 0, flip: undefined, ...n }])); // where everybody stands before anything has happened
+async function begin(how) {
+  audio(); ac?.resume?.(); $('#title').hidden = true; $('#hud').hidden = false; Object.assign(anim, { umb: 0, quill: 0, sit: 0, water: 0, trainX: null, red: 0, speed: 1, ox: 0, happy: 0, ring: 0, needle: undefined }); for (const [n, was] of marks) Object.assign(n, was); actor.mood = 0; actor.pole = 0;
+  if (how === 'cont') { if (G.room === 'ship' && G.f.scrubbed) { G.room = 'rock'; G.x = 330; G.y = 890; G.inv = [...G.inv.filter(i => !/brush/.test(i) && i !== 'pole'), 'pole']; } if (G.f.wet) anim.water = anim.umb = 1; mend(); } else setG(fresh());
+  if (START[how]) START[how]();
+  await load(G.room); actor.x = G.x; actor.y = G.y; cutTo(G.x); setLit(G.f.lit ? 1 : 0); wh.y = G.f.whale ? 560 : 1300; started = true; music(G.room); $('#place').textContent = ROOMS[G.room].name; drawInv(); line();
+  if (OPEN[how]) run(OPEN[how]);
+}
+const kept = () => { try { const s = JSON.parse(localStorage.getItem('honest-living')); return !!(s?.f && ROOMS[s.room] && !s.f.end && Object.keys(s.f).length); } catch (e) { return false; } };
+function sure() { return new Promise(r => { const o = $('#over'), done = v => { o.hidden = true; r(v); }; o.innerHTML = '<div class="end"><h2>Start again?</h2><p>You have a game in progress. Starting here will replace it.</p></div><div class="row"><button class="big" id="keep">Keep my game</button><button class="big" id="wipe">Start again</button></div>'; o.hidden = false; $('#keep').onclick = () => done(false); $('#wipe').onclick = () => done(true); $('#keep').focus(); }); }
+const pitch = () => overlay($('#pitch').innerHTML, 'Back');
+function toTitle() { started = false; $('#hud').hidden = true; $('#title').hidden = false; $('#cont').hidden = true; }
+function boot() {
+  marks = mark(); listen();
+  $('#hint').onclick = () => { showLabels(); }; $('#snd').onclick = e => { e.currentTarget.textContent = toggleSound() ? 'Sound on' : 'Sound off'; };
+  document.querySelectorAll('#menu [data-ch]').forEach(b => b.onclick = async () => { if (!kept() || await sure()) begin(b.dataset.ch); }); $('#cont').onclick = () => begin('cont'); $('#story').onclick = pitch; $('#map').onclick = $('#card').onclick = () => skip?.();
+  document.addEventListener('visibilitychange', () => { if (ac) document.hidden ? ac.suspend() : ac.resume(); });
+  addEventListener('keydown', e => { if (e.key === ' ' && skip && !e.target.closest('button')) { e.preventDefault(); skip(); } if (e.key === 'Escape') skip?.(); });
+  load('market', q => $('#bar i').style.width = q * 100 + '%').then(() => {
+    $('#bar').hidden = true; $('#menu').hidden = false; requestAnimationFrame(loop);
+    const start = d => { let s = d?.G; if (!s) try { s = JSON.parse(localStorage.getItem('honest-living')); } catch (e) {} if (s?.f && ROOMS[s.room] && !s.f.end && Object.keys(s.f).length) { setG(s); $('#cont').hidden = false; if (d?.started) begin('cont'); } };
+    window.claude?.hot?.ready ? window.claude.hot.ready(start) : start(window.claude?.hot?.data);
+  });
+}
+
+export { boot, started, toTitle };
