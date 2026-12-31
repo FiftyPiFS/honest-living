@@ -222,20 +222,30 @@ describe('site', { concurrency: 4 }, () => {
       p = await open(t, s.url + 'play.html');
     await ready(p);
     await play(p);
-    const early = await p.evaluate(async () => {
+    const all = ['harbour.webp', 'harbour_mid.webp', 'harbour_near.webp', 'harbour_fg.webp'];
+    const early = await p.evaluate(async all => {
       const { enter } = await import('/src/engine/move.js'),
         { G } = await import('/src/engine/state.js'),
         draw = CanvasRenderingContext2D.prototype.drawImage,
+        timer = window.setTimeout,
         seen = new Set();
       CanvasRenderingContext2D.prototype.drawImage = function (im, ...a) {
         if (G.room === 'market' && im.src) seen.add(im.src.split('/').pop());
         return draw.call(this, im, ...a);
       };
-      await enter('harbour', 1000, 900);
+      // the first thing it waits for is the fade. Hold that open, as a slow machine draws too few frames in the time it takes
+      let faded;
+      window.setTimeout = f => {
+        window.setTimeout = timer;
+        faded = f;
+      };
+      const going = enter('harbour', 1000, 900);
+      for (let i = 0; i < 100 && !all.every(f => seen.has(f)); i++) await new Promise(r => timer(r, 100));
+      faded();
+      await going;
       return [...seen];
-    });
-    for (const f of ['harbour.webp', 'harbour_mid.webp', 'harbour_near.webp', 'harbour_fg.webp'])
-      assert.ok(early.includes(f), `${f} was left until he arrived`);
+    }, all);
+    for (const f of all) assert.ok(early.includes(f), `${f} was left until he arrived`);
     assert.deepEqual(p.errors, []);
   });
 
