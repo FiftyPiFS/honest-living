@@ -32,8 +32,8 @@ use cosy
   wait 600
   holm: One thousand... and ninety-eight... one thousand... and ninety-nine...
   tobin: Oh, crumbs.
-  set holmup
   run holm-arrives
+  set holmup
   holm: Eleven... hundred.
   wait 900
   holm: You're... here. How did you...
@@ -60,7 +60,8 @@ use cosy
   wait 600
   holm: No. No, I can't... if it isn't to be the bell, then it'll have to be the drill. Tonight. Now. Before anybody can stop it. There's a tank. I've enough water for an hour.
   tobin: Mr Holm, WAIT! There's people ASLEEP down there!
-  stroll holm 300
+  stroll holm 350
+  run holm-goes-down
   clear holmup
   set holmrun
   tobin: He's gone back DOWN them.

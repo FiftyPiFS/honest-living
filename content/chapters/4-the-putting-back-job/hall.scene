@@ -129,7 +129,7 @@ use fen [not ticketed]
   fen: I can have it say anythin' you like. What d'you want it to say?
   tobin: I don't know. I haven't got a number yet.
 use fen
-  stroll fen 1400
+  stroll fen 1312
   run fen-up-to-board
   sound snip
   wait 400
@@ -137,6 +137,7 @@ use fen
   set served
   wait 300
   run fen-down-from-board
+  stroll fen 1480
   sound chime
   crowd: NOW SERVING. NINE THOUSAND. FOUR HUNDRED. AND ELEVEN.
   tobin: That's ME!

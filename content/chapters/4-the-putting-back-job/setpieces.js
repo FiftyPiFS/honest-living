@@ -5,15 +5,16 @@ import { sfx } from '../../../src/engine/sound.js';
 import { overlay, say } from '../../../src/engine/speech.js';
 import { G, anim, wait } from '../../../src/engine/state.js';
 
-const climb = (room, up, down, ms) => tween(v => { npc(room, 'fen').y = up + (down - up) * v; }, 0, 1, ms);
+async function climb(room, from, to, ms) { const fen = npc(room, 'fen'); Object.assign(fen, { climb: 1, walk: 1, flip: false, shadow: false }); await tween(v => { fen.y = from + (to - from) * v; fen.phase = v * Math.abs(to - from) * .06; }, 0, 1, ms, q => q); const down = to > from; Object.assign(fen, { climb: down ? 0 : 1, walk: 0, shadow: down ? undefined : false }); }
 const stillMoving = () => [!G.f.geared && "something's still turning", !G.f.chimed && "something could still ring", !G.f.lifted && "that weight's still hanging", mset() !== 3 && "there's still a moon"].filter(Boolean);
 const pieces = {
   // Auntie Fen goes up things
-  'fen-up-to-board': () => climb('hall', 880, 670, 700),
-  'fen-down-from-board': () => climb('hall', 670, 880, 500),
-  'fen-up-to-wheel': () => climb('clocks', 880, 320, 1800),
-  'fen-down-from-wheel': () => climb('clocks', 320, 880, 1200),
+  'fen-up-to-board': () => climb('hall', 880, 670, 1100),
+  'fen-down-from-board': () => climb('hall', 670, 880, 800),
+  'fen-up-to-wheel': () => climb('clocks', 880, 430, 1800),
+  'fen-down-from-wheel': () => climb('clocks', 430, 880, 1200),
   // the Works
+  'cage-opens': async () => { for (let n = 1; n <= 6; n++) { anim.cage = n; await wait(170); } },
   'clock-stops': () => { anim.speed = .01; },
   'clock-starts': () => { anim.speed = 1; },
   'read-moon': () => say('tobin', `The moon dial. It says ${MOON[mset()]}. There's a little handle.`),

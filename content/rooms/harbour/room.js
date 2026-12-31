@@ -3,7 +3,7 @@ import { F } from '../../../src/engine/state.js';
 
 const room_harbour = {
   name: 'Solgram Harbour', w: 2100, bg: 'harbour.webp', mid: 'harbour_mid.webp', over: 'harbour_near.webp', fg: 'harbour_fg.webp', y0: 822, y1: 990, x0: 120, x1: 1960, tint: ['rgba(255,224,190,.12)', 'rgba(52,40,100,.32)'], rim: '#ffe2b4', tune: 'market',
-  npcs: [{ who: 'keel', x: 690, y: 842, s: .86, bw: 420, bh: 520, pose: () => ({}) }, { fn: 'cat', x: 1192, y: 628, s: .66, pose: () => ({ has: '' }) }, { who: 'parrot', x: 342, y: 648, s: .8, h: 110, bw: 200, bh: 180, base: 20, shadow: false, when: () => F().ch3 && !F().gotparrot, pose: () => ({}) }],
+  npcs: [{ who: 'keel', x: 690, y: 842, s: .86, bw: 420, bh: 520, pose: () => ({ notrumpet: F().ch5 && !F().trumpback }) }, { fn: 'cat', x: 1192, y: 628, s: .66, pose: () => ({ has: '' }) }, { who: 'parrot', x: 342, y: 648, s: .8, h: 110, bw: 200, bh: 180, base: 20, shadow: false, when: () => F().ch3 && !F().gotparrot, pose: () => ({}) }],
   glows: [[346, 600, 150], [1452, 455, 70]],
   signs: [['htram', 36, 668, 208, 94, () => F().ch3]],
   props: [{ im: 'harbour_tram.webp', when: () => F().ch3 }],

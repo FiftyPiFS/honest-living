@@ -48,6 +48,7 @@ function airship() {
 const motes = Array.from({ length: 46 }, (_, i) => ({ a: i * 2.4, r: 20 + (i * 37 % 150), v: .2 + (i % 7) * .06, p: i * 1.7, y: i * 53 % 420 }));
 function frame(ms) {
   const dt = Math.min(.05, (ms - (frame.l || ms)) / 1000); frame.l = ms; T += dt;
+  const off = G.f.goosesleep && !G.f.ch3 ? 1 : 0; anim.doze = G.room !== 'cistern' || anim.doze === undefined ? off : anim.doze + Math.max(-dt, Math.min(dt, (off - anim.doze) * 4)) / 4; if (Math.abs(off - anim.doze) < .001) anim.doze = off; // the goose takes four seconds to drop off, but is already asleep if he comes back later
   const room = ROOMS[G.room], dpr = Math.min(2, devicePixelRatio || 1), w = stage.clientWidth, h = stage.clientHeight;
   if (cv.width !== Math.round(w * dpr) || cv.height !== Math.round(h * dpr)) { cv.width = Math.round(w * dpr); cv.height = Math.round(h * dpr); }
   view.s = Math.max(cv.height / 1080, cv.width / room.w); view.w = cv.width / view.s; view.y = (1080 * view.s - cv.height) * .62;
@@ -57,13 +58,13 @@ function frame(ms) {
   if (room.shake && !calm) view.y += (Math.sin(T * 31) + Math.sin(T * 47)) * .9 * view.s * anim.speed;
   LIFE.step(dt);
   if (room.sky) { draw(img[room.sky]); scroll += dt * anim.speed; room.drift.forEach((d, i) => { tile(img[d.im], d.y + view.bob * (i + 1) * .5, scroll * d.v); LIFE.layer(i); }); if (room.bob) whale(); if (room.shake) LIFE.express(); }
-  draw(img[room.bg]);
+  draw(img[room.bg]); props(room, true, dt);
   if (room.reel) { const q = room.reel, i = img[q.im[q.stop?.() ? 0 : Math.floor(T * q.fps) % q.im.length]]; if (i?.naturalWidth) ctx.drawImage(i, (q.x - view.x) * view.s, q.y * view.s - view.y, q.w * view.s, q.h * view.s); }
   if (room.mid) { LIFE.far(dt); room.under?.(); for (const n of room.npcs || []) if (n.back) person(n); draw(img[room.mid]); }
   room.after?.();
   if (G.room === 'market') {
     for (const [x, y, r] of room.glows) glow(x, y, r, 'rgba(255,150,60,.55)', .28 + .1 * Math.sin(T * 9 + x) * Math.sin(T * 5.3 + y));
-    const st = G.f.lit ? 1 : 0;
+    props(room, false, dt); const st = G.f.lit ? 1 : 0;
     sprite(Cast.quibb, pose('quibb', 1.3, { look: lookAt(752, 500) }), 752, 596, .80, { clip: [664, 446, 178, 152], shadow: false, rim: -1 });
     sprite(Cast.tull, pose('tull', 2.2, { look: lookAt(1925, 550), skim: G.f.tull }), 1912, 612, .84, { clip: [1780, 400, 260, 214], shadow: false });
     if (!(G.f.skim && G.f.crab)) sprite(Cast.cat, pose('', .7, { has: G.f.skim ? 'wool' : 'skimmer', walk: 0 }), 1412, 367, .72, { shadow: false, base: 90 });
@@ -74,7 +75,7 @@ function frame(ms) {
   else if (room.npcs) {
     if (G.room === 'falls') { LIFE.far(dt); if (G.f.wet) water(dt); }
     LIFE.near(); if (room.over) draw(img[room.over]);
-    for (const p of room.props || []) if (p.when()) draw(img[p.im]);
+    props(room, false, dt);
     for (const [x, y, r, col] of room.glows) glow(x, y, r, col || 'rgba(255,160,70,.5)', .3 + .08 * Math.sin(T * 8 + x) * Math.sin(T * 4.7 + y));
     if (G.room === 'falls') signalLamp();
     for (const n of room.npcs) if (!n.back) person(n);
@@ -90,7 +91,7 @@ function frame(ms) {
       const k = scaleAt(actor.y); ctx.save(); ctx.translate(-view.x * view.s, -view.y); ctx.scale(view.s, view.s); const P = [[actor.x + 40 * k, actor.y - 62 * k], [actor.x + 62 * k, actor.y - 190 * k], [1304, 352]];
       Cast.line(ctx, P, 13); Cast.line(ctx, P, 7, '#9a6a3a'); if (!G.f.lit) { ctx.translate(1304, 346); const f = Math.sin(T * 17) * 3; Cast.blob(ctx, [[-9, 4], [f, -34], [9, 2], [5, 12], [-5, 12]], '#ff9b2e', 5); } ctx.restore();
     }
-    sprite((c, p) => { Cast.tobin(c, p); }, pose('tobin', 0, { ...(actor.jolt > 0 ? { tilt: actor.jolt * .22 * (actor.joltDir || 1) * actor.dir } : {}), walk: actor.walk, phase: actor.phase, reach: actor.reach, mood: actor.mood, pole: near }), actor.x + Math.sin((actor.jolt || 0) * Math.PI) * 13 * (actor.joltDir || 1), actor.y, scaleAt(actor.y), { flip: actor.dir < 0, rim: actor.dir > 0 ? 1 : 1 }); }]];
+    sprite((c, p) => { Cast.tobin(c, p); }, pose('tobin', 0, { ...(actor.jolt > 0 ? { tilt: actor.jolt * .22 * (actor.joltDir || 1) * actor.dir } : {}), walk: actor.walk, phase: actor.phase, reach: actor.reach, mood: actor.mood, pole: near, tool: actor.tool }), actor.x + Math.sin((actor.jolt || 0) * Math.PI) * 13 * (actor.joltDir || 1), actor.y, scaleAt(actor.y), { flip: actor.dir < 0, rim: actor.dir > 0 ? 1 : 1 }); }]];
   if (cat2.show) acts.push([cat2.y, () => sprite(Cast.cat, pose('', .7, cat2), cat2.x, cat2.y, .8, { flip: cat2.dir < 0, base: 90 })]);
   if (crab.show) acts.push([crab.y, () => sprite(Cast.crab, pose('', .4, crab), crab.x, crab.y, .62)]);
   acts.push(...LIFE.acts());
@@ -103,7 +104,11 @@ function frame(ms) {
   if (all || picked) for (const s of all ? spots() : [picked]) { const [, n, x, y, w2, h2] = s, px = (x + w2 / 2 - view.x) * view.s, py = (y + h2 / 2) * view.s - view.y; ctx.globalAlpha = settings.labels || s === picked ? 1 : Math.min(1, (hint - T) * 2); ctx.font = `700 ${13 * dpr}px "Alegreya Sans",sans-serif`; ctx.textAlign = 'center'; const tw = ctx.measureText(n).width; ctx.fillStyle = s[0] === picked?.[0] ? '#7c2b34' : 'rgba(24,12,32,.86)'; ctx.fillRect(px - tw / 2 - 7 * dpr, py - 10 * dpr, tw + 14 * dpr, 21 * dpr); ctx.fillStyle = '#ffe3a3'; ctx.fillText(n, px, py + 5 * dpr); ctx.globalAlpha = 1; }
   if (speaking) place();
 }
-const person = n => { if (n.when && !n.when()) return; sprite(Cast[n.fn || n.who], pose(n.who || '', n.x * .013 % 3, { look: lookAt(n.x, n.y - 260), walk: n.walk || 0, phase: n.phase || 0, ...Object.fromEntries(Object.entries(n.pose?.() || {}).filter(e => e[1] !== undefined)) }), n.x, n.y, grown(n), { clip: n.clip, shadow: n.shadow ?? !!n.who, sh: 80, bw: n.bw || (LK[n.who] ? 390 : 0), bh: n.bh || (LK[n.who] ? 470 : 0), flip: n.flip, base: n.base ?? (n.fn ? 90 : 34) }); };
+const person = n => { if (n.when && !n.when()) return; sprite(Cast[n.fn || n.who], pose(n.who || '', n.x * .013 % 3, { calm, look: lookAt(n.x, n.y - 260), walk: n.walk || 0, climb: n.climb, phase: n.phase || 0, ...Object.fromEntries(Object.entries(n.pose?.() || {}).filter(e => e[1] !== undefined)) }), n.x, n.y, grown(n), { clip: n.clip, shadow: n.shadow ?? !!n.who, sh: 80, bw: n.bw || (LK[n.who] ? 390 : 0), bh: n.bh || (LK[n.who] ? 470 : 0), flip: n.flip, base: n.base ?? (n.fn ? 90 : 34) }); };
+// what comes and goes with the story. A prop with "at" is a small picture that belongs there; one without covers the whole room. "back" is behind the people at the back.
+// They fade in and out as things change, but are already there when he walks in. "quick" ones don't fade
+function props(room, back, dt) { for (const p of room.props || []) if (!!p.back === back) { const on = p.when() ? 1 : 0; p.a = p.quick || p.seen !== G.room + actor.visit ? on : p.a + Math.max(-dt * 3, Math.min(dt * 3, on - p.a)); p.seen = G.room + actor.visit; piece(p.im, p.at, p.a); } }
+function piece(name, at, a = 1) { const im = img[name]; if (!at) return draw(im, a); if (!im?.naturalWidth || a <= 0) return; ctx.globalAlpha = a; ctx.drawImage(im, (at[0] - view.x) * view.s, at[1] * view.s - view.y, im.naturalWidth * view.s, im.naturalHeight * view.s); ctx.globalAlpha = 1; }
 let scroll = 0; const wh = { y: 1300 };
 function tile(im, y, off) { if (!im?.naturalWidth) return; const w = im.naturalWidth, s = view.s; let x = -(((off % w) + w) % w); for (; x < ROOMS[G.room].w; x += w) { if (x + w > view.x && x < view.x + view.w) ctx.drawImage(im, (x - view.x) * s, y * s - view.y, w * s + 1, im.naturalHeight * s); } }
 function whale() { const up = G.f.whale; wh.y += ((up ? 560 : 1300) - wh.y) * .018; if (wh.y > 1250) return; ctx.save(); ctx.translate((1075 - view.x) * view.s, (wh.y + view.bob) * view.s - view.y); ctx.scale(view.s, view.s); Cast.whale(ctx, { t: T, happy: G.f.scrubbed, blink: blinkOf(1.2) }); ctx.restore(); }
@@ -126,4 +131,4 @@ function load(id, tick) { const want = files(id); recent.unshift(want); recent.l
 const loop = ms => { if (!window.PAUSE && !paused) frame(ms); requestAnimationFrame(loop); };
 const where = (room, f) => `content/rooms/${f === 'cloud_c.webp' ? 'shared' : room}/${f}`;
 
-export { T, airship, cutTo, glow, litA, load, lookAt, loop, pose, scaleAt, scroll, setLit, showLabels, sprite, tile, wh };
+export { T, airship, cutTo, glow, litA, load, lookAt, loop, piece, pose, scaleAt, scroll, setLit, showLabels, sprite, tile, wh };

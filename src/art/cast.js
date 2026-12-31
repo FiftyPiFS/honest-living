@@ -86,7 +86,8 @@ const Cast = (() => {
     // scarf
     blob(c, [[-30, -196 + bob], [0, -202 + bob], [32, -194 + bob], [33, -176 + bob], [0, -168 + bob], [-32, -177 + bob]], '#b6362f', 7);
     blob(c, [[2, -180 + bob], [20, -180 + bob], [23 - sw * .15, -146 + bob], [17 - sw * .3, -124 + bob], [2 - sw * .3, -128 + bob]], '#96282a', 7);
-    nearArm();
+    if (p.reach && p.tool) { const rub = Math.sin(p.t * 9) * 13, saw = p.tool === 'icesaw'; c.save(); c.translate(62 + rub, sy - 14); c.scale(saw ? -1.25 : 1.25, 1.25); c.translate(saw ? -26 : 14, saw ? 18 : -12); Cast.Items[p.tool](c); c.restore(); arm(-20, 52 + rub, sy - 14, '#e0a436', '#8f5e18', '#f0b68a'); }
+    else nearArm();
     // head
     c.save(); c.translate(2, -204 + bob * 1.2); c.rotate((p.tilt || 0) + (w ? Math.sin(ph * 2) * .02 : Math.sin(p.t * 1.1) * .015));
     oval(c, -45, -36, 14, 18, '#e3a67c', 7, -.25); line(c, [[-50, -42], [-43, -36], [-46, -28]], 4, '#b8714c');
@@ -173,18 +174,27 @@ const Cast = (() => {
     const pw = Math.sin(p.t * 5) * 3; oval(c, 40, 2, 13, 9, '#e8c4a6', 5); line(c, [[42 + pw, 4], [56 + pw, -34]], 7); line(c, [[42 + pw, 4], [56 + pw, -34]], 3, '#e8dcc0');
   }
 
+  // the good ring out of Mother Sallow's case, stone downwards
+  function ring(c) { oval(c, 0, 0, 10, 10, undefined, 9); c.lineWidth = 4; c.strokeStyle = '#d9a441'; c.stroke(); poly(c, [[-6, 12], [0, 6], [6, 12], [0, 20]], '#8df0b4', 3); }
+
   // --- Evidence, a thread cat --------------------------------------------
   function cat(c, p) {
-    const t = p.t, w = p.walk, y = -46, g = '#77758a', d = '#5a586e';
+    const t = p.t, w = p.walk, sniff = p.sniff || 0, sit = p.sit || 0, y = -46, g = '#77758a', d = '#5a586e';
+    // sitting: the front legs stay straight while everything else tips back on to her haunches
+    const tip = -.5 * sit, low = 14 * sit, turn = (x, q) => [-42 + (x + 42) * Math.cos(tip) - (q + 34) * Math.sin(tip), -34 + low + (x + 42) * Math.sin(tip) + (q + 34) * Math.cos(tip)];
+    if (sit) for (const x of [34, 48]) { const a = turn(x, y + 2); limb(c, [a, [a[0] + 2, a[1] / 2], [a[0] + 3, -4]], 9, x === 34 ? g : d); }
+    c.save(); c.translate(-42, -34 + low); c.rotate(tip); c.translate(42, 34);
     line(c, [[-52, y - 2], [-88, y - 20 + Math.sin(t * 2) * 8], [-84, y - 70 + Math.sin(t * 2.4) * 10], [-104 + Math.sin(t * 1.6) * 10, y - 92]], 17); line(c, [[-52, y - 2], [-88, y - 20 + Math.sin(t * 2) * 8], [-84, y - 70 + Math.sin(t * 2.4) * 10], [-104 + Math.sin(t * 1.6) * 10, y - 92]], 9, d);
-    for (const [x, s] of [[-42, 0], [-26, 2], [34, 3.1], [48, 1]]) { const a = w ? Math.sin(p.phase * 1.6 + s) * 18 : 0; limb(c, [[x, y + 6], [x + a * .4 - 3, y + 26], [x + a, -4]], 9, s === 2 || s === 1 ? g : d); }
+    if (!sit) for (const [x, s] of [[-42, 0], [-26, 2], [34, 3.1], [48, 1]]) { const a = w ? Math.sin(p.phase * 1.6 + s) * 18 : 0; limb(c, [[x, y + 6], [x + a * .4 - 3, y + 26], [x + a, -4]], 9, s === 2 || s === 1 ? g : d); }
     blob(c, [[-58, y - 10], [-20, y - 22], [30, y - 16], [58, y - 22], [60, y + 6], [20, y + 10], [-30, y + 14], [-60, y + 8]], g, 7); for (const x of [-34, -14, 6, 26]) line(c, [[x, y - 17], [x + 4, y - 6]], 5, d);
-    c.save(); c.translate(72, y - 26); c.rotate(Math.sin(t * 1.3) * .08);
+    c.restore(); if (sit) { oval(c, -36, -31 * sit, 33, 30 * sit, g, 7); oval(c, -16, -7, 17 * sit, 6, g, 6); }
+    const head = turn(72 + sniff * 4, y - 26 + sniff * (24 + (p.calm ? 0 : Math.sin(t * 16) * 1.5))); c.save(); c.translate(...head); c.rotate(Math.sin(t * 1.3) * .08 + sniff * .25);
     poly(c, [[-22, -14], [-22, -46], [-2, -24]], g, 7); poly(c, [[6, -24], [26, -44], [24, -12]], g, 7); blob(c, [[-26, -16], [0, -28], [28, -16], [30, 6], [10, 20], [-12, 18], [-28, 4]], g, 7);
     if (p.blink) { line(c, [[-14, -4], [-3, -4]], 4); line(c, [[9, -4], [20, -4]], 4); } else { oval(c, -8, -4, 7, 8, '#ffd84a', 4); oval(c, 14, -4, 7, 8, '#ffd84a', 4); oval(c, -7, -4, 2, 7, INK, 0); oval(c, 15, -4, 2, 7, INK, 0); }
     blob(c, [[0, 4], [8, 4], [4, 9]], '#d98a8a', 3); for (const s of [-1, 1]) { line(c, [[4 + s * 12, 7], [4 + s * 34, 3]], 2, '#e9e4ef'); line(c, [[4 + s * 12, 10], [4 + s * 33, 14]], 2, '#e9e4ef'); }
     poly(c, [[-26, 4], [-25, -8], [-31, -14], [-34, -4]], g, 0);
     if (p.has === 'skimmer') { line(c, [[-22, 14], [46, 16]], 9); line(c, [[-22, 14], [46, 16]], 4, '#c9973f'); oval(c, 58, 18, 18, 12, '#d9ad55', 5); for (const q of [-7, 0, 7]) oval(c, 58 + q, 18, 2, 2, INK, 0); }
+    if (p.has === 'ring') { c.save(); c.translate(6, 26); ring(c); c.restore(); }
     if (p.has === 'wool') { oval(c, 6, 22, 17, 16, '#b6362f', 6); line(c, [[-6, 16], [6, 22], [16, 32]], 3, '#e06a5a'); line(c, [[-4, 28], [6, 20], [18, 16]], 3, '#7c1f22'); line(c, [[0, 36], [-30, 60], [-60, 66], [-110, 60 + Math.sin(t * 3) * 6]], 4, '#b6362f'); }
     c.restore();
   }
@@ -210,7 +220,7 @@ const Cast = (() => {
     bun(c) { blob(c, [[-34, 8], [-26, -18], [0, -28], [28, -18], [34, 8], [20, 20], [-20, 20]], '#d99a4e', 7); line(c, [[-14, -14], [2, -18], [14, -12]], 5, '#f3c988'); for (const [x, y] of [[-10, 0], [4, -4], [16, 4], [-20, 6]]) oval(c, x, y, 2.4, 1.8, '#8a4e1e', 0); },
     ref(c) { poly(c, [[-26, -36], [26, -32], [22, 36], [-30, 32]], '#efe0b8', 6); for (const y of [-20, -8, 4]) line(c, [[-18, y], [14, y + 2]], 4, '#5a4a58'); line(c, [[-14, 20], [-2, 12], [4, 22], [14, 14]], 4, '#3c4568'); oval(c, 12, 26, 9, 9, '#4f7a42', 5); }
   };
-  return { tobin, pel, tull, quibb, cat, crab, Items, line, oval, blob, poly };
+  return { tobin, pel, tull, quibb, cat, ring, crab, Items, line, oval, blob, poly };
 })();
 
 export { Cast, INK, STRIDE };

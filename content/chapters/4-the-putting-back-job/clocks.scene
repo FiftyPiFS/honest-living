@@ -135,9 +135,10 @@ use, use order [not plaque]
 use, use order [not is still-and-dark]
   run what-still-moves
 use, use order
-  set caged
   sound chime
-  wait 900
+  run cage-opens
+  set caged
+  wait 500
   tobin: It's opening. All by itself. Like a flower.
   wait 600
   gran: Oh, look at that.
@@ -265,7 +266,7 @@ use fen
   fen: She's jammed, love. She's not goin' anywhere.
 
 == gear-job
-  stroll fen 1820
+  stroll fen 1795
   run fen-up-to-wheel
   fen: Oh, you can see EVERYTHIN' up here!
   fen: Hold still, you great gold lump. One hatpin, best steel, right... in... the...

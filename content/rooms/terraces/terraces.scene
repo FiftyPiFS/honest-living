@@ -27,7 +27,8 @@ talk, use
   fen: In eleven generations, nobody's ever done one BACKWARDS.
   wait 400
   fen: Oh, I'm in. I am SO in. Let me get out of these shoes.
-  set fenin
+  fade
+    set fenin
   tobin: That's one.
 take
   fen: One does not TOUCH ze Madame.

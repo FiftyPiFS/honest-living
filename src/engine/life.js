@@ -102,7 +102,7 @@ const LIFE = (() => {
     for (let i = 0; i < 30; i++) tiny.push({ L: Cast.look(pick(['lady', 'toff', 'toff', 'clerk', 'parent', 'matron'])), x: rnd(140, 1950), y: 152, s: .25, v: 0, dir: Math.random() < .5 ? 1 : -1, fan: 1, phase: Math.random() * 6 });
   }
   function reset() {
-    room = G.room; folk = []; tiny = []; scene = chat = xp = null; crowded = false; nextBark = 2.5; clock = last = 0; nextExpress = 7; const C = CROWD[room]; if (!C) return; const n = calm ? 1 : Math.ceil(C.max * .7); for (let i = 0; i < n; i++) spawn(true);
+    room = G.room; folk = []; tiny = []; scene = chat = xp = null; crowded = false; nextBark = 2.5; clock = last = 0; nextExpress = 7; const C = CROWD[room]; if (!C) return; const n = calm ? Math.min(1, C.max) : Math.ceil(C.max * .7); for (let i = 0; i < n; i++) spawn(true);
     const small = (n, f) => { if (!calm) for (let i = 0; i < n; i++) tiny.push({ phase: Math.random() * 6, dir: Math.random() < .5 ? 1 : -1, ...f(i) }); };
     if (room === 'market') small(15, i => ({ L: Cast.look(pick(['matron', 'matron', 'oldboy', 'urchin', 'ragpicker', 'tough', 'lookout', 'parent']), 1), x: rnd(1030, 1530), y: [566, 448, 319][i % 3], s: .245, v: i % 5 === 0 ? 0 : rnd(16, 34), a: 1015, b: 1548, haze: 'rgba(44,98,102,.42)' }));
     if (room === 'falls') small(G.f.back ? 13 : 9, i => ({ L: Cast.look(pick(['toff', 'lady', 'lady', 'clerk', 'clerk', 'matron'])), x: rnd(150, 1950), y: 152, s: .25, v: rnd(20, 44), a: 100, b: 2000, haze: G.f.back ? 'rgba(150,80,110,.34)' : 'rgba(24,40,92,.55)' }));
@@ -127,7 +127,7 @@ const LIFE = (() => {
   function step(dt) {
     if (room !== G.room) reset(); const C = CROWD[room]; if (!C) return; clock += dt; const W = ROOMS[room].w, stopped = room === 'train' && anim.speed < .05;
     if (G.f.wet && room === 'falls' && !crowded && anim.water > .55) gather(false);
-    const max = calm ? 1 : crowded ? 1 : C.max; if (!busy && clock - last > 1.1 && folk.filter(f => !f.fan).length < max) { last = clock + (folk.length < max * .7 ? -.6 : rnd(0, 1.2)); spawn(); }
+    const max = calm ? Math.min(1, C.max) : crowded ? 1 : C.max; if (!busy && clock - last > 1.1 && folk.filter(f => !f.fan).length < max) { last = clock + (folk.length < max * .7 ? -.6 : rnd(0, 1.2)); spawn(); }
     for (const w of folk) {
       if (w === chat) { w.walk = 0; continue; }
       if (w.fan) { const d = w.goal - w.x; if (Math.abs(d) > 8) { w.dir = d > 0 ? 1 : -1; w.walk = 1; w.x += w.dir * w.v * dt; w.phase += w.v * dt * .6 * Math.PI / (STRIDE * size(w)); } else { w.walk = 0; w.cheer = Math.sin(T * .7 + w.goal) > .1; w.dir = w.x < 1090 ? 1 : -1; } }

@@ -11,6 +11,11 @@ const room_market = {
     { who: 'holm', x: 1240, y: 838, s: .84, h: 370, when: () => F().ending, pose: () => ({ nopen: 1 }) },
     { who: 'maddock', x: 700, y: 846, s: .9, h: 350, when: () => F().ending, pose: () => ({ coat: 1 }) }
   ],
+  props: [
+    { im: 'market_nored.webp', at: [1060, 690], when: () => F().wool && !F().woolback },
+    { im: 'market_clockgoing.webp', at: [890, 260], when: () => F().clockback },
+    { im: 'market_nostar.webp', at: [1760, 400], when: () => F().ch5 && !F().starback }
+  ],
   signs: [['city', 1190, 150, 210, 155]],
   spots: [
     ['cuthbert', 'Small Cuthbert', 1420, 480, 165, 370, [1360, 880], () => F().ch3 && !F().guard && !F().ch5],

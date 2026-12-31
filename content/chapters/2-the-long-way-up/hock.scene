@@ -1,44 +1,5 @@
 // Mother Sallow's
 
-# pcat
-talk, use [wick]
-  tobin: She's retired.
-talk, use [not wickask]
-  tobin: She's looking at those rings on the counter. I don't like how she's looking at those rings.
-  sallow: Is that YOUR cat?
-  tobin: ...We've been seen together.
-talk, use
-  tobin: Evidence. See those rings? They're Mother Sallow's. They're VERY precious to her. You're absolutely NOT to touch the good one.
-  wait 400
-  sallow: What are you telling it for?
-  tobin: She only steals things that are worth it. She's got standards.
-  sound meow
-  stroll evidence 420
-  run cat-jumps-up
-  sound step
-  sallow: It's on my COUNTER.
-  tobin: Shh. She's working.
-  wait 900
-  tobin: Not the red one. She sniffed it, and she looked insulted.
-  wait 600
-  tobin: Not the blue one. She sat on it.
-  wait 700
-  sound snip
-  tobin: The green one! She's got the green one!
-  sallow: HOLD THAT CAT!
-  sound meow
-  run cat-runs-off
-  wait 500
-  tobin: Evidence. Drop it. DROP it. ...She's dropped it. She's only in it for the chase.
-  sallow: The green one. Well, I'll be redeemed. Thirty years in the trade, and I'm out-valued by a cat.
-  sallow: Here. One wick. If anybody asks, you found it down the side of something.
-  borrow wick
-  set wick
-  tobin: It's not mine either, Mother Sallow. It's going back where it came from.
-  sallow: You're not very good at being a Latch, are you?
-  tobin: No. I'm getting worse every day.
-  run cat-comes-back
-
 # sallow
 talk, use, use pole [wick]
   * Do you ever give anything back?
