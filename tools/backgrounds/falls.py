@@ -101,7 +101,7 @@ S=Soup(); [S.box((8.0,.9+i*.32,.1+i*.26),(1.7,.36,.28),(0,0,R.uniform(-.02,.02))
 sign('UP TO THE HALT',(8.0,.62,2.62),1.7,.34,M['woodp'],M['cream'],.18,.03,1); [cyl('sp',(x,.66,0),(x,.66,2.6),.05,M['wood'],8,1) for x in(7.3,8.7)]
 # left way
 wall('lw',-10,-7.1,0,6,2.9,M['stone'],[(-8.1,.8,1.8)],idx=1); box('lk',(-8.1,3.7,2),(2.4,.1,5),M['dark'],bevel=0,idx=1); light('POINT',(-8.1,3.2,1.5),'#c8f07a',25,.3)
-sign('To the Edge',(-8.1,2.4,2.9),1.5,.32,M['wood'],M['cream'],.2,-.04,1); vines([(-9.4,2.5,3.7),(-8,2.4,3.35),(-6.7,2.4,3.6)],M['leaf'],M['bulb'],M['stem'],18,5,.6,5,1)
+sign('To the EDGE',(-6.68,2.22,3.72),1.1,.5,M['paper'],M['ink'],.18,-.03,1); vines([(-9.4,2.5,3.7),(-8,2.4,3.35),(-6.7,2.4,3.6)],M['leaf'],M['bulb'],M['stem'],18,5,.6,5,1)
 lathe('fp',[(.8,0),(.8,.3),(.62,.45),(.58,.6),(.56,6)],(-4.6,-4.6,0),M['stone'],12,idx=2,smooth=False); barrel((4.3,-4.3,0),M['wood'],M['iron'],1.0,.4,idx=2)
 cam((0,-11.5,2.9),(0,3,1.75),33,W,H)
 dump('falls',{'marl':(-4.15,1.75,0),'kiosk':(kx,ky-.6,1.8),'glass':(kx,ky+.3,1.7),'stove':(-3.55,1.3,.5),'scope':(-1.6,2,1.05),'sign':(1.55,2.6,.85),'signal':(gx,gy-.35,3.0),'post':(gx,gy,0),'sluice':(wx,wy-.42,1.15),'steps':(8,.9,0),'left':(-8.1,2.7,0),'lip0':(CX-2.9,17.3,4.4),'lip1':(CX+2.9,17.3,4.4),'bot0':(CX-2.9,17.3,-7),'bot1':(CX+2.9,17.3,-7),'via':(0,13.6,vz+.4),'pipes':(CX+5,15,3.6)})
@@ -109,6 +109,8 @@ from grime import *
 G=junkmats(); dirty(.95,soft=('cream','paper','ink'),skip=('ice',))
 filthyfloor(-7.5,7.8,-4.2,2.0,24,G,1); gutter(-6.6,7,2.4,G,1); litter(-7.5,7.8,-4,2.2,200,G,1)
 heap((-2.65,2.05),.5,.42,G,3,1,30); heap((4.7,2.0),.74,.66,G,8,1,50); heap((-6.6,1.5),.42,.3,G,15,1,16); bedding((2.35,1.95,.03),G,1,4,1.1); bucket((-4.05,1.15,0),G,1); boards((-5.0,1.36,.35),.7,.4,G,2,1,3); boards((7.05,2.3,2.2),.9,1.1,G,4,1,6)
+# the rest of the sign to the Edge: its backing, small print and arrow. Last, so that the litter stays where it was
+box('eb',(-6.68,2.26,3.72),(1.22,.05,.62),M['woodb'],(0,-.03,0),idx=1); text('no refunds',(-6.55,2.17,3.55),.085,M['ink'],(pi/2,-.03,0)).pass_index=1; [box('ea',c,(w_,.012,.022),M['ink'],(0,a_,0),0,idx=1) for c,w_,a_ in (((-7.0,2.17,3.56),.24,-.03),((-7.09,2.17,3.585),.09,-.75),((-7.09,2.17,3.53),.09,.7))]
 base=set(D.objects)
 if 'night' in which:
     sky([(0,'#1c3452'),(.35,'#24446a'),(.55,'#1b2c52'),(1,'#0b1230')],1.0); 

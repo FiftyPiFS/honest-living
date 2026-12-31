@@ -102,6 +102,8 @@ webp quality is 80 to 90, set in each line. `drill_r0-4` replace the area 740 x 
 
 ## Adding a sign
 
+Make it the way whoever put it up there would have: Sump Street ropes up odd boards, the Edge hangs out a bedsheet, the Office of Days has gilt and velvet. No two places should have the same one.
+
 In the room's section of the script, put a line like this just before `dirty(...)`, so it gets weathered like the rest. For a clean sign, put it just before `end(...)`, or before the `shoot(...)` call in the older scripts.
 
 ```python
@@ -115,6 +117,7 @@ sign('NO CREDIT\nNo. Not even you.', (-.6, 2.2, 2.6), 1.6, .5, M['wood'], M['cre
 - `text(...)` in lib.py writes letters straight onto a surface. market.py and edge.py name their materials directly (`wood`, not `M['wood']`), and need `from lib2 import sign` near the top
 - Fonts: `fonts/chelsea.ttf` (signs) and `fonts/elite.ttf` (typed notices). Add `font='fonts/elite.ttf'` to switch
 - A new object uses up some random numbers, so small scattered things built after it can shift. Add signs late in the scene to avoid it
+- A sign that only appears later in the story needs a picture of its own. The harbour's tram stop is built after the main render, rendered again as `out/harbour_tram.png`, and post2.py keeps only what changed, as `harbour_tram.webp`
 - To make it clickable or readable in the game, add it to the room's `spots` list in the game's code as well
 
 ## What no longer exists

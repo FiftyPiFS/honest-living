@@ -15,6 +15,9 @@ def go(wh):
     if 'harbour' in wh:
         im=rd('out/harbour.png')[...,:3]; a=ax('out/harbour_aux.png',im.shape); d=ax('out/harbour_d.png',im.shape)[...,2]*200; near=np.where(d<175,d,0); im=fog(lift(im,.84),near,(.80,.72,.78),28,150,.52); im=fin(im,sat=1.12); web('site/harbour.webp',im); fg('harbour_fg',im,a[...,0])
         web('site/harbour_mid.webp',np.dstack([im,np.clip((78-d)/4,0,1)]),84); web('site/harbour_near.webp',np.dstack([im,np.clip((21-d)/1.5,0,1)]),86)
+        # the tram stop: only what it changes, its shadow included, with everything else see-through
+        t=rd('out/harbour_tram.png')[...,:3]; t=fin(fog(lift(t,.84),near,(.80,.72,.78),28,150,.52),sat=1.12); c=cv2.GaussianBlur(np.abs(t-im).max(2),(0,0),2.5); h,w=c.shape; hit=(c>.035).astype(np.uint8); hit[:,int(w*.17):]=0; hit[:int(h*.55)]=0; hit[int(h*.86):]=0
+        n,lab,st,_=cv2.connectedComponentsWithStats(hit); big=lab==1+st[1:,4].argmax(); m=cv2.GaussianBlur(cv2.dilate(big.astype(np.float32),np.ones((7,7))),(0,0),2); web('site/harbour_tram.webp',np.dstack([t,m]),88)
     if 'rock' in wh:
         im=rd('out/rock.png')[...,:3]; a=ax('out/rock_aux.png',im.shape); im=fin(lift(im,.90),sat=1.08); web('site/rock.webp',im); fg('rock_fg',im,a[...,0]); cv2.imwrite('site/rock_mid.webp',np.dstack([cv2.imread('site/rock.webp'),(np.clip((44.6-a[...,2]*45)/3,0,1)*255).astype(np.uint8)]),[cv2.IMWRITE_WEBP_QUALITY,86])
     for n,g in (('ship',.92),('train',.86)):

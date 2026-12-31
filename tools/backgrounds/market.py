@@ -162,6 +162,11 @@ boards((4.1,3.2,1.95),1.0,.95,G,4,seed=2); boards((-3.65,2.40,.52),.62,.62,G,3,s
 S=Soup(); [S.box((-3.35+i*.33,2.36+.02*i,3.0+.02*(i%2)),(.36,.5,.03),(-.2,.1*(i%3-1),.1*(i%2)),.02) for i in range(3)]; S.done('rp',G['tin'],.004)
 bucket((-2.45,1.95,0),G); bucket((3.05,1.95,0),G)
 tarp([(3.9,2.4,3.12),(4.7,2.4,3.16),(4.75,1.5,2.82),(3.95,1.5,2.78)],G['rag2'],seed=5,nx=12,ny=8)
+# way to the Second Cistern: whatever boards came to hand, roped up under the arch. Last, so that nothing else shifts
+for c,w_,h_,m,t,sz,a_ in (((.52,2.84,3.98),1.12,.36,woodp,'SECOND',.27,.05),((.66,2.82,3.56),1.36,.38,wood,'CISTERN',.29,-.035)):
+    box('cs',c,(w_,.05,h_),m,(0,a_,0),j=.012); text(t,(c[0],c[1]-.04,c[2]),sz,cream,(pi/2,a_,0))
+for a,b in (((.14,3.0,4.5),(.12,2.86,4.12)),((.96,3.0,4.5),(.94,2.86,4.08)),((.2,2.86,3.82),(.18,2.84,3.72)),((1.0,2.86,3.78),(1.02,2.84,3.74))): tube('cr',[a,((a[0]+b[0])/2+.015,(a[1]+b[1])/2,(a[2]+b[2])/2),b],.016,rope)
+box('cg',(.98,2.78,3.33),(.74,.02,.17),paper,(0,.07,0),.002); text('mind the goose',(.98,2.765,3.33),.1,ink,(pi/2,.07,0))
 pts={'quibb':(bx,by-.2,1.16),'qw0':(bx-.7,by-.5,1.16),'qw1':(bx+.7,by-.5,2.28),'pel':(-1.25,2.05,.5),'pelf':(-1.25,2.0,0),'tull':(sx+.05,sy+.35,1.1),'tc':(sx,sy-.6,1.1),'cat':(1.4,2.1,2.8),'fry':(sx+.75,sy-.15,1.42),'buns':(sx-.7,sy-.3,1.25),'clock':(-1.72,3.5,3.05),'stairs':(-6.35,3.9,0),'edge':(7.15,3.9,0),'arch':(.6,4.2,1.5),'pole':(bx+1.3,by-.7,1.3),'bell':(bx+.55,by-.72,1.25),'wool':(-.55,2.1,.25),'loor':(bx,by-.7,0),'sign':(bx,by-.8,2.7),'g1':(0,-2.6,0),'g0':(0,2.4,0),'gl':(-7,2.4,0),'gr':(7.1,2.4,0),'k1':(0,-1,0),'k2':(0,-1,1.35),'k3':(0,2.2,0),'k4':(0,2.2,1.35),'rail':(.6,4.8,.62)}
 json.dump(project(pts),open('out/market.json','w')); print(open('out/market.json').read())
 shoot(ROOT+'/out/market.png',spp,pct); aux(ROOT+'/out/market_aux.png',45,pct)

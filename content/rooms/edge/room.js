@@ -7,7 +7,7 @@ const room_edge = {
   tint: ['rgba(255,150,130,.10)', 'rgba(44,26,92,.42)'], rim: '#ff9f86', glows: [],
   npcs: [{ who: 'nobby', x: 250, y: 852, s: .86, h: 360, when: () => F().ch5 && !F().ending, pose: () => ({}) }],
   pieces: { notice: () => overlay(`<div class="bill"><h3>By proclamation of the Astronomer Royal</h3><h2>The Day of Filius is cancelled</h2><p>For the better alignment of the heavens, tomorrow shall not take place.</p><p>All rents, debts and leases falling due the day after shall be due <b>tomorrow</b>, which is now the day after.</p><p>Persons of the lower levels unable to pay shall vacate the lower levels.</p><p class="seal">Office of Days, Solgram<br>By order, C. Holm, Deputy Registrar</p></div>`, 'Put it down') },
-  signs: [{ to: 'exit', at: [112, 440], w: 212, text: 'SUMP STREET', small: 'away from the edge', points: 'left', tilt: -.03 }, { to: 'pipepath', at: [2008, 575], w: 172, text: 'EDGE-FALL', small: 'along the pipe', points: 'right', tilt: .03 }],
+  signs: [['exit', 5, 350, 185, 150], ['pipepath', 1930, 590, 170, 75]],
   spots: [
     ['nobby', 'the resident', 175, 520, 150, 340, [420, 880], () => F().ch5 && !F().ending],
     ['valve', 'valve box', 1375, 640, 150, 190, [1500, 880]],

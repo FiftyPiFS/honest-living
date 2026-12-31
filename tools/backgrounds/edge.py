@@ -140,6 +140,12 @@ filthyfloor(-6.8,7.5,-4.2,2.5,24,G); gutter(3.8,8,2.55,G); litter(-6.8,7.5,-4,2.
 heap((6.95,2.05),.7,.66,G,3,n=48); heap((-3.05,2.4),.5,.42,G,8,n=30); heap((-6.6,.6),.5,.34,G,23,n=22); soak(4.75,2.68,1.9,4.2,.09,G,3); soak(6.75,2.68,.2,4.4,.12,G,5); heap((3.85,2.35),.34,.2,G,14,n=14)
 tarp([(-7.0,3.1,1.95),(-5.35,3.05,1.75),(-5.25,1.75,1.12),(-7.0,1.7,1.2)],G['tarp'],seed=2); cyl('tp',(-5.25,1.75,0),(-5.25,1.75,1.15),.035,G['board'],7); rag((-4.2,2.15,.49),(1.35,.44),G['rag2'],.16,5); bucket((-2.7,2.2,0),G)
 boards((7.35,2.58,2.4),1.1,1.0,G,4,seed=3)
+# back to Sump Street: somebody's bedsheet, on a pole over the way through. Both signs are last, so that nothing else shifts
+cyl('bsp',(-6.98,.32,3.12),(-5.3,.28,3.04),.03,G['board'],7); cloth((-5.86,.3,3.08),1.14,.84,mat('sheet','#c9bb9c','#8d7f69',.95,scale=5,bump=.25),.035,4)
+text('SUMP ST.',(-5.86,.19,2.79),.225,ink,(pi/2,.05,0)); [box('ar',c,(w_,.012,.04),ink,(0,a_,0),0) for c,w_,a_ in (((-5.86,.19,2.52),.62,.03),((-6.10,.19,2.565),.16,-.72),((-6.10,.19,2.465),.16,.72))]
+# along the pipe to the Edge-fall: a pipe-fitter's plate, clamped on and riveted
+box('ep',(6.96,2.33,1.16),(1.12,.04,.5),iron,(0,-.03,0)); [box('es',(x,2.40,.82),(.07,.05,.72),rust) for x in (6.6,7.3)]; [lathe('er',[(.09,-.06),(.14,-.06),(.14,.06),(.09,.06),(.09,-.06)],(x,2.52,.52),iron,14,(0,pi/2,0)) for x in (6.6,7.3)]
+[lathe('ev',[(0,0),(.026,0),(.02,.014),(0,.018)],(6.96+a*.5,2.305,1.16+b*.19),brass,8,(pi/2,0,0)) for a in (-1,1) for b in (-1,1)]; text('EDGE-FALL',(6.96,2.295,1.25),.185,cream,(pi/2,-.03,0)); [box('ea',c,(w_,.012,.03),cream,(0,a_,0),0) for c,w_,a_ in (((6.93,2.30,1.03),.56,-.03),((7.15,2.30,1.075),.15,.75),((7.15,2.30,.995),.15,-.75))]
 pts={'lampglass':(px,py,hz),'post':(px,py-.1,1.3),'postf':(px,py-.4,0),'valve':(2.72,1.25,.36),'valvetop':(2.72,1.6,1.02),'valvef':(2.72,1.2,0),'notice':(nx_,f,nz_),'n0':(nx_-.6,f,nz_-.8),'n1':(nx_+.6,f,nz_+.8),'hole':(4.62,2.66,1.35),'bench':(-4.2,2.2,.5),'gap':(-1.7,2.9,.6),'exit':(-6.8,1.0,0),'exitm':(-6.7,1.0,1.3),'g0':(0,2.4,0),'g1':(0,-2.6,0),'gl':(-6.4,1,0),'gr':(6.3,2.2,0),'k1':(0,-1,0),'k2':(0,-1,1.35),'crate':(-6,2,.7),'kelp':(-1,5,3)}
 json.dump(project(pts),open('out/edge.json','w')); print(open('out/edge.json').read())
 if 'off' in which: shoot(ROOT+'/out/edge_off.png',spp,pct); aux(ROOT+'/out/edge_aux.png',45,pct)
