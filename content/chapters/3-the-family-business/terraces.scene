@@ -1,0 +1,110 @@
+// The Upper Terraces
+
+# fen
+talk, use [ladyhappy]
+  tobin: Auntie Fen? She's gone. She doesn't want the hat.
+  fen: ...Say zat again?
+  tobin: She's got the real parrot back, so she doesn't need one on a hat.
+  wait 500
+  fen: Eleven weeks. Eleven weeks I've been sewin' feathers on that woman's bonnet, and callin' it chic.
+  fen: I'm so BORED, Tobe. I'm so bored I've been payin' my TAXES.
+  tobin: I need you for a job.
+  fen: Now you're talkin'. What're we takin'?
+  tobin: We're not taking anything. We're putting something back.
+  wait 1200
+  fen: Puttin' it BACK.
+  tobin: In the most guarded vault in Solgram. In the dark. Past everyone. And nobody'd ever know we'd been.
+  wait 800
+  fen: ...That's never been done.
+  tobin: No.
+  fen: In eleven generations, nobody's ever done one BACKWARDS.
+  wait 400
+  fen: Oh, I'm in. I am SO in. Let me get out of these shoes.
+  set fenin
+  tobin: That's one.
+talk, use [metfen]
+  * Auntie Fen, PLEASE.
+    fen: Shh! I've a fittin' in five minutes!
+  * What's the hat for?
+    fen: It's for 'er Ladyship. She's lost her parrot, an' she wants one on a hat, to remember it by. I'm not free till it's done.
+    fen: An' it'll never be done, because every time I show her she cries on it, an' the dye runs.
+    set parrotknow
+  * Aren't you happy here?
+    fen: I've got a shop. I've got a name. I've got a CAT-FLAP. It's everythin' I ever wanted to steal.
+    wait 400
+    fen: It's a bit quiet.
+  * Bye, Madame. (end)
+    fen: Au revoir, small smelly boy.
+talk, use
+  set metfen
+  tobin: Auntie Fen?
+  fen: Pardon? I do not know zis name. I am Madame de Latche. From Paree.
+  tobin: Where's Paree?
+  wait 600
+  fen: ...It's abroad.
+  tobin: You've got your hat on backwards, Auntie Fen. And you've got the Sump Street clock's little hand in your hair.
+  fen: KEEP YOUR VOICE DOWN! D'you know how long it's took me to be respectable? I've been respectable for SEVEN MONTHS! I've got GLOVES!
+  tobin: I need your help.
+  fen: I've got customers. I've got 'er Ladyship there, waitin' on a hat. Come back when I'm not legitimate.
+use parrot
+  fen: Not on ME! Give it to HER! Quick, before she orders a matching muff!
+
+# lady
+talk, use
+  set parrotknow
+  [ladyhappy]
+    lady: He said it! He said it AGAIN!
+    parrot: MIND THE STEP, REGINALD!
+    lady: He's a little louder than I remember.
+    stop
+  * Are you all right, my lady?
+    lady: I've lost Percival.
+    tobin: Is that your husband?
+    lady: Good heavens, no. I know exactly where HE is. Percival is my parrot.
+    lady: He went out of the window on the first of the month. I have offered a reward. I have had a man paint it on the clouds.
+  * How would I know him?
+    lady: He only ever says one thing. My late uncle Reginald taught him. Reginald was about to go down to the cellar, and Percival was trying to help.
+    lady: 'Mind the step, Reginald.'
+    wait 400
+    lady: He didn't, of course.
+    set phrase
+    lady: It's all I have left of either of them.
+  * What if somebody found him? [parrotseen]
+    lady: If you could bring him back to me, I should be so happy that I shouldn't need this dreadful hat.
+  * Goodnight, my lady. (end)
+    lady: Is it? Nobody's said.
+use parrot
+  tobin: My lady? Is this Percival?
+  lady: ...It can't be. He's so RED. Percival, darling, is it you?
+  parrot: WHAT GULL?
+  lady: Oh.
+  wait 600
+  tobin: Go on. Mind the...
+  parrot: ...
+  wait 500
+  parrot: Mind the step, Reginald.
+  wait 900
+  return parrot
+  lady: Oh. Oh, there you ARE.
+  lady: How can I ever repay you? Would you like money? People do seem to.
+  tobin: No, thank you. Could you just tell Madame de Latche you don't need the hat?
+  lady: The hat? Good heavens. I'd forgotten the hat. It was a dreadful hat.
+  set ladyhappy
+
+# down
+use
+  enter market 400 850
+
+# tstop
+look [tram]
+  tobin: The tram. She's waiting. He rings the bell every time he thinks nobody's listening.
+look
+  tobin: 'Harbour and Clink.' There's a tram stop, and rails, and no tram. And a lot of people looking at their watches, which have all stopped being right.
+use [not tram]
+  tobin: Excuse me, when's the next tram?
+  crowd: There ISN'T one. There's no DRIVER. They've been short of drivers since the last one went... since he went wrong.
+  set tramknow
+  tobin: Went wrong how?
+  crowd: He just stopped. He used to go down and look at where that waterfall was.
+use
+  go tram-menu

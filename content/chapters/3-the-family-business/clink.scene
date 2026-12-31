@@ -1,0 +1,186 @@
+// The Clink
+
+# gran
+talk, use [granin]
+  gran: I'm in, aren't I? Get the paperwork done. I've never been let out by the FRONT before.
+talk, use
+  * Gran, I need you for a job. [not put]
+    gran: At last! I've been waiting twelve years to hear you say that! What are we having away?
+    tobin: Nothing. I've got to put a day back in the Almanac.
+    wait 900
+    gran: Back.
+    tobin: Yes.
+    gran: You want ME. 'Fingers' Latch. To break into the Office of Days. And LEAVE something.
+    tobin: It's harder than taking, Gran.
+    gran: It is NOT. Any fool can leave a thing. I've left husbands.
+    wait 400
+    gran: Prove it. Here's my thimble. You put that back in my pocket without me feeling it, and I'll come.
+    set put
+    borrow thimble
+  * Any advice? [put]
+    gran: I'll feel it if I'm paying attention. And I'm ALWAYS paying attention.
+    wait 400
+    gran: Except when that daft lump tells the one about the Bishop. I can't help it. I cry.
+  * What's it like, being the best thief in Solgram?
+    gran: Lonely, if you want to know. You can't ever tell anyone the good ones.
+  * Why did you want to teach me?
+    gran: Because you'd got the hands. I saw you put a baby bird back in a nest once. The mother never looked round.
+    wait 500
+    gran: I thought, what a WASTE.
+  * Bye, Gran. (end)
+    gran: Stand up straight. Not THAT straight, you look like a witness.
+use thimble [not is laughing]
+  tobin: I'll just...
+  gran: I felt that.
+  tobin: I haven't done anything yet!
+  gran: I felt you THINK it.
+  tobin: She's paying too much attention. I'd need her to be laughing. REALLY laughing.
+use thimble
+  set thimbled
+  reach 700
+  return thimble
+  wait 600
+  gran: Oh dear. Oh, my. Soup! ...Right. Come on, then, boy. Let's see you try it.
+  tobin: I've done it.
+  gran: Don't be silly. I'd have...
+  wait 900
+  gran: ...
+  wait 900
+  gran: Well, I'll be HANGED.
+  maddock: You very nearly were, Mam!
+  gran: He put it BACK. In MY pocket. In front of my FACE. Forty years, nobody's had a hand in this pocket that I didn't break.
+  wait 500
+  gran: You're right. It IS harder. When you take a thing, you only have to be gone. When you put it back, you've got to CARE where it goes.
+  wait 400
+  gran: I'm in.
+  set granin
+
+# maddock
+talk, use [coatback]
+  * What's the matter? [not spoonok and not has spoon]
+    maddock: I put my hand in the inside pocket. The one I never use. There's a hole in it, so I sewed it up, so I'd not lose anything.
+    wait 500
+    maddock: Look.
+    tobin: It's a spoon.
+    maddock: It's PEL'S. I gave it her back, and then I took it again, on the way out the door. She never said a word. She just put one less out, next time.
+    wait 800
+    maddock: I've been sat here thinking it's a laugh, being me. It's not that good a laugh, Tobe. I'm fifty-one. I'm TIRED of it.
+    wait 600
+    tobin: That's what she's been waiting for.
+    maddock: What is?
+    tobin: You being tired of it. Can I have the spoon?
+    borrow spoon
+    maddock: Tell her... no. Don't tell her anything. Just put it back in the drawer.
+  * Tell the one about the Bishop's silver. [put and not thimbled]
+    go silver
+  * Are you ready? [spoonok]
+    maddock: I was born ready, Tobe. I was born with the midwife's watch.
+  * Bye, Uncle Maddock. (end)
+    maddock: Mind how you go. And whose, ha ha. ...Sorry. Habit.
+talk, use
+  * Uncle Maddock, I need your help.
+    maddock: Tobe! My favourite nephew! What is it, a lookout? A leg-up? You want a small horse?
+    tobin: I'm doing a job. I want to put something back.
+    wait 500
+    maddock: ...Is that code?
+    tobin: No.
+    maddock: Ha! HAHAHA! Puttin' it... Mam! MAM! Tobe's told a joke!
+  * Aunt Pel would have to vouch for you. [form12]
+    maddock: Pel? Oh. No. She won't, Tobe.
+    tobin: Why not?
+    maddock: She fed me for eleven years. I took her spoons.
+    wait 400
+    maddock: I don't know why. I had a spoon.
+    set pelspoon
+  * Tell the one about the Bishop's silver. [put and not thimbled]
+    go silver
+  * What's it like in here?
+    maddock: It's all right. It's dry. You get used to it.
+    wait 600
+    maddock: You get used to it, Tobe. That's what's wrong with it. ...I miss my coat.
+    set coatmiss
+  * Bye, Uncle Maddock. (end)
+    maddock: See you Gratia!
+use coat
+  tobin: I brought you something.
+  wait 400
+  maddock: Is that... that's my COAT. That's my coat, Tobe! How d'you get it off Sallow? What did you have to give her?
+  tobin: I just asked. She lent it. She said you can keep it, if you do something good in it.
+  lose coat
+  set coatback
+  settle coat
+  wait 500
+  maddock: Something good. In THIS? It'll think I've died.
+  wait 400
+  maddock: Look at that. Thirty-one pockets. There's my jemmy, there's my other jemmy, there's my...
+  wait 900
+  maddock: ...Oh.
+use spoon
+  maddock: Don't show it me, Tobe. Just take it back.
+use thimble
+  maddock: Not me, Tobe! You want to do HER!
+
+# grice
+talk, use [freed]
+  grice: It's very quiet. I've put the kettle on for four, out of habit.
+talk, use
+  * If nobody's served today, why are they here? [not form12 and boardseen] (end)
+    grice: I'm sorry?
+    tobin: They're in for days. So many days each. And today isn't a day. So they can't be serving it.
+    wait 700
+    grice: Oh dear.
+    tobin: So today they're just... two people you've locked in a room.
+    wait 900
+    grice: Oh, DEAR. Oh, that's terrible. That's kidnap. I've been kidnapping people since BREAKFAST.
+    tobin: It's all right, Mr Grice.
+    grice: It's NOT all right! I gave them PORRIDGE!
+    grice: There's a form. There's always a form. Form Twelve, Release for Want of a Day. I'll need somebody respectable to say they'll keep an eye on them. Somebody I can believe.
+    set form12
+    gain release
+  * Who counts as respectable? [form12 and not has signedrelease]
+    grice: Somebody who tells the truth when it's awkward. I'd take a bishop at a pinch. But if I had my choice, it'd be Pel.
+  * Is Gran behaving?
+    grice: She's been teaching the others whist. She now owns the building.
+  * Can't you just let them out?
+    grice: I'd love to. I've got the key here. But they've got to be let out PROPERLY, young Tobin, or it doesn't count. You know about that.
+    tobin: ...Yes. I do, actually.
+  * Bye, Mr Grice. (end)
+    grice: Have a biscuit. Have two, there's no today, they won't show up.
+use release
+  grice: It wants signing, young Tobin. By somebody I can believe.
+use signedrelease [not granin]
+  grice: Pel's signed it! For the pair of them! Well, that's good enough for me. Are they both ready to come?
+  gran: I'm not going ANYWHERE till this boy shows me what he's made of!
+  grice: ...I'll wait, shall I?
+use signedrelease [not coatback]
+  grice: That's in order. But your uncle's in no hurry. He's asleep.
+use signedrelease
+  sound snip
+  grice: 'I'll watch the pair of them. Pel.' Oh, well, that's that, then. That's better than a wall.
+  lose signedrelease
+  grice: I'm letting you out, Mrs Latch. Mr Latch. I'm dreadfully sorry about today.
+  gran: You've nothing to be sorry for. You're a terrible gaoler, and a lovely man. I'll be back for the whist.
+  maddock: By the FRONT door! Mam, we're going out by the FRONT!
+  gran: Don't touch anything on the way. We've got standards now. It's horrible.
+  fade
+    set freed
+  [fenin]
+    tobin: Two out of the Clink, and one out of a hat shop. That's everybody. They've gone on ahead, back to ours.
+  otherwise
+    tobin: Two out of the Clink. Now there's only Auntie Fen.
+  grice: Good luck, young Tobin. Whatever it is. I shan't ask. I'll just hope.
+
+# gout
+use
+  go tram-menu
+
+== silver
+  run story-starts
+  maddock: The BISHOP'S SILVER! Well. It's a Gratia, right, and there's twelve of 'em round the table, and your gran's come as the soup...
+  gran: Hee hee. I DID come as the soup.
+  maddock: ...and he's got his eyes shut, and he's going 'For what we are about to receive...'
+  gran: HA! And I went...
+  maddock: And she WENT...
+  gran: 'Not if I receive it FIRST!' HAHAHA! Oh, my ribs!
+  run story-ends
+  end

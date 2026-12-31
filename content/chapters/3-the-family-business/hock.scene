@@ -1,0 +1,50 @@
+// Mother Sallow's
+
+# sallow
+talk, use, use pole
+  * I've got a ticket for this. [has pawn]
+    sallow: N. Harbin. One bell. I've had folk try to buy that. I've told them it's not for sale.
+    sallow: He used to let me on without a ticket, when my knees were bad.
+    lose pawn
+    borrow trambell
+    sallow: No charge. Don't tell ANYBODY.
+  * Could I have Uncle Maddock's coat? [not coat]
+    go coat-talk
+  * Is Cuthbert working out?
+    sallow: He said 'good evening' to me. In that voice. I've not felt so safe since my husband left.
+    cuthbert: It's a nice door.
+    sallow: I'm keeping him. I don't care what day it is.
+  * Bye, Mother Sallow. (end)
+    sallow: Show me your hands. ...Oh, never mind. Go on.
+use pawn
+  sallow: N. Harbin. One bell. I've had folk try to buy that. I've told them it's not for sale.
+  sallow: He used to let me on without a ticket, when my knees were bad.
+  lose pawn
+  borrow trambell
+  sallow: No charge. Don't tell ANYBODY.
+use parrot
+  sallow: Two shillings. Five, if you can get it to stop.
+
+# hcoat
+take, use
+  go coat-talk
+
+# hout
+use
+  enter cistern 1930 870 left
+
+== coat-talk [coat]
+  stop
+
+== coat-talk
+  sallow: That's four pounds two and six with the interest.
+  tobin: I haven't got four pounds two and six. I've got a badge and a cat.
+  wait 400
+  sallow: What's he want it for? He's in the Clink.
+  tobin: I want to ask him to do something good, and I think he'd be braver in his coat.
+  wait 900
+  sallow: Something good. Maddock Latch.
+  sallow: ...He did cry, you know. I told you it was a shilling for the crying. It wasn't. I just couldn't stand it.
+  sallow: Take it. LENT. If he does something good in it, he can keep the thing.
+  set coat
+  borrow coat

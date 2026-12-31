@@ -40,19 +40,6 @@ t('orr', 2, f => any('rock', 'dome') && f.domeopen && !f.orrery, "Set the great 
 t('sign2', 2, f => any('rock', 'dome') && f.warm && f.inkok && f.orrery && !f.signed, "Get the form signed!", "Talk to Dame Ferrant.");
 t('home', 2, f => any('rock', 'dome') && f.signed, "Back to the ship, and home.");
 t('sluice', 2, f => at('falls') && f.back, "Make the city notice today.", "I've got a key.", "Use the key on the sluice wheel.");
-// three
-t('q3', 3, f => !f.badge, "Find out where a signed day goes.", "Mrs Quibb.");
-t('up', 3, f => f.badge && !f.climbed, "Go up the stairs. All two hundred and twelve.", "On the left of Sump Street.");
-t('crew', 3, f => f.climbed && !(f.freed && f.fenin), "Get the family together: Gran, Uncle Maddock and Auntie Fen.", "Gran and Uncle Maddock are in the Clink. You need the tram for that.", "Auntie Fen's on the terraces, pretending not to be.");
-t('tram', 3, f => f.climbed && !f.tram, "Get the tram running.", "It hasn't got a driver. Ask at the tram stop.", "The man who was asleep at the Edge-fall used to drive it. The water's woken him up.", "He needs his bell back from the pawnshop. He's got the ticket.");
-t('shop3', 3, f => f.sallowknow && !f.guard, "Get Mother Sallow to open up.", "She wants somebody very large on the door.", "Small Cuthbert's on Sump Street. He can't leave his corner unless somebody scarier minds it.", "The scariest thing in the undercity is a goose. Ask Mr Dennick. There aren't any rules today, so he can SING.");
-t('gran', 3, f => f.put && !f.thimbled, "Put Gran's thimble back in her pocket.", "She'll notice unless she's distracted.", "She can't help laughing at the one about the Bishop. Get Uncle Maddock to tell it, then use the thimble on her straight after.");
-t('gran0', 3, f => f.v_clink && !f.put, "Talk Gran into it.");
-t('form12', 3, f => f.v_clink && !f.form12, "Get them out of the Clink. Properly.", "Look at the board behind Mr Grice.", "Nobody's served any days today, because there isn't one. Tell Mr Grice.");
-t('sig12', 3, f => f.form12 && !f.freed && !has('signedrelease'), "Get Form Twelve signed by somebody respectable.", "Mr Grice would believe Aunt Pel.", "She won't sign for Uncle Maddock until he's done with being a thief. He misses his coat.", "Borrow the coat from Mother Sallow, give it to him, and ask what's the matter. Then take what he gives you to Aunt Pel.");
-t('rel', 3, f => has('signedrelease'), "Give Mr Grice the signed form.", "Gran has to agree to come first.");
-t('fen', 3, f => f.metfen && !f.fenin, "Get Auntie Fen out of the hat business.", "She's stuck making a hat for Lady Pettibone, who's lost her parrot.", "Harbourmaster Keel has a parrot. Remember the notice board: one lost, one found.", "Ask Lady Pettibone what he says. Then try it on the parrot, at the harbour.", "Give the parrot to Lady Pettibone, then talk to Auntie Fen.");
-t('meet', 3, f => f.freed && f.fenin, "Everybody's waiting at home.", "The Second Cistern.");
 }
 
 export { setupTodo };

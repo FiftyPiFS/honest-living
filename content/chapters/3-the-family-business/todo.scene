@@ -1,0 +1,60 @@
+// The to-do list, and its hints from vaguest to plainest
+
+# q3 [not badge]
+Find out where a signed day goes.
+- Mrs Quibb.
+
+# up [badge and not climbed]
+Go up the stairs. All two hundred and twelve.
+- On the left of Sump Street.
+
+# crew [climbed and not (freed and fenin)]
+Get the family together: Gran, Uncle Maddock and Auntie Fen.
+- Gran and Uncle Maddock are in the Clink. You need the tram for that.
+- Auntie Fen's on the terraces, pretending not to be.
+
+# tram [climbed and not tram]
+Get the tram running.
+- It hasn't got a driver. Ask at the tram stop.
+- The man who was asleep at the Edge-fall used to drive it. The water's woken him up.
+- He needs his bell back from the pawnshop. He's got the ticket.
+
+# shop3 [sallowknow and not guard]
+Get Mother Sallow to open up.
+- She wants somebody very large on the door.
+- Small Cuthbert's on Sump Street. He can't leave his corner unless somebody scarier minds it.
+- The scariest thing in the undercity is a goose. Ask Mr Dennick. There aren't any rules today, so he can SING.
+
+# gran [put and not thimbled]
+Put Gran's thimble back in her pocket.
+- She'll notice unless she's distracted.
+- She can't help laughing at the one about the Bishop. Get Uncle Maddock to tell it, then use the thimble on her straight after.
+
+# gran0 [v_clink and not put]
+Talk Gran into it.
+
+# form12 [v_clink and not form12]
+Get them out of the Clink. Properly.
+- Look at the board behind Mr Grice.
+- Nobody's served any days today, because there isn't one. Tell Mr Grice.
+
+# sig12 [form12 and not freed and not has signedrelease]
+Get Form Twelve signed by somebody respectable.
+- Mr Grice would believe Aunt Pel.
+- She won't sign for Uncle Maddock until he's done with being a thief. He misses his coat.
+- Borrow the coat from Mother Sallow, give it to him, and ask what's the matter. Then take what he gives you to Aunt Pel.
+
+# rel [has signedrelease]
+Give Mr Grice the signed form.
+- Gran has to agree to come first.
+
+# fen [metfen and not fenin]
+Get Auntie Fen out of the hat business.
+- She's stuck making a hat for Lady Pettibone, who's lost her parrot.
+- Harbourmaster Keel has a parrot. Remember the notice board: one lost, one found.
+- Ask Lady Pettibone what he says. Then try it on the parrot, at the harbour.
+- Give the parrot to Lady Pettibone, then talk to Auntie Fen.
+
+# meet [freed and fenin]
+Everybody's waiting at home.
+- The Second Cistern.

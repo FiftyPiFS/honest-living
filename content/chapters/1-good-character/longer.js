@@ -1,6 +1,5 @@
 import { finale } from './script.js';
 import { quibb2 } from '../2-the-long-way-up/script.js';
-import { A3hock, coatTalk, dennick3, quibb3, sallow3 } from '../3-the-family-business/script.js';
 import { enter, npc, stroll, tween } from '../../../src/engine/move.js';
 import { sfx } from '../../../src/engine/sound.js';
 import { F, G, has, wait } from '../../../src/engine/state.js';
@@ -8,7 +7,7 @@ import { A, C, D, U, menu } from '../../../src/script/dsl.js';
 import { ACT, USE } from '../../../src/script/tables.js';
 
 async function quibbTalk() {
-  if (G.f.ch3) return quibb3();
+
   if (G.f.ch2) return quibb2();
   if (!G.f.applied) {
     G.f.applied = 1;
@@ -62,11 +61,7 @@ async function quibbTalk() {
 }
 
 async function abbotTalk() {
-  if (F().ch3) return D(`a: Is it morning?
-    t: It's evening, Mrs Abbot.
-    a: Is there a tomorrow yet?
-    t: I'm working on it.
-    a: Then I'm staying IN.`);
+
   if (!F().goosesleep) { F().goosetalk = 1; return D(`t: Mrs Abbot? It's...
     crowd: HONK!
     a: Who's there? Is that thing still ON MY STEP?
@@ -93,7 +88,7 @@ async function abbotTalk() {
     a: He brought it back! It didn't fit! He said it wasn't worth the bother! ...Go on, off with you. You'll be late for being respectable.`);
 }
 async function dennickTalk() {
-  if (F().ch3) return dennick3();
+
   F().dentalk = 1;
   return menu(() => [
     !F().goosesleep && ["Could you move your goose, please?", `e: She won't move, son. I've asked. I've begged. She's not slept in three days, that's what it is. She gets like it.
@@ -124,7 +119,7 @@ async function dennickTalk() {
   ]);
 }
 async function sallowTalk() {
-  if (F().ch3) return sallow3();
+
   if (F().wick) return menu(() => [["Do you ever give anything back?", `s: When it's paid for.
       t: What if they can't ever pay?
       s: Then I keep it safe. You think I'm hard, boy. But there's things on these shelves I've dusted for thirty years, for folk who aren't coming back. Who else was going to?`], ["Bye, Mother Sallow.", `s: Show me your hands. ...Turn them over. ...Go on, then.`, 1]]);
@@ -183,7 +178,7 @@ A({
   city: { go: true, look: `t: The Second Cistern. Four storeys of people who couldn't afford the first three.
       t: Topside calls it 'infrastructure'. We call it Mrs Abbot's, Dennick's, and the one with the goose.`, use: async () => enter('cistern', 260, 880) },
   cout: { go: true, look: `t: Back through the arch to Sump Street.`, use: async () => enter('market', 1290, 850) },
-  hockin: { go: true, look: `t: 'Hock and Alterations.' She'll lend you money on anything, and alter it so you can't prove it was yours.`, use: async () => { if (F().ch3 && !F().guard) return A3hock(); await enter('hock', 1880, 870, -1); } },
+  hockin: { go: true, look: `t: 'Hock and Alterations.' She'll lend you money on anything, and alter it so you can't prove it was yours.`, use: async () => {  await enter('hock', 1880, 870, -1); } },
   hout: { go: true, look: `t: Out. There's a bell on it, a chain on the bell, and a padlock on the chain.`, use: async () => enter('cistern', 1930, 870, -1) },
   latch: { look: `t: 'Latch. Nothing to declare.' It's a joke. It's also a legal position.`, use: `t: Everybody's asleep. If I go in I'll have to tell them where I'm going, and then I'll have to say 'job' out loud.
       t: Auntie Fen fainted last time.`, take: `t: Somebody already did.` },
@@ -199,7 +194,7 @@ A({
       ~600
       crowd: SHUT UP!
       t: That's Mr Peel. He's nice when he's up.` },
-  goose: { look: async () => { if (F().ch3) return D(`t: The Admiral. She's awake, and she's had an idea.`); if (F().goosesleep) return D(`t: She's asleep. She looks almost legal.`); return D(`t: That's the Admiral. She's Mr Dennick's goose. She pays rent, and nobody's ever dared ask what with.
+  goose: { look: async () => {  if (F().goosesleep) return D(`t: She's asleep. She looks almost legal.`); return D(`t: That's the Admiral. She's Mr Dennick's goose. She pays rent, and nobody's ever dared ask what with.
       t: She's sat on Mrs Abbot's step. Nobody goes in, and nobody comes out.`); },
     talk: `t: Good morning, Admiral.
       crowd: HONK.
@@ -220,7 +215,7 @@ A({
       s: And they've never once paid the interest. In nine years, nobody on this street has known what time it was.
       t: I've noticed.`, take: `t: They're not mine to take back. I wish they were. I'd like to know if I'm late.` },
   hcoat: { look: `t: That's Uncle Maddock's coat! It's got thirty-one pockets, and that's just the ones he told the judge about.
-      s: Pledged the morning they took him. He cried. I gave him an extra shilling, for the crying.`, take: async () => F().ch3 ? coatTalk() : D(`t: It's Uncle Maddock's. Well. It's Uncle Maddock's NOW.`), use: async () => ACT.hcoat.take() },
+      s: Pledged the morning they took him. He cried. I gave him an extra shilling, for the crying.`, take: async () => D(`t: It's Uncle Maddock's. Well. It's Uncle Maddock's NOW.`), use: async () => ACT.hcoat.take() },
   humb: { look: `t: Umbrellas. There's no rain in the undercity. I think people bring them in out of hope.` },
   hcrate: { look: `t: 'Miscellaneous (sad).'
       t: Baby shoes. A trumpet mouthpiece. Half a letter. I'm not going to look any more in there.` },
