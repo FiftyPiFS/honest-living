@@ -1,5 +1,6 @@
 /* Acts out what scene.js has read. For a tap it looks, in this order, at: this chapter's file for this room, this chapter's shared.scene,
    and the room's own file. The first rule that fits wins. Nothing comes from another chapter. */
+import { insist } from '../engine/loading.js';
 import { ROOMS } from '../../content/rooms/index.js';
 import { drawInv, give, owe, paid, take } from '../engine/bag.js';
 import { T } from '../engine/draw.js';
@@ -67,13 +68,13 @@ async function arrive() {
 async function beginChapter(n) { book.chapters[n].start?.(); drawInv(); await part('begin'); }
 const todoNow = () => book.chapters[chapter()].todo.filter(t => test(t.when));
 
-const read = async (path, as = parse) => { const r = await fetch(path); if (!r.ok) throw Error(`${path}: ${r.status}`); try { return as(await r.text()); } catch (e) { throw Error(`${path}:${e.line || ''} ${e.message}`); } };
+const read = async (path, as = parse) => { const text = await insist(async () => { const r = await fetch(path); if (!r.ok) throw Error(`${path}: ${r.status}`); return r.text(); }); try { return as(text); } catch (e) { throw Error(`${path}:${e.line || ''} ${e.message}`); } };
 async function loadScenes(chapters, rooms) {
   await Promise.all([
     ...rooms.map(async r => { Object.assign(PIECES, ROOMS[r].pieces); book.rooms[r] = await read(`content/rooms/${r}/${r}.scene`); }),
     ...chapters.map(async c => {
-      const b = book.chapters[c.number] = { rooms: {}, card: c.card, start: c.start?.bind(c), todo: await read(`content/chapters/${c.folder}/todo.scene`, parseTodo) }; Object.assign(PIECES, c.pieces); Object.assign(CHECKS, c.checks);
-      await Promise.all(c.scenes.map(async s => { const scene = await read(`content/chapters/${c.folder}/${s}.scene`); if (s === 'shared') b.shared = scene; else b.rooms[s] = scene; }));
+      const b = book.chapters[c.number] = { rooms: {}, card: c.card, start: c.start?.bind(c) }; Object.assign(PIECES, c.pieces); Object.assign(CHECKS, c.checks);
+      await Promise.all([read(`content/chapters/${c.folder}/todo.scene`, parseTodo).then(t => b.todo = t), ...c.scenes.map(async s => { const scene = await read(`content/chapters/${c.folder}/${s}.scene`); if (s === 'shared') b.shared = scene; else b.rooms[s] = scene; })]);
     })
   ]);
 }

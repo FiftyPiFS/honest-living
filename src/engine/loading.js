@@ -20,10 +20,11 @@ async function during(work) {
 // something won't come. Settles when the player asks to try again
 let asking = null;
 const stuck = () => asking ||= new Promise(r => {
-  if (box.hidden) show(); box.classList.add('stuck'); words.textContent = "Some of the pictures didn't arrive. Check your connection."; again.hidden = false; again.focus();
+  if (box.hidden) show(); box.classList.add('stuck'); words.textContent = "Some of the game didn't arrive. Check your connection."; again.hidden = false; again.focus();
   again.onclick = () => { asking = null; box.classList.remove('stuck'); words.textContent = usual; again.hidden = true; r(); };
 });
-// a picture, asked for three times before giving up
-const picture = (src, made = () => {}, tries = 3) => new Promise(r => { const go = n => { const i = new Image(); made(i); i.onload = () => r(i); i.onerror = () => n > 1 ? setTimeout(go, 600, n - 1) : stuck().then(() => go(tries)); i.src = src; }; go(tries); });
+// asks three times before giving up, and then again whenever the player says so
+async function insist(get) { for (let n = 1; ; n++) try { return await get(); } catch (e) { await (n % 3 ? pause(600) : stuck()); } }
+const picture = (src, made = () => {}) => insist(() => new Promise((r, no) => { const i = new Image(); made(i); i.onload = () => r(i); i.onerror = no; i.src = src; }));
 
-export { during, picture, progress, ready };
+export { during, insist, picture, progress, ready };

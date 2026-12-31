@@ -6,7 +6,7 @@ A five-chapter point-and-click adventure game in plain JavaScript, drawn on one 
 
 - Serve the folder and open it: `python3 -m http.server 8731`, then http://localhost:8731/play.html for the game, or http://localhost:8731 for the front page. It must be served; opening `play.html` as a file does not work, because the code is in modules.
 - `npm install` once, then `npm test` checks the scenes and plays the game in Chrome from start to credits. It runs on every pull request.
-- `npm run check` checks the scenes and brings `offline-files.js` up to date. It takes a second, so run it after every edit and commit the list with your change. Players keep their old copy until that list changes, so the pull request check fails if it's stale.
+- `npm run check` checks the scenes and brings `offline-files.js` and the list of code in `play.html` up to date. It takes a second, so run it after every edit and commit both with your change. Players keep their old copy until that list changes, so the pull request check fails if it's stale.
 - `main` is served by GitHub Pages at honestliving.fiftypifs.dev (`CNAME`). Merging to `main` publishes.
 - Progress autosaves to `localStorage['honest-living']`. Clear it for a clean start. Settings are kept apart, in `localStorage['honest-living-settings']`.
 
@@ -23,7 +23,7 @@ A five-chapter point-and-click adventure game in plain JavaScript, drawn on one 
 | `src/art/` | Character and item drawings |
 | `index.html`, `styles/landing.css`, `src/landing.js` | The front page |
 | `play.html`, `styles/game.css`, `src/engine/menu.js`, `src/engine/settings.js` | The game's page, its menus, and what the player can set |
-| `src/engine/loading.js` | The loading screen: a penguin lights a lamp as the pictures arrive. It is drawn in `play.html` itself, styles and all, so that it shows before anything else. It comes back when a room takes over half a second. Fetch pictures with `picture()`, which retries |
+| `src/engine/loading.js` | The loading screen: a penguin lights a lamp as the pictures arrive. It is drawn in `play.html` itself, styles and all, so that it shows before anything else. It comes back when a room takes over half a second. Fetch pictures with `picture()` and anything else with `insist()`, which retry |
 | `sw.js`, `src/offline.js`, `offline-files.js` | The copy kept for playing offline, installing, and offering new versions |
 | `art/` | Icons, the share picture and the front page's pictures. `npm run art` makes them from the game, except `title.webp`, which is `build.py title` in `tools/backgrounds/` |
 | `tools/backgrounds/` | The Blender scripts that render every room's pictures. Its `README.md` covers setup, rendering and adding a sign |
