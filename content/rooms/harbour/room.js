@@ -182,6 +182,7 @@ const room_harbour = {
   ],
   far,
   nearby,
+  extra: ['cloud_c.webp'],
 };
 
 export { room_harbour };

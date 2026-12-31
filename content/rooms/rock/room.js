@@ -107,6 +107,7 @@ const room_rock = {
   ],
   far,
   fill,
+  extra: ['cloud_c.webp'],
 };
 
 export { room_rock };

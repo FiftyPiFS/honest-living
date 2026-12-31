@@ -2,8 +2,8 @@
 import { Cast, INK } from '../../../src/art/cast.js';
 import { X, Y, flock, lane, seen, skiff } from '../../../src/engine/distance.js';
 import { ctx } from '../../../src/engine/dom.js';
-import { T, glow } from '../../../src/engine/draw.js';
-import { G, view } from '../../../src/engine/state.js';
+import { T, blinkOf, glow } from '../../../src/engine/draw.js';
+import { G, actor, view } from '../../../src/engine/state.js';
 
 // the coast we have just left: it does not end
 function coast(y0, a, col, lit) {
@@ -77,6 +77,21 @@ function layer(i) {
   }
 }
 
+// she rises and sinks, but is already there when he comes back
+let whaleY = 1300,
+  visit;
+function whale(dt) {
+  const to = G.f.whale ? 560 : 1300;
+  whaleY = visit === actor.visit ? whaleY + (to - whaleY) * (1 - 0.982 ** (dt * 60)) : to; // the same speed on any screen
+  visit = actor.visit;
+  if (whaleY > 1250) return;
+  ctx.save();
+  ctx.translate((1075 - view.x) * view.s, (whaleY + view.bob) * view.s - view.y);
+  ctx.scale(view.s, view.s);
+  Cast.whale(ctx, { t: T, happy: G.f.scrubbed, blink: blinkOf(1.2) });
+  ctx.restore();
+}
+
 const room_ship = {
   name: 'The Second Thoughts',
   w: 2100,
@@ -115,6 +130,7 @@ const room_ship = {
     ['clouds', 'cloud-sea', 0, 230, 2100, 350, [1150, 870]],
   ],
   layer,
+  outside: whale,
 };
 
 export { room_ship };

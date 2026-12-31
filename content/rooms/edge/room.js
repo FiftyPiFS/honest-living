@@ -2,9 +2,9 @@
 import { Cast } from '../../../src/art/cast.js';
 import { HULL, X, Y, flock, lane, seen, skiff } from '../../../src/engine/distance.js';
 import { ctx } from '../../../src/engine/dom.js';
-import { T, airship, tile } from '../../../src/engine/draw.js';
+import { T, draw, glow, litA, lookAt, pose, scaleAt, sprite, tile } from '../../../src/engine/draw.js';
 import { overlay } from '../../../src/engine/speech.js';
-import { F, img, view } from '../../../src/engine/state.js';
+import { F, G, actor, img, view } from '../../../src/engine/state.js';
 
 function far(dt) {
   flock(lane(34, 300), 330 + Math.sin(T * 0.3) * 30, 7, 0.8, '#5a3f70');
@@ -31,6 +31,130 @@ function far(dt) {
   ctx.globalAlpha = 1;
   skiff(lane(24, 1300, 3600), 640, 1.25, 1, 0.96, HULL[0], 2);
 }
+
+function airship() {
+  const x = ((T * 9) % 2300) - 100,
+    y = 505 + Math.sin(T * 0.5) * 5;
+  ctx.save();
+  ctx.translate((x - view.x) * view.s, y * view.s - view.y);
+  ctx.scale(view.s * 0.62, view.s * 0.62);
+  ctx.fillStyle = '#5a406e';
+  ctx.beginPath();
+  ctx.moveTo(-60, 0);
+  ctx.quadraticCurveTo(-52, 26, -20, 28);
+  ctx.lineTo(34, 28);
+  ctx.quadraticCurveTo(58, 22, 74, -6);
+  ctx.lineTo(-52, -4);
+  ctx.fill();
+  ctx.fillStyle = '#e8a08c';
+  ctx.beginPath();
+  ctx.moveTo(-6, -10);
+  ctx.quadraticCurveTo(-52, -44, -8, -92);
+  ctx.quadraticCurveTo(12, -50, -6, -10);
+  ctx.moveTo(40, -10);
+  ctx.quadraticCurveTo(-2, -46, 32, -104);
+  ctx.quadraticCurveTo(62, -50, 40, -10);
+  ctx.fill();
+  ctx.strokeStyle = '#4a3462';
+  ctx.lineWidth = 4;
+  ctx.beginPath();
+  ctx.moveTo(-4, 0);
+  ctx.lineTo(-8, -98);
+  ctx.moveTo(40, 0);
+  ctx.lineTo(34, -112);
+  ctx.stroke();
+  ctx.fillStyle = '#ffd98a';
+  for (const q of [-34, -14, 6, 26]) ctx.fillRect(q, 6, 7, 6);
+  ctx.fillStyle = 'rgba(140,220,255,.75)';
+  ctx.fillRect(-22, 28, 40, 5);
+  ctx.restore();
+}
+const motes = Array.from({ length: 46 }, (_, i) => ({
+  a: i * 2.4,
+  r: 20 + ((i * 37) % 150),
+  v: 0.2 + (i % 7) * 0.06,
+  p: i * 1.7,
+  y: (i * 53) % 420,
+}));
+function behind() {
+  draw(img['edge_near_off.webp']);
+  draw(img['edge_near_on.webp'], litA);
+  if (litA) glow(1310, 325, 330, 'rgba(255,190,90,.6)', litA * (0.5 + 0.05 * Math.sin(T * 11)));
+}
+function front() {
+  if (!G.f.crab) {
+    ctx.save();
+    const R = 26;
+    ctx.beginPath();
+    ctx.ellipse((1456 - view.x) * view.s, 767 * view.s - view.y, R * view.s, (R + 1) * view.s, 0, 0, 7);
+    ctx.clip();
+    sprite(Cast.crab, pose('', 0.4, { look: lookAt(1456, 700) }), 1456, 795 + Math.sin(T * 1.5) * 3, 0.42, {
+      shadow: false,
+      base: 60,
+    });
+    ctx.restore();
+  }
+  if (G.f.woolfloor)
+    sprite(
+      c => {
+        c.translate(0, -28);
+        Cast.Items.wool(c);
+      },
+      {},
+      1130,
+      905,
+      0.85,
+      { sh: 34 },
+    );
+}
+// sparks round the lamp
+function air() {
+  if (!litA) return;
+  for (const m of motes) {
+    const y = 760 - ((m.y + T * 16 * m.v * 3) % 430),
+      x = 1310 + Math.cos(m.a + T * m.v) * m.r * 0.8,
+      a = litA * (0.35 + 0.65 * Math.abs(Math.sin(T * 1.8 + m.p))) * Math.sin(((760 - y) / 430) * Math.PI);
+    ctx.globalAlpha = Math.max(0, a);
+    ctx.fillStyle = m.a % 3 < 1 ? '#fff6d8' : '#ffd988';
+    ctx.beginPath();
+    ctx.arc((x - view.x) * view.s, y * view.s - view.y, 2.4 * view.s, 0, 7);
+    ctx.fill();
+  }
+  ctx.globalAlpha = 1;
+}
+// from his fists up to the lamp
+function pole() {
+  const k = scaleAt(actor.y);
+  ctx.save();
+  ctx.translate(-view.x * view.s, -view.y);
+  ctx.scale(view.s, view.s);
+  const P = [
+    [actor.x + 40 * k, actor.y - 62 * k],
+    [actor.x + 62 * k, actor.y - 190 * k],
+    [1304, 352],
+  ];
+  Cast.line(ctx, P, 13);
+  Cast.line(ctx, P, 7, '#9a6a3a');
+  if (!G.f.lit) {
+    ctx.translate(1304, 346);
+    const f = Math.sin(T * 17) * 3;
+    Cast.blob(
+      ctx,
+      [
+        [-9, 4],
+        [f, -34],
+        [9, 2],
+        [5, 12],
+        [-5, 12],
+      ],
+      '#ff9b2e',
+      5,
+    );
+  }
+  ctx.restore();
+}
+// Lamp Seven, once it is lit, shines on whoever is near it
+const lamp = () => litA > 0.02 && { x: 1310, a: litA, rim: '#ffd48a', tint: 'rgba(255,200,120,.16)' };
 
 const room_edge = {
   name: 'The Edge',
@@ -85,6 +209,13 @@ const room_edge = {
     huddle: [],
   },
   far,
+  extra: ['cloud_c.webp'],
+  still: airship,
+  behind,
+  front,
+  air,
+  pole,
+  lamp,
 };
 
 export { room_edge };

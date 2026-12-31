@@ -124,7 +124,7 @@ function step(dt) {
   }
 }
 
-function express() {
+function outside() {
   if (xp) {
     ctx.save();
     ctx.translate(X(xp.x), Y(790));
@@ -178,7 +178,7 @@ const room_train = {
   layer,
   enter,
   step,
-  express,
+  outside,
 };
 
 export { room_train };

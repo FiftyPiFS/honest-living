@@ -3,7 +3,7 @@ import { CHAPTERS } from '../../content/chapters/index.js';
 import { ROOMS } from '../../content/rooms/index.js';
 import { drawInv } from './bag.js';
 import { $ } from './dom.js';
-import { cutTo, load, loop, setLit, showLabels, wh } from './draw.js';
+import { cutTo, load, loop, setLit, showLabels } from './draw.js';
 import { line, listen, run } from './input.js';
 import { picture, progress, ready } from './loading.js';
 import { startMenus, title } from './menu.js';
@@ -99,7 +99,6 @@ async function begin(how) {
   actor.y = G.y;
   cutTo(G.x);
   setLit(G.f.lit ? 1 : 0);
-  wh.y = G.f.whale ? 560 : 1300;
   started = true;
   music(G.room);
   $('#place').textContent = ROOMS[G.room].name;

@@ -1,9 +1,9 @@
 /* The Edge-fall */
 import { Cast } from '../../../src/art/cast.js';
 import { X, Y, crowdsFar, flock, lane, pick, puff, rnd, seen } from '../../../src/engine/distance.js';
-import { ctx } from '../../../src/engine/dom.js';
+import { ctx, cv } from '../../../src/engine/dom.js';
 import { T, glow } from '../../../src/engine/draw.js';
-import { F, G, anim, view } from '../../../src/engine/state.js';
+import { F, G, anim, img, view } from '../../../src/engine/state.js';
 
 function far(dt) {
   const n = !G.f.back;
@@ -86,6 +86,102 @@ function fill(add) {
   }));
 }
 
+function water(dt) {
+  const im = img['water.webp'],
+    q = anim.water;
+  if (!im?.naturalWidth || q <= 0) return;
+  const top = 282,
+    H = (1080 - top) * Math.min(1, q * 1.5),
+    s = view.s;
+  ctx.save();
+  ctx.beginPath();
+  ctx.moveTo((830 - view.x) * s, (top + 26) * s - view.y);
+  ctx.quadraticCurveTo((1090 - view.x) * s, (top - 26) * s - view.y, (1350 - view.x) * s, (top + 26) * s - view.y);
+  ctx.lineTo((1350 - view.x) * s, (top + H) * s - view.y);
+  ctx.lineTo((830 - view.x) * s, (top + H) * s - view.y);
+  ctx.clip();
+  for (const [v, a, w, x] of [
+    [520, 0.95, 520, 832],
+    [760, 0.7, 470, 858],
+  ]) {
+    ctx.globalAlpha = a * Math.min(1, q * 2);
+    let y = top - im.naturalHeight + ((T * v) % im.naturalHeight);
+    for (; y < 1080; y += im.naturalHeight)
+      ctx.drawImage(im, (x - view.x) * s, y * s - view.y, w * s, im.naturalHeight * s + 1);
+  }
+  ctx.restore();
+  for (let i = 0; i < 16; i++) {
+    const k = (T * 0.22 + i / 16) % 1,
+      x = 1090 + Math.sin(i * 7.1) * 260 * (0.4 + k),
+      y = 800 - k * 330 + Math.sin(i * 3) * 40;
+    glow(x, y, 120 + 150 * k, 'rgba(255,226,210,.42)', q * 0.2 * Math.sin(k * Math.PI));
+  }
+  for (let i = 0; i < 8; i++) glow(880 + i * 60, 292 + Math.sin(T * 5 + i) * 5, 62, 'rgba(255,240,226,.6)', q * 0.5);
+  if (q > 0.6) {
+    ctx.save();
+    ctx.globalAlpha = (q - 0.6) * 0.85;
+    ctx.globalCompositeOperation = 'lighter';
+    ctx.lineWidth = 9 * s;
+    ['#7a2430', '#7a4a20', '#6a6a20', '#206a3a', '#20507a', '#4a2a7a'].forEach((c, i) => {
+      ctx.strokeStyle = c;
+      ctx.beginPath();
+      ctx.arc((1090 - view.x) * s, 800 * s - view.y, (430 - i * 9) * s, Math.PI * 1.08, Math.PI * 1.92);
+      ctx.stroke();
+    });
+    ctx.restore();
+  }
+}
+function signalLamp() {
+  if (G.f.glassup && !G.f.back) {
+    ctx.save();
+    ctx.translate((1567 - view.x) * view.s, 372 * view.s - view.y);
+    ctx.scale(view.s, view.s);
+    Cast.oval(ctx, 0, 0, 21, 21, anim.red ? '#ff5a48' : '#8c2a28', 5);
+    Cast.oval(ctx, -6, -7, 5, 4, '#ffb0a0', 0);
+    ctx.restore();
+    if (anim.red) glow(1567, 372, 330, 'rgba(255,50,40,.75)', 0.75 + 0.06 * Math.sin(T * 12));
+  }
+  if (anim.trainX !== null) {
+    ctx.save();
+    ctx.beginPath();
+    ctx.rect(0, 0, cv.width, 122 * view.s - view.y);
+    ctx.clip();
+    ctx.translate((anim.trainX - view.x) * view.s, 112 * view.s - view.y);
+    ctx.scale(view.s * 0.78, view.s * 0.78);
+    Cast.train(ctx, anim.trainX * 0.02);
+    ctx.restore();
+    glow(anim.trainX - 90, 82, 170, 'rgba(255,230,150,.7)', 0.8);
+    for (let i = 0; i < 7; i++) {
+      const k = (T * 0.6 + i / 7) % 1;
+      ctx.globalAlpha = 0.35 * (1 - k);
+      ctx.fillStyle = '#dfe8ff';
+      ctx.beginPath();
+      ctx.arc(
+        (anim.trainX - 55 + k * 150 - view.x) * view.s,
+        (30 - k * 60) * view.s - view.y,
+        (12 + k * 34) * view.s,
+        0,
+        7,
+      );
+      ctx.fill();
+    }
+    ctx.globalAlpha = 1;
+  }
+}
+function spray() {
+  ctx.fillStyle = '#fff';
+  for (let i = 0; i < 60; i++) {
+    const k = (T * (0.3 + (i % 5) * 0.05) + i * 0.137) % 1,
+      x = 1090 + Math.sin(i * 12.9) * (300 + 700 * k),
+      y = 560 + Math.cos(i * 4.1) * 150 + k * k * 420;
+    ctx.globalAlpha = anim.water * 0.55 * Math.sin(k * Math.PI);
+    ctx.beginPath();
+    ctx.arc((x - view.x) * view.s, y * view.s - view.y, (1.6 + (i % 3)) * view.s, 0, 7);
+    ctx.fill();
+  }
+  ctx.globalAlpha = 1;
+}
+
 const room_falls = {
   name: 'The Edge-fall',
   w: 2100,
@@ -149,6 +245,10 @@ const room_falls = {
   },
   far,
   fill,
+  extra: ['water.webp'],
+  behind: dt => G.f.wet && water(dt),
+  middle: signalLamp,
+  last: () => G.f.wet && spray(),
 };
 
 export { room_falls };
