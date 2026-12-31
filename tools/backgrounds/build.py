@@ -1,0 +1,30 @@
+"""python build.py [all | names...] [--preview]     e.g.  python build.py harbour cistern
+Full renders use the settings recorded inside the game's original renders. --preview is a quick small render into out/, with no finished images."""
+import subprocess, sys, os
+os.chdir(os.path.dirname(os.path.abspath(__file__)))
+ROOMS = 'cistern hock summit dome terraces clink hall clocks drill belfry'.split()
+OLD = 'market edge falls train harbour ship rock'.split()
+args = [a for a in sys.argv[1:] if a != '--preview']; small = '--preview' in sys.argv
+def py(*a): print('>', *a, flush=True); subprocess.run([sys.executable, *map(str, a)], check=True)
+every = OLD + ROOMS + ['gears', 'sky']
+if not args: sys.exit(__doc__ + '\nNames: ' + ' '.join(every))
+names = every if args == ['all'] else args
+bad = [n for n in names if n not in every]
+if bad: sys.exit('Unknown: ' + ' '.join(bad) + '\nNames: ' + ' '.join(every))
+SPP = dict(harbour=40, ship=40, rock=40, train=40)                          # everything else is 34
+for n in names:
+    pct, spp = (25, 8) if small else (100, SPP.get(n, 34))
+    if n == 'sky':
+        if not small: py('clouds.py')
+    elif n == 'gears':
+        py('rooms.py', 'gearset', pct, spp)
+        if not small: py('post2.py', 'gears')
+    elif n in ROOMS:
+        py('rooms.py', n, pct, spp)
+        if small: continue
+        if n == 'drill':                                                    # five frames of the turning screw
+            for k in range(5): py('rooms.py', 'drill', 100, 20, f'{k},560,0,1300,780')
+        py('post2.py', n, *(['reel_drill'] if n == 'drill' else []))
+    else:
+        py(n + '.py', pct, spp)
+        if not small: py('post.py' if n in ('market', 'edge') else 'post2.py', n, *(['strips'] if n == 'train' else []))
