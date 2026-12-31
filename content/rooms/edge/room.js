@@ -1,6 +1,36 @@
 /* The Edge */
+import { Cast } from '../../../src/art/cast.js';
+import { HULL, X, Y, flock, lane, seen, skiff } from '../../../src/engine/distance.js';
+import { ctx } from '../../../src/engine/dom.js';
+import { T, airship, tile } from '../../../src/engine/draw.js';
 import { overlay } from '../../../src/engine/speech.js';
-import { F } from '../../../src/engine/state.js';
+import { F, img, view } from '../../../src/engine/state.js';
+
+function far(dt) {
+  flock(lane(34, 300), 330 + Math.sin(T * 0.3) * 30, 7, 0.8, '#5a3f70');
+  flock(lane(-22, 1500), 440, 5, 0.55, '#7a5486');
+  skiff(lane(7, 900), 470, 0.34, 1, 0.6, HULL[1]);
+  skiff(lane(11, 400), 420, 0.46, 1, 0.72, HULL[2]);
+  skiff(lane(5, 1500), 540, 0.26, 1, 0.5, HULL[1], 0);
+  skiff(lane(9, 2100), 500, 0.3, 1, 0.55, HULL[0]);
+  {
+    const x = lane(6, 700, 3400),
+      y = 560 + Math.sin(T * 0.3) * 8;
+    if (seen(x)) {
+      ctx.save();
+      ctx.globalAlpha = 0.42;
+      ctx.translate(X(x), Y(y));
+      ctx.scale(view.s * 0.13, view.s * 0.13);
+      Cast.whale(ctx, { t: T, happy: 1 });
+      ctx.restore();
+    }
+  }
+  airship();
+  ctx.globalAlpha = 0.5;
+  tile(img['cloud_c.webp'], 470, T * 11);
+  ctx.globalAlpha = 1;
+  skiff(lane(24, 1300, 3600), 640, 1.25, 1, 0.96, HULL[0], 2);
+}
 
 const room_edge = {
   name: 'The Edge',
@@ -30,7 +60,7 @@ const room_edge = {
   spots: [
     ['nobby', 'the resident', 175, 520, 150, 340, [420, 880], () => F().ch5 && !F().ending],
     ['valve', 'valve box', 1375, 640, 150, 190, [1500, 880]],
-    ['woolfloor', 'ball of wool', 1090, 850, 90, 80, [1080, 890]],
+    ['woolfloor', 'ball of wool', 1090, 850, 90, 80, [1080, 890], () => F().woolfloor],
     ['lamp', 'Lamp Seven', 1240, 230, 140, 590, [1235, 860]],
     ['pipepath', 'path to the Edge-fall', 1935, 640, 165, 230, [1950, 870]],
     ['notice', 'notice', 1735, 425, 195, 235, [1790, 850]],
@@ -41,6 +71,20 @@ const room_edge = {
     ['exit', 'way back', 0, 380, 120, 470, [130, 870]],
     ['isles', 'isles', 600, 300, 660, 330, [900, 850]],
   ],
+  squalor: {
+    rats: [806, 60, 1900],
+    flies: [
+      [1985, 742],
+      [640, 786],
+    ],
+    drips: [
+      [560, 250, 880],
+      [1150, 262, 915],
+      [1700, 250, 862],
+    ],
+    huddle: [],
+  },
+  far,
 };
 
 export { room_edge };

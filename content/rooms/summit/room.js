@@ -1,5 +1,45 @@
 /* Cold Halt */
-import { F, anim } from '../../../src/engine/state.js';
+import { Cast } from '../../../src/art/cast.js';
+import { X, Y, crowdsFar, pick, puff, rnd } from '../../../src/engine/distance.js';
+import { ctx } from '../../../src/engine/dom.js';
+import { T } from '../../../src/engine/draw.js';
+import { F, anim, view } from '../../../src/engine/state.js';
+
+function far(dt) {
+  for (let i = 0; i < 26; i++) {
+    const x = ((i * 91 + T * 5) % 2300) - 100,
+      h = 120 + 70 * Math.sin(i * 1.7 + T * 0.3);
+    const g = ctx.createLinearGradient(0, Y(20), 0, Y(20 + h));
+    const c = i % 3 ? '80,255,190' : '150,140,255';
+    g.addColorStop(0, `rgba(${c},0)`);
+    g.addColorStop(0.6, `rgba(${c},.13)`);
+    g.addColorStop(1, `rgba(${c},0)`);
+    ctx.fillStyle = g;
+    ctx.fillRect(X(x), Y(0), 120 * view.s, (h + 30) * view.s);
+  }
+  crowdsFar(dt);
+  puff(1920, 300, '#dfe8ff', 5, 90, 1.2);
+}
+
+function fill(add) {
+  [
+    [120, 1400, 664, 0.32],
+    [300, 1380, 560, 0.24],
+    [300, 1200, 470, 0.22],
+    [200, 1000, 385, 0.2],
+  ].forEach(([p0, p1, y, s]) =>
+    add(3, () => ({
+      L: { ...Cast.look('cutter'), prop: pick(['saw', 'sack', null]) },
+      x: rnd(p0, p1),
+      a: p0,
+      b: p1,
+      y,
+      s,
+      v: rnd(6, 14),
+      haze: 'rgba(150,200,240,.35)',
+    })),
+  );
+}
 
 const room_summit = {
   name: 'Cold Halt',
@@ -66,6 +106,8 @@ const room_summit = {
     ['hutdoor', 'hut', 1570, 420, 480, 340, [1640, 870]],
     ['iceface', 'ice face', 0, 60, 1450, 400, [1200, 860]],
   ],
+  far,
+  fill,
 };
 
 export { room_summit };

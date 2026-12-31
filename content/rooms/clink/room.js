@@ -69,6 +69,7 @@ const room_clink = {
     ['vsign', 'sign', 620, 290, 260, 80, [740, 860]],
     ['gout', 'way out', 1950, 430, 150, 370, [1930, 870]],
   ],
+  squalor: { rats: [812, 760, 1500], flies: [], drips: [[790, 60, 880]], huddle: [] },
 };
 
 export { room_clink };

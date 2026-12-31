@@ -214,10 +214,10 @@ function frame(ms) {
     scroll += dt * anim.speed;
     room.drift.forEach((d, i) => {
       tile(img[d.im], d.y + view.bob * (i + 1) * 0.5, scroll * d.v);
-      LIFE.layer(i);
+      if (!calm) room.layer?.(i);
     });
     if (room.bob) whale(dt);
-    if (room.shake) LIFE.express();
+    room.express?.();
   }
   draw(img[room.bg]);
   props(room, true, dt);
@@ -227,7 +227,7 @@ function frame(ms) {
     if (i?.naturalWidth) ctx.drawImage(i, (q.x - view.x) * view.s, q.y * view.s - view.y, q.w * view.s, q.h * view.s);
   }
   if (room.mid) {
-    LIFE.far(dt);
+    if (!calm) room.far?.(dt);
     room.under?.();
     for (const n of room.npcs || []) if (n.back) person(n);
     draw(img[room.mid]);
@@ -270,7 +270,7 @@ function frame(ms) {
     }
     ctx.globalAlpha = 1;
   } else if (G.room === 'edge') {
-    calm ? airship() : LIFE.far(dt);
+    calm ? airship() : room.far(dt);
     draw(img[room.near[0]]);
     draw(img[room.near[1]], litA);
     if (litA) {
@@ -278,10 +278,10 @@ function frame(ms) {
     }
   } else if (room.npcs) {
     if (G.room === 'falls') {
-      LIFE.far(dt);
+      if (!calm) room.far?.(dt);
       if (G.f.wet) water(dt);
     }
-    LIFE.near();
+    if (!calm) room.nearby?.();
     if (room.over) draw(img[room.over]);
     props(room, false, dt);
     for (const [x, y, r, col] of room.glows)

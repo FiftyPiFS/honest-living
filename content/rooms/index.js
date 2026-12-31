@@ -1,5 +1,14 @@
 /* Every place in the game. Each has its own folder: room.js says what is where, and the pictures sit beside it.
-   A hotspot is [id, label, x, y, width, height, [where Tobin stands], when it's there]. The first one under the pointer wins. */
+   A hotspot is [id, label, x, y, width, height, [where Tobin stands], when it's there]. The first one under the pointer wins.
+   A room can also draw or do things of its own. When the player wants less movement, far, nearby and layer aren't called and add does nothing:
+   enter()     he has just arrived               step(dt)   every frame, for anything that moves by itself
+   under()     behind _mid, after what's far     after()    in front of _mid
+   fill(add)   who is far away: add(how many, i => person) puts them there
+   far(dt)     what is a long way off, behind _mid
+   nearby()    between what's far and the near layer
+   layer(i)    just after sliding layer i of the sky
+   express()   after all the sliding layers
+   squalor     rats, flies, drips and huddles: see src/engine/squalor.js. The tools for drawing distant things are in src/engine/distance.js */
 import { room_belfry } from './belfry/room.js';
 import { room_cistern } from './cistern/room.js';
 import { room_clink } from './clink/room.js';
