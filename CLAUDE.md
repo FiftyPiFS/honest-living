@@ -23,6 +23,7 @@ A five-chapter point-and-click adventure game in plain JavaScript, drawn on one 
 | `src/art/` | Character and item drawings |
 | `index.html`, `styles/landing.css`, `src/landing.js` | The front page |
 | `play.html`, `styles/game.css`, `src/engine/menu.js`, `src/engine/settings.js` | The game's page, its menus, and what the player can set |
+| `src/engine/loading.js` | The loading screen: a penguin lights a lamp as the pictures arrive. It is drawn in `play.html` itself, styles and all, so that it shows before anything else. It comes back when a room takes over half a second. Fetch pictures with `picture()`, which retries |
 | `sw.js`, `src/offline.js`, `offline-files.js` | The copy kept for playing offline, installing, and offering new versions |
 | `art/` | Icons, the share picture and the front page's pictures. `npm run art` makes them from the game, except `title.webp`, which is `build.py title` in `tools/backgrounds/` |
 | `tools/backgrounds/` | The Blender scripts that render every room's pictures. Its `README.md` covers setup, rendering and adding a sign |

@@ -75,6 +75,24 @@ test('the game plays with no connection', { timeout: 120000 }, async t => {
   const bad = await p.evaluate(async rooms => { const { load } = await import('/src/engine/draw.js'), bad = []; for (const r of rooms) await load(r).catch(() => bad.push(r)); return bad; }, rooms); assert.deepEqual(bad, []); assert.equal(rooms.length, 17); assert.deepEqual(p.errors, []);
 });
 
+test('the loading screen fills up, and gives way to the title', async t => {
+  const s = await site(), p = await open(t, 'about:blank'), held = []; await p.route('**/market.webp', r => { held.push(r); }); await p.goto(s.url + 'play.html', { waitUntil: 'commit' });
+  await p.waitForFunction(() => +getComputedStyle(document.querySelector('#boot')).getPropertyValue('--p') > .3); await p.waitForTimeout(300); assert.ok(await p.isVisible('#boot svg')); assert.ok(!await p.isVisible('#menu'), 'the title waits');
+  for (const r of held) await r.continue(); await p.waitForSelector('#boot', { state: 'hidden' }); assert.ok(await p.isVisible('#new')); assert.deepEqual(p.errors, []);
+});
+
+test('a slow room brings the loading screen back, and a missing picture can be asked for again', async t => {
+  const s = await site(), p = await open(t, s.url + 'play.html'); await ready(p); await play(p); let broken = true; await p.route('**/edge.webp', r => broken ? r.abort() : r.continue());
+  await p.evaluate(() => { import('/src/engine/move.js').then(m => m.enter('edge', 1000, 900)).then(() => window.there = 1); }); await p.waitForSelector('#boot', { state: 'visible' }); assert.ok(!await p.isVisible('#boot button'), 'it tries again by itself first');
+  await p.waitForSelector('#boot button', { state: 'visible' }); assert.match(await p.textContent('#boot p'), /Check your connection/); assert.equal(await state(p, 'm => m.G.room'), 'market');
+  broken = false; await p.click('#boot button'); await p.waitForFunction(() => window.there); assert.ok(!await p.isVisible('#boot')); assert.equal(await state(p, 'm => m.G.room'), 'edge'); assert.deepEqual(p.errors, []);
+});
+
+test('it says so when the game itself does not arrive', async t => {
+  const s = await site(), p = await open(t, 'about:blank'); await p.route('**/src/engine/draw.js', r => r.abort()); await p.goto(s.url + 'play.html'); await p.waitForSelector('#boot button', { state: 'visible' });
+  await p.unroute('**/src/engine/draw.js'); await p.click('#boot button'); await ready(p);
+});
+
 test('a new version waits to be asked for, and only fetches what changed', { timeout: 120000 }, async t => {
   const s = await site(), p = await open(t, s.url + 'play.html?offline'); await p.waitForFunction(() => document.documentElement.dataset.offline === 'ready', null, { timeout: 60000 });
   await p.reload(); await ready(p); assert.ok(!await p.isVisible('#update'));

@@ -5,6 +5,7 @@ import { drawInv } from './bag.js';
 import { $ } from './dom.js';
 import { cutTo, load, loop, setLit, showLabels, wh } from './draw.js';
 import { line, listen, run } from './input.js';
+import { picture, progress, ready } from './loading.js';
 import { startMenus, title } from './menu.js';
 import { ac, audio, music } from './sound.js';
 import { overlay, skip } from './speech.js';
@@ -45,8 +46,10 @@ function boot() {
   document.querySelectorAll('[data-ch]').forEach(b => b.onclick = async () => { b.closest('dialog')?.close(); if (!kept() || await sure()) begin(b.dataset.ch); }); $('#cont').onclick = () => begin('cont'); $('#map').onclick = $('#card').onclick = () => skip?.();
   document.addEventListener('visibilitychange', () => { if (ac) document.hidden ? ac.suspend() : ac.resume(); });
   addEventListener('keydown', e => { if (e.key === ' ' && skip && !e.target.closest('button')) { e.preventDefault(); skip(); } });
-  load('market', q => $('#bar i').style.width = q * 100 + '%').then(() => {
-    $('#bar').hidden = true; $('#menu').hidden = false; requestAnimationFrame(loop); title();
+  // the first room, the title screen's own pictures and the lettering
+  const parts = [0, 0, 0], got = (i, q) => { parts[i] = q; progress(parts[0] * .7 + parts[1] * .2 + parts[2] * .1); };
+  Promise.all([load('market', q => got(0, q)), Promise.all(['art/hero.webp', 'art/title.webp'].map(f => picture(f))).then(() => got(1, 1)), Promise.all(['400 20px "Chelsea Market"', '500 20px "Alegreya Sans"', '700 20px "Alegreya Sans"', '800 20px "Alegreya Sans"'].map(f => document.fonts.load(f).catch(() => {}))).then(() => got(2, 1))]).then(() => {
+    ready(); $('#menu').hidden = false; requestAnimationFrame(loop); title();
     const start = d => { let s = d?.G; if (!s) try { s = JSON.parse(localStorage.getItem('honest-living')); } catch (e) {} if (s?.f && ROOMS[s.room] && !s.f.end && Object.keys(s.f).length) { setG(s); $('#cont').hidden = false; $('#cont small').textContent = `Chapter ${['one', 'two', 'three', 'four', 'five'][chapter() - 1]}, ${ROOMS[s.room].name}`; $('#new').classList.add('quiet'); if (d?.started) begin('cont'); } };
     window.claude?.hot?.ready ? window.claude.hot.ready(start) : start(window.claude?.hot?.data);
   });
