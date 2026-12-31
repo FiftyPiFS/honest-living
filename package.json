@@ -1,0 +1,11 @@
+{
+  "name": "an-honest-living",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "test": "node --test tools/playthrough/playthrough.test.js"
+  },
+  "devDependencies": {
+    "playwright-core": "1.66.1"
+  }
+}
