@@ -1,0 +1,48 @@
+import os
+ROOT = os.path.dirname(os.path.abspath(__file__)); os.chdir(ROOT)
+os.makedirs('site', exist_ok=True)
+import re
+src=open(ROOT+'/post.py').read().split("wh=sys.argv")[0]; exec(src)
+def lift(im,g): return np.power(np.clip(im,0,1),g)
+def rd(p): return cv2.imread(p,-1).astype(np.float32)/65535
+def ax(p,sh): a=rd(p)[...,:3]; return cv2.resize(a,(sh[1],sh[0]),interpolation=cv2.INTER_LINEAR) if a.shape[:2]!=sh[:2] else a
+def fg(name,im,m,k=.8): web(f'site/{name}.webp',np.dstack([np.clip(im*k,0,1),np.clip(m,0,1)]),88)
+def go(wh):
+    if 'falls' in wh:
+        for k,g,fc,fs in (('night',.70,(.20,.34,.56),.50),('dusk',.88,(.86,.52,.50),.34)):
+            im=rd(f'out/falls_{k}.png')[...,:3]; a=ax('out/falls_aux.png',im.shape); d=a[...,2]*45; im=lift(im,g); far=np.where(d>44,0,d); im=fog(im,far,fc,20,44,fs); im=fin(im,sat=1.15)
+            web(f'site/falls_{k}.webp',im); fg(f'falls_{k}_near',im,a[...,1],1); fg(f'falls_{k}_fg',im,a[...,0])
+    if 'harbour' in wh:
+        im=rd('out/harbour.png')[...,:3]; a=ax('out/harbour_aux.png',im.shape); d=ax('out/harbour_d.png',im.shape)[...,2]*200; near=np.where(d<175,d,0); im=fog(lift(im,.84),near,(.80,.72,.78),28,150,.52); im=fin(im,sat=1.12); web('site/harbour.webp',im); fg('harbour_fg',im,a[...,0])
+        web('site/harbour_mid.webp',np.dstack([im,np.clip((78-d)/4,0,1)]),84); web('site/harbour_near.webp',np.dstack([im,np.clip((21-d)/1.5,0,1)]),86)
+    if 'rock' in wh:
+        im=rd('out/rock.png')[...,:3]; a=ax('out/rock_aux.png',im.shape); im=fin(lift(im,.90),sat=1.08); web('site/rock.webp',im); fg('rock_fg',im,a[...,0]); cv2.imwrite('site/rock_mid.webp',np.dstack([cv2.imread('site/rock.webp'),(np.clip((44.6-a[...,2]*45)/3,0,1)*255).astype(np.uint8)]),[cv2.IMWRITE_WEBP_QUALITY,86])
+    for n,g in (('ship',.92),('train',.86)):
+        if n in wh:
+            q=rd(f'out/{n}.png'); a=ax(f'out/{n}_aux.png',q.shape); al=q[...,3]; im=q[...,:3]; bg=np.array((.75,.7,.55) if n=='ship' else (.5,.35,.2),np.float32); im=im*al[...,None]+bg*(1-al[...,None])*.6
+            im=fin(lift(im,g),sat=1.1); web(f'site/{n}.webp',np.dstack([im,al]),88); fg(f'{n}_fg',im,a[...,0]*al)
+    if 'strips' in wh:
+        q=rd('out/train_far.png'); a=ax('out/train_far_aux.png',q.shape); d=a[...,2]*300; m=q[...,3]>.01; lo,hi=np.percentile(d[m],[3,97]); im=fog(lift(q[...,:3],.9),d,(.30,.48,.72),lo+(hi-lo)*.1,hi,.78); w=np.linspace(0,1,q.shape[0],dtype=np.float32)[:,None,None]; web('site/train_far.webp',np.dstack([np.clip(im,0,1),q[...,3]]),80)
+        q=rd('out/train_near.png'); web('site/train_near.webp',np.dstack([lift(q[...,:3],.9),q[...,3]]),82)
+
+import math
+CAMS={'std':((0,-11.5,2.9),(0,3,1.75),33),'hi':((0,-11.5,3.0),(0,3,2.35),31),'ter':((0,-11.5,2.9),(0,3,2.15),33),'bel':((0,-11.5,2.9),(0,3,2.35),31)}
+def worldy(d,c):
+    p,t,l=CAMS[c]; h,w=d.shape; f=np.array(t,float)-np.array(p); f/=np.linalg.norm(f); r=np.cross(f,[0,0,1]); r/=np.linalg.norm(r); u=np.cross(r,f)
+    x=(np.arange(w)+.5-w/2)/w*36/l; y=-(np.arange(h)+.5-h/2)/w*36/l; X,Y=np.meshgrid(x,y); D=np.stack([f[i]+X*r[i]+Y*u[i] for i in range(3)],-1); D/=np.linalg.norm(D,axis=-1,keepdims=True); return p[1]+d*D[...,1], p[2]+d*D[...,2]
+NEW={'cistern':('std',7,.72,1.05,((.12,.26,.26),16,30,.35)),'hock':('std',2.56,.80,1.08,None),'summit':('std',3.7,.92,1.08,None),'dome':('hi',None,.80,1.12,None),'terraces':('ter',3.97,.90,1.12,((.80,.56,.62),20,44,.30)),'clink':('std',4.1,.76,1.06,None),'hall':('hi',3.02,.90,1.1,None),'clocks':('hi',5.35,.80,1.12,None),'drill':('hi',None,.74,1.12,None),'belfry':('bel',5.7,.82,1.12,None)}
+def new(k):
+    c,Y0,g,sat,fg_=NEW[k]; c='std' if k=='drill' else c; im=rd(f'out/{k}.png')[...,:3]; a=ax(f'out/{k}_aux.png',im.shape); d=a[...,2]*45; im=lift(im,g)
+    if fg_: im=fog(im,np.where(d>44.5,0,d),*fg_)
+    im=fin(im,sat=sat); web(f'site/{k}.webp',im,84); fg(f'{k}_fg',im,a[...,0])
+    if Y0:
+        y,z=worldy(d,c); sky=d>44.5; m=np.where(sky,0,np.clip((Y0-y)/.12+.5,0,1)); web(f'site/{k}_mid.webp',np.dstack([im,m]),84)
+def reel(k,x,y,w,h,g,sat):
+    for i in range(5):
+        base=rd(f'out/{k}.png')[...,:3].copy(); r=rd(f'out/{k}_r{i}.png')[...,:3]; base[y:y+h,x:x+w]=r[:h,:w]; im=fin(lift(base,g),sat=sat)[y:y+h,x:x+w]; web(f'site/{k}_r{i}.webp',im,80)
+for q in sys.argv[1:]:
+    if q in NEW: new(q)
+    elif q=='gears':
+        for i in range(8): g=rd(f'out/gear{i}.png'); im=lift(g[...,:3],.8); im=im.mean(2,keepdims=True)+(im-im.mean(2,keepdims=True))*1.12; web(f'site/gear{i}.webp',np.dstack([np.clip(im,0,1),g[...,3]]),84)
+    elif q=='reel_drill': reel('drill',560,0,740,780,.74,1.12)
+go(sys.argv[1:])
