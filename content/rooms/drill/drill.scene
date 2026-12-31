@@ -1,0 +1,54 @@
+// Under Lamp Seven: the same in every chapter, unless a chapter says otherwise
+
+# enter [first time]
+  wait 300
+  tobin: It's right underneath us. It's been right underneath us the whole time.
+  tobin: And that's the light from my lamp, coming down the hole. It's still going. Good old Seven.
+
+# holm5
+look
+  tobin: He looks smaller down here. Everybody does.
+
+# gauge
+talk
+  tobin: Hello?
+  sound snip
+  tobin: ...It said something.
+take
+  tobin: It's the only one they've got.
+
+# hopper
+look
+  tobin: A hopper. 'GRIT ONLY.' Whatever goes in there goes straight into the works.
+  tobin: I wonder what happens if it ISN'T grit.
+take
+  tobin: It's bolted on.
+use
+  tobin: I'd need to put something in it. Something really, really hard to get through.
+
+# ddesk5
+look
+  tobin: Three levers. 'Down.' 'More down.' And one that says 'Up', with cobwebs on it.
+use
+  holm: Please don't touch that. Please. I've only got it to go the one way.
+
+# machine
+look
+  tobin: It's a corkscrew the size of a tram, going round and round and DOWN. Every time it turns, there's a bit of dust falls off the ceiling.
+  tobin: That's OUR ceiling. Only from the other side.
+take
+  tobin: It'd be missed.
+use
+  tobin: I'm not touching that. I like being this shape.
+
+# dcrates
+look
+  tobin: Spare teeth, for the drill. In case it hurts itself on somebody's house.
+
+# tins
+look
+  tobin: Four lunch tins, and four little hammers. They've gone home as well. One of them's left a note: 'I'm not being funny, but I live down here.'
+
+# dladder (exit)
+look
+  tobin: Up to the Edge. You can see the bottom of my lamp from here.

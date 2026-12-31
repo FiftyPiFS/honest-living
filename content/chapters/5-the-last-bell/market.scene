@@ -1,0 +1,157 @@
+// Sump Street
+
+# cuthbert
+talk, use
+  set cuthknow
+  * Could you guard a shop for an hour?
+    [not sallowknow]
+      cuthbert: What shop?
+      tobin: I don't know yet. I've a feeling.
+      cuthbert: Come back when it's a shop.
+      stop
+  * What do you DO on this corner?
+    cuthbert: Stand on it.
+    tobin: And then what?
+    cuthbert: Nobody ever asks 'and then what'. That's how it works.
+  * Isn't it all legal today?
+    cuthbert: I know. I don't like it. If anyone can do anything, how do they know to be scared of ME?
+  * Bye, Cuthbert. (end)
+    cuthbert: Mind the corner.
+
+# pel
+talk, use
+  * Have you got anything big enough to put on a bell? [not cosyask]
+    pel: How big a bell?
+    tobin: About as big as our house.
+    wait 700
+    pel: ...It's funny you should say that.
+    pel: I started a tea cosy for the big pot. The one in the Third Cistern. And I had a lot on my mind, and I didn't measure. It got away from me.
+    pel: I've been sat on it since Brumaris. I'd wondered what it was for.
+    set cosyask
+    borrow cosy
+    tobin: It's ENORMOUS.
+    pel: It wants to be on something that needs to hush for a bit. Go on. And eat something, you've been running about all day on half a crust.
+  * Did Mr Holm come? [holmdone]
+    pel: Him with the pen? He did.
+    tobin: Did you send him away?
+    pel: I was going to. I've no soup for a man like that. I said so.
+    wait 500
+    pel: And then he said 'please'. And he sat down on the step, and he said he didn't know how to put it right.
+    wait 600
+    pel: Well. That's a different man, isn't it? That one I can do something with.
+    tobin: So he CAN be helped.
+    pel: He can now. He couldn't this morning. It's not me that decides, pet. It never was.
+  * How's Uncle Maddock?
+    pel: He came by with a list. Forty-one things. He's done thirty-eight. He's stood outside a baker's now, trying to work out how you give back a pie.
+  * I'm tired, Aunt Pel.
+    pel: I know. Come here.
+    wait 700
+    pel: That's it. That's all it is. You just stop for a minute, and somebody else holds the end of it.
+    wait 500
+    pel: There. Off you go.
+  * Bye, Aunt Pel. (end)
+    pel: Straight there and straight back. And MIND that ladder.
+use cosy [cosyoff]
+  pel: Did it do?
+  tobin: It did, Aunt Pel. It was perfect.
+  return cosy
+  pel: Good. It can go on the big pot tomorrow. I'll need to, there'll be a queue. Everybody's going to be so TIRED from being honest.
+use cosy
+  pel: You hang on to it till you've done with it.
+use bunbag
+  pel: Are those Tull's? Put one under that table leg, would you?
+use tiara
+  pel: Very nice. Whose head's cold?
+
+# quibb
+talk, use
+  go quibb
+use asterisk
+  quibb: That is a footnote, Mr Latch. Somebody is missing a qualification.
+
+# notices
+use asterisk
+  tobin: It's not off that one.
+
+# clock
+use hands
+  sound get
+  tobin: I can't reach. But I've got a pole.
+  wait 700
+  sound snip
+  return hands
+  wait 400
+  sound bell
+  tobin: It's GOING. Nine years, and it's just... picked up where it left off.
+  crowd: What time is it?
+  crowd: It's... it's twenty to eleven!
+  crowd: Is it? Is it REALLY? I'm LATE!
+  crowd: So am I! Isn't it LOVELY?
+  set clockback
+
+# fryer
+use pole
+  go try-fryer
+
+# buns, asterisk
+use asterisk
+  go star
+
+# tull
+talk, use [starback]
+  tull: Business is TERRIBLE! Everybody's too busy giving things back! I've been given four SKIMMERS!
+talk, use
+  tull: Somebody's had my asterisk! I'm making CLAIMS, boy! UNQUALIFIED ones!
+use pole
+  go try-fryer
+use asterisk
+  go star
+
+# stairs
+use
+  enter terraces 220 880
+
+# edge
+use
+  enter edge 160 890
+
+# city
+use
+  enter cistern 260 880
+
+== try-fryer
+  tobin: Seven's lit. I'm not greedy.
+
+== star
+  tull: BUNS! Just BUNS! It says BUNS, boy, and that's all it says! Somebody's had my asterisk!
+  tull: Do you know what that MEANS? I'm making a CLAIM! There's people been coming up to me all evening, saying 'Are they really buns?' And I've had to say YES!
+  tobin: Is this it?
+  wait 600
+  return asterisk
+  tull: My STAR! Oh, my little star! Oh, I can BREATHE!
+  sound get
+  tull: 'Probably.' It's the finest word there is. A man can live in that word.
+  tull: Here. A dozen. On the house. TODAY'S! I made them this MORNING! There WAS a this morning!
+  gain bunbag
+  set starback
+
+== quibb [owes pole2]
+  tobin: Mrs Quibb? I ought to give the pole back. It's in the ledger.
+  quibb: Ah. Yes. I have been meaning to raise that.
+  wait 400
+  quibb: The pole was lent to a probationary member of staff. I find, on consulting the calendar, that there HAS been a Day of Filius, and that you have worked it. All of it. At some length.
+  quibb: Your probation is therefore complete. The pole is not lent, Mr Latch.
+  wait 600
+  quibb: It is ISSUED.
+  settle pole2
+  wait 700
+  tobin: It's mine?
+  quibb: It is the Department's. But it is yours to be responsible for. Which I have always considered the better arrangement.
+
+== quibb
+  * Is everything all right?
+    quibb: Everybody on this street is carrying something in the opposite direction from this morning. It is the most orderly thing I have ever seen. I may frame it.
+  * Is Topside cross about the Lamp Office?
+    quibb: A young woman and a man with a weathercock were here. They wished to know if we were open. I said we had been closed for forty years. They asked if there were any vacancies.
+  * Bye, Mrs Quibb. (end)
+    quibb: Do not be late, Mr Latch. You begin at dusk.

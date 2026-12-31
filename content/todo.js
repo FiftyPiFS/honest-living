@@ -1,10 +1,9 @@
 /* The to-do page at the back of the ledger. Each entry can be asked for hints, one at a time, vaguest first. */
-import { HAUL, outstanding } from './chapters/5-the-last-bell/script.js';
 import { G, has } from '../src/engine/state.js';
 import { TODO } from '../src/script/tables.js';
 
 function setupTodo() {
-const t = (id, ch, when, what, ...h) => TODO.push([id, ch, () => when(G.f), what, ...h]), at = r => G.room === r, any = (...r) => r.includes(G.room), owed = i => G.led.some(l => l[0] === i && !l[1]);
+const t = (id, ch, when, what, ...h) => TODO.push([id, ch, () => when(G.f), what, ...h]), at = r => G.room === r, any = (...r) => r.includes(G.room);
 // one
 t('job', 1, f => !f.applied, "Get a job. An honest one.", "The Lamp Office is hiring.", "Talk to Mrs Quibb in the hatch on Sump Street.");
 t('addr', 1, f => f.applied && !f.job && !has('signedslip'), "Get a neighbour to sign for my address.", "I live in the Second Cistern, through the big arch in the middle of Sump Street.", "Mrs Abbot could sign, but there's a goose on her step.");
@@ -63,13 +62,6 @@ t('vlt', 4, f => (has('guardkey') || f.vkeyed) && !f.vaulted, "Open the vault.",
 t('cage', 4, f => f.vaulted && !f.caged, "Open the cage.", "Read the plate on it. Nothing turning, nothing ringing, nothing weighing, and no moon.", "The order matters. Everything's driven by the big gold wheel, so stop that first.", "Fen up the ladder. Gran on the chimes. Maddock on the weight. Then turn the moon dial to DARK, and try the cage.");
 t('pen', 4, f => f.holmin && !f.penpicked, "Get the pen.", "Mr Holm keeps it behind his ear. One of us is very good at that sort of thing.", "Use Gran on Mr Holm.");
 t('write', 4, f => f.penpicked, "Write the day in.", "Use the pen on the book.");
-// five
-t('haul', 5, f => HAUL.some(has), "Put back what the family 'picked up'.", "Look at each thing properly. The description says something about whose it is.", "Clock hands: Sump Street. Trumpet: somebody at the harbour who's gone very quiet. Sparkly thing: somebody who keeps patting her head. Keys: the Clink. Wooden star: it's a footnote.");
-t('bell', 5, f => !f.muffled && !f.holmdone && !f.holmrun, "Stop Mr Holm ringing the last bell early.", "The way up is through the Office of Days, on the terraces.", "You can't stop a bell. You could make it quieter, with something big and soft.", "Ask Aunt Pel. Then put it on the bell.");
-t('drill', 5, f => f.holmrun && !f.jammed, "Stop the drill.", "It's under Lamp Seven. Somebody lives on top of the way in. Ask nicely.", "There's a hopper that says GRIT ONLY. What's the toughest thing on Sump Street?", "Mr Tull gives you a bag of buns when he gets his asterisk back. Put them in the hopper.");
-t('gau', 5, f => f.jammed && !f.crabout, "Look at that gauge.", "Tap it. Then look a bit harder.", "He's lived in worse, and he likes a fresh bun.");
-t('led5', 5, f => f.holmdone && outstanding().filter(l => l[0] !== 'goose').length > 0, "Clear the ledger. Every line.", "The front half of this book says what's still owed, and who to.", "The gap in the log: show Harbourmaster Keel the order. The key and the pen: the Captain at berth four will take them to Cantle Rock. The pole: Mrs Quibb. The cosy comes off the bell when it's time, and goes back to Aunt Pel.");
-t('ring', 5, f => f.holmdone && !outstanding().filter(l => l[0] !== 'goose').length, "Ring the last bell.", "Properly, this time.");
 }
 
 export { setupTodo };

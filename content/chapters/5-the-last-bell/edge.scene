@@ -1,0 +1,54 @@
+// The Edge
+
+# nobby
+talk, use
+  go nobby-talk
+use bunbag
+  nobby: That's kind. I'll use it for a doorstop. When I've a door.
+
+# woolfloor
+take, use
+  clear woolfloor
+  sound get
+  gain wool quietly
+  tobin: Got it. And that's not stealing, that's fetching. It's in the ledger.
+
+# pipepath
+use
+  enter falls 150 870
+
+# crates
+look
+  tobin: 'Property of the Office of Days. NOT A DRILL.' The whole front of it swings open. There's a ladder inside.
+  tobin: He's hung a picture on it.
+use
+  go nobby-talk
+
+# exit
+use
+  enter market 2150 830 left
+
+== nobby-talk [through]
+  enter drill 260 890
+
+== nobby-talk
+  * Do you live here?
+    nobby: I do now. It's a good spot. Bit of a view, nobody shouts, and it's LIT.
+    wait 400
+    nobby: You're the lamp-boy.
+    tobin: Yes.
+    nobby: I used to be a schoolteacher. I've had this book eleven weeks and couldn't see to finish it.
+    wait 500
+    nobby: I finished it last night. It was the butler. I want you to know that.
+  * There's a drill under your bed. [holmrun] (end)
+    nobby: I KNOW. It's been going since half past. My cup walked off the shelf.
+    tobin: I need to get down there and stop it. Can I come through your house?
+    wait 700
+    nobby: Do you know, nobody's asked me that before? They've all just walked through it.
+    nobby: Wipe your feet. It's behind the picture.
+    set through
+    tobin: Thank you, sir.
+    nobby: 'Sir.' Get on with you.
+  * Goodnight, sir. (end)
+    nobby: Goodnight, Lamps.
+  [through and not v_drill] enter drill 260 890

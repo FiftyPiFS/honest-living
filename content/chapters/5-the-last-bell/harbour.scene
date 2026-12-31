@@ -1,0 +1,106 @@
+// Solgram Harbour
+
+# parrot
+talk, use
+  go parrot-talk
+use trumpet
+  tobin: That's the last thing he needs.
+
+# htram
+use
+  go tram-menu
+
+# keel
+talk, use [not trumpback]
+  keel: (...)
+  tobin: Pardon?
+  keel: (...lost my trumpet...)
+  tobin: I think she said she's lost her crumpet.
+talk, use
+  * Is it a real day yet? [owes gap]
+    keel: YOU TELL ME! I've still got a GAP! Show me something in WRITING!
+  * Is the storm over?
+    keel: IT'S BLOWN ITSELF OUT! THEY'RE ALL COMING IN! EVERY LAST ONE!
+  * Bye, Harbourmaster. (end)
+    keel: BETWEEN THE LIGHTS, LAD! ALWAYS BETWEEN THE LIGHTS!
+use trumpet
+  keel: (...)
+  tobin: Sorry, miss?
+  keel: (...harbour's open...)
+  tobin: I can't hear you.
+  wait 600
+  keel: (I've lost my trumpet. I've been like this all evening. The ships keep asking me to speak up.)
+  tobin: Is this it?
+  return trumpet
+  wait 700
+  keel: WHAT TRUMPET?
+  sound cheer
+  keel: THAT'S BETTER! THAT'S MY INDOOR VOICE!
+  set trumpback
+use order
+  tobin: It's in the book, Harbourmaster. It's a real day. You can fill in your gap.
+  keel: IS IT, NOW! What do I put?
+  tobin: 'Day of Filius. Cold. Some whales.'
+  keel: 'SHIPS OUT: ONE. SHIPS IN: ALL OF THEM.'
+  settle gap
+  lose order
+  keel: THAT'S THE BEST GAP I'VE EVER HAD BACK!
+
+# plank
+use
+  teal: Is that the lamp-boy? I'm looking at the harbour! With my EYES! It's all WET!
+  tobin: Captain? If I had something for Cantle Rock, would you take it?
+  teal: I'd take it to the MOON! ...Is that further up?
+use key
+  tobin: Captain? Would you take something to Cantle Rock for me?
+  teal: Is it a long way DOWN?
+  tobin: It's up.
+  teal: Oh, I don't mind UP any more. I looked at it. It's just more of the same.
+  tobin: It's Dame Isolde's key. For the tides.
+  return key
+  teal: I'll put it in her hand myself. I might even open my eyes for it.
+use quill
+  tobin: This is Dame Isolde's pen, Captain. She'll want it for tomorrow.
+  return quill
+  teal: Tomorrow! Is there one? Is it... what's it like?
+  tobin: I don't know. Nobody's looked down yet.
+  teal: ...I'll go first.
+
+== parrot-talk
+  set parrotseen
+  [not parrotknow]
+    tobin: Hello, parrot.
+    parrot: WHAT GULL?
+    tobin: ...He's been here a while, hasn't he.
+    keel: COMPANY! HE'S THE ONLY ONE WHO KEEPS UP!
+    stop
+  tobin: Harbourmaster? I think this is somebody's.
+  keel: HE'S MINE! HE TALKS LIKE ME!
+  parrot: HARBOUR'S SHUT!
+  tobin: He's somebody else's. He's called Percival. She misses him.
+  keel: PROVE IT!
+  * Say 'Pretty Polly', Percival.
+    parrot: PLEASE IS FOR PIERS!
+    keel: THAT'S MY BOY!
+  * Mind the step... (end)
+    wait 700
+    parrot: ...
+    wait 600
+    parrot: Mind the step, Reginald.
+    wait 900
+    keel: ...He whispered.
+    tobin: That's what he used to say. Before.
+    keel: He's never whispered for ME.
+    wait 600
+    tobin: She's been crying on hats, Harbourmaster.
+    keel: Take him. Go on. He's got a home. I've got a gull.
+    tobin: What gull?
+    keel: ...DON'T YOU START.
+    set gotparrot
+    borrow parrot
+    parrot: FAIR WINDS! KEEP BETWEEN THE LIGHTS!
+  * Where's Reginald?
+    parrot: WHO'S SHOUTING?
+    tobin: That's nearly it. It's something he used to say. I'd have to know what.
+  * Never mind. (end)
+    parrot: MIND THE EDGE! IT'S ALL EDGE!

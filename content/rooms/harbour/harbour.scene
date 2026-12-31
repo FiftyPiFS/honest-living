@@ -1,0 +1,113 @@
+// Solgram Harbour: the same in every chapter, unless a chapter says otherwise
+
+# parrot
+look
+  set parrotseen
+  tobin: A parrot. It's got a bit of string on its leg and a label: 'FOUND. LOUD.'
+take
+  keel: THAT'S MY PARROT! I FOUND HIM! FINDING'S HARD!
+
+# htram (exit)
+look
+  tobin: The tram up to the terraces. Ned's polished the bell. He's polished the RAILS.
+use
+  tobin: No tram. No driver.
+
+# keel
+look
+  tobin: Bett Keel, harbourmaster. Gold braid, a speaking trumpet, and a gull living in her hat.
+  keel: WHAT GULL?
+talk, use
+  * What will you put in the log?
+    keel: NOTHING! I'VE LEFT YOU YOUR GAP! IT'S A VERY GOOD GAP!
+  * Do you ever stop shouting?
+    keel: I'M WHISPERING!
+    tobin: The gull nodded.
+  * Bye, Harbourmaster. (end)
+    keel: FAIR WINDS! KEEP BETWEEN THE LIGHTS!
+take
+  keel: I'VE BEEN TOWED BY BIGGER THAN YOU!
+use order
+  tobin: It's signed, Harbourmaster. It's not in the book yet.
+  keel: THEN IT'S NOT A DAY YET! IT'S A NOTE!
+  tobin: I'll come back when it's been entered.
+  keel: I'LL KEEP THE GAP WARM!
+
+# hcat
+look
+  tobin: Evidence, at the scene.
+talk
+  sound meow
+  wait 500
+  keel: NO CATS ON THE QUAY!
+  tobin: I'd love to tell her that. She doesn't take telling.
+take
+  tobin: She'll follow. She always does. It's a legal problem, more than a cat.
+
+# plank (exit)
+look
+  tobin: The way aboard. It bounces. I don't think it's meant to.
+use
+  teal: I'm not sailing tonight! I'm practising! I've looked at two whole ropes!
+
+# berth
+look
+  tobin: 'Berth 4. Second Thoughts.' That's the ship. I'm nearly sure it's not advice.
+
+# hboard
+look, use
+  set order
+  tobin: Tides, tariffs, a lost parrot, a found parrot...
+  tobin: And this. 'HARBOUR CLOSED. No vessel shall depart on the Day of Filius, there being no such day. Signed, C. Holm, this Day of Filius.'
+  tobin: ...Hang on.
+take
+  tobin: It's evidence. No, not you.
+use order
+  tobin: The board's got a new notice. 'HARBOUR OPEN. SEE HARBOURMASTER. YOU'LL HEAR HER.'
+
+# cone
+look
+  tobin: The storm cones. They're meant to come down when it's safe. She's just decided to be brave.
+
+# light1
+look
+  tobin: The north light. Now THAT'S a lamp.
+  tobin: I wonder what size pole you get.
+
+# light2
+look
+  tobin: The south light. If you're out in the weather, you put your nose exactly between the two of them, and you're home.
+
+# hrig
+look
+  tobin: A deep-rig, up from the lower skies. She's still got the frost on. They go down there for the gas that holds everything up.
+  tobin: She's riding very high. I don't think there's much in her.
+
+# goods
+look
+  tobin: Grain, salt meat, something that's humming. Everything in the world comes through here, and then goes up the hill without stopping at ours.
+take
+  tobin: My uncle's got a whole lecture about unattended crates. I left before the end.
+
+# hoffice
+look
+  tobin: The harbour office. There's a big book open in the window, with a line ruled and nothing written on it.
+use
+  keel: THAT'S MY OFFICE! YOU CAN TELL BY THE SHOUTING!
+
+# hcity
+look
+  tobin: Solgram, from the front. I've only ever seen it from underneath.
+  tobin: It goes up and up, and then it goes back and back, and then there's just... land. Forever. Miss Rime says it takes the ice train nine days to cross the easy bit.
+
+# hcity2
+look
+  tobin: That's the smart side. They've got balconies for watching ships come in.
+  tobin: Ours is the bit holding it up.
+
+# bay
+look
+  tobin: Look at the SIZE of it. The cliffs go right the way round and nearly shut, and it's flat calm in the middle. And outside there's a storm the colour of a bruise.
+  tobin: There's a whole continent behind me, and this is the bit where somebody left the door open. Every ship on the coast is trying to get in it.
+take
+  tobin: That's the one thing nobody in my family's ever stolen. Though there's a story about an anchor.

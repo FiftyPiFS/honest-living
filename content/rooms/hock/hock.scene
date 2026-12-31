@@ -1,0 +1,79 @@
+// Mother Sallow's: the same in every chapter, unless a chapter says otherwise
+
+# enter [first time]
+  wait 300
+  tobin: Mother Sallow's. Half of Solgram's in here, waiting for somebody to come back for it.
+  sallow: Don't touch anything. ...You're a Latch. Don't LOOK at anything.
+
+# pcat
+look
+  tobin: Evidence! What are you doing in a pawnshop? Are you SELLING or BUYING?
+talk, use
+  tobin: She's retired.
+take
+  tobin: She's comfy. And she's being valued.
+
+# sallow
+look
+  tobin: Mother Sallow. She isn't anybody's mother. People just find it's safer to be polite.
+talk, use
+  sallow: They brought it all back. Half the street. I had a QUEUE. I've never had a queue of people giving me things.
+take
+  sallow: Go on. I'll give you eightpence for the hand.
+
+# rings
+look, use
+  tobin: Three rings. Two of them are lying.
+take
+  sallow: I can see your hand, boy.
+  tobin: I was only pointing.
+  sallow: Point with your elbow.
+
+# pcuth
+look
+  tobin: Small Cuthbert. He's guarding. He's extremely good at it. You just stand there and be a wall.
+talk
+  cuthbert: Can't talk. Guarding.
+  tobin: How's it going?
+  cuthbert: Nobody's got past.
+  tobin: Has anybody tried?
+  cuthbert: ...That's how you know it's working.
+
+# hhands
+look
+  tobin: A pair of clock hands. 'One careless owner.'
+  tobin: Those are off the Sump Street clock. Uncle Maddock got the big one, and Auntie Fen got the little one.
+  sallow: And they've never once paid the interest. In nine years, nobody on this street has known what time it was.
+  tobin: I've noticed.
+take
+  tobin: They're not mine to take back. I wish they were. I'd like to know if I'm late.
+
+# hcoat
+look
+  tobin: That's Uncle Maddock's coat! It's got thirty-one pockets, and that's just the ones he told the judge about.
+  sallow: Pledged the morning they took him. He cried. I gave him an extra shilling, for the crying.
+take, use
+  tobin: It's Uncle Maddock's. Well. It's Uncle Maddock's NOW.
+
+# humb
+look
+  tobin: Umbrellas. There's no rain in the undercity. I think people bring them in out of hope.
+
+# hcrate
+look
+  tobin: 'Miscellaneous (sad).'
+  tobin: Baby shoes. A trumpet mouthpiece. Half a letter. I'm not going to look any more in there.
+
+# shelfl
+look
+  tobin: Books, vases, clocks. Every clock's telling a different time. I think it's the time they were brought in.
+
+# shelfm
+look
+  tobin: There's a label on each one. A name, and a date, and 'back by Gratia'. Some of those Gratias were before I was born.
+take
+  tobin: Everything in here's been given up by somebody. It'd be like robbing them twice.
+
+# hout (exit)
+look
+  tobin: Out. There's a bell on it, a chain on the bell, and a padlock on the chain.

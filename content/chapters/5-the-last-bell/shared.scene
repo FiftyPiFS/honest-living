@@ -1,0 +1,61 @@
+// Anywhere in this chapter
+
+== begin
+  enter terraces 900 890
+  card
+  set fam5
+  run facing-the-family
+  watch 900
+  tobin: Right. Pockets. ALL of them.
+  wait 400
+  gran: It was habit.
+  fen: It was a REFLEX.
+  maddock: It was just sort of THERE.
+  tobin: He's gone up the Spire. How long have we got?
+  gran: It's eleven hundred steps to that bell, and he's got a chest like a paper bag. An hour. Maybe two, if he stops to be sorry.
+  wait 300
+  tobin: Put it all down here. Where I can see it.
+  wait 500
+  maddock: Clock hands. Me and Fen, we thought... it'd be nice. For the street.
+  borrow hands
+  fen: Sparkly thing. It was on a cushion. It was ASKIN' for it.
+  borrow tiara
+  maddock: Star off a sign. I don't know why. I just liked it.
+  borrow asterisk
+  fen: Brass trumpet. She put it down to shout at somebody.
+  borrow trumpet
+  wait 600
+  tobin: ...Gran?
+  gran: I don't know what you mean.
+  tobin: GRAN.
+  wait 500
+  gran: They were just HANGING there.
+  borrow jailkeys
+  tobin: Mr Grice TRUSTED you!
+  wait 700
+  gran: ...I know. I felt it, that time. I've never felt one before.
+  tobin: And the hat goes back in Auntie Fen's shop. And Evidence has already posted the vault key.
+  sound meow
+  fen: What about the little stuff? He's got thirty-one pockets!
+  maddock: I've got a LIST, Tobe. I made a list. Like yours.
+  wait 700
+  tobin: Then you three do the little stuff. Every single thing, right back where it was. I'll do these. And I'll deal with the bell.
+  gran: What'll you do about the bell?
+  tobin: I don't know yet. How do you stop a bell from ringing?
+  fen: You can't. You could make it ring QUIETER.
+  fade
+    clear fam5
+  tobin: Five things, and none of them say whose they are. I'll have to look at them properly.
+
+== tram-menu
+  * The Clink, please, Mr Harbin. [not at clink] (end)
+    sound bell
+    enter clink 1880 880 left
+  * The harbour, please, Mr Harbin. [not at harbour] (end)
+    sound bell
+    enter harbour 230 880
+  * The terraces, please, Mr Harbin. [not at terraces] (end)
+    sound bell
+    enter terraces 880 890
+  * Not just yet. (end)
+    harbin: Take your time. I'm early. I'm EARLY! For something!

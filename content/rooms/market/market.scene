@@ -1,0 +1,217 @@
+// Sump Street: the same in every chapter, unless a chapter says otherwise
+
+# cuthbert
+look
+  tobin: Small Cuthbert. There was a bigger one, but he moved away. This is his corner. He's been standing on it for six years.
+talk, use
+  set cuthknow
+  * Could you guard a shop for an hour?
+    cuthbert: What shop?
+    tobin: I don't know yet. I've a feeling.
+    cuthbert: Come back when it's a shop.
+  * What do you DO on this corner?
+    cuthbert: Stand on it.
+    tobin: And then what?
+    cuthbert: Nobody ever asks 'and then what'. That's how it works.
+  * Isn't it all legal today?
+    cuthbert: I know. I don't like it. If anyone can do anything, how do they know to be scared of ME?
+  * Bye, Cuthbert. (end)
+    cuthbert: Mind the corner.
+take
+  cuthbert: You can try. I'll wait.
+
+# mgoose
+look
+  tobin: The Admiral's got the corner. Nobody's come within twenty feet of it. Somebody threw her a shilling.
+talk
+  tobin: Everything all right, Admiral?
+  crowd: HONK.
+  tobin: Very good, sir.
+take, use
+  tobin: She's on duty.
+
+# huddle
+look [soup]
+  tobin: She's got both hands round the cup. The bowl's empty. I'm counting that.
+look
+  tobin: There's somebody under there. She's shaking, and it isn't that cold.
+  tobin: Mrs Abbot says she 'went wrong'. She says it the way you'd say it about milk.
+talk [soup]
+  huddle: ...You again.
+  tobin: Me again. Good, though. You remembered.
+talk
+  set soup
+  tobin: Are you all right, miss?
+  wait 500
+  huddle: Have you got any...
+  tobin: Any what?
+  wait 700
+  huddle: ...No. You're only little. Doesn't matter.
+  tobin: The Servants have got beds. Under the Third Cistern. It's the red cloth on the door.
+  huddle: You've to leave it outside.
+  tobin: Leave what outside?
+  wait 600
+  huddle: That's what I said.
+take
+  tobin: It's a blanket and a cup. It's everything she's got.
+use
+  tobin: I've tucked the blanket in at the back. That's where the draught gets you.
+
+# lodge
+look
+  tobin: 'Bed, one sol. Floor, half. Doorway, free.'
+  tobin: We've gone up in the world. We've got a floor.
+take
+  refuse
+use
+  tobin: I've got a floor to go to. There's seven of us on it, but it's ours.
+
+# heap
+look
+  tobin: Topside throws it down the shaft, and it lands here. Then we go through it, and what's left is the heap.
+  tobin: So that's everything that even WE couldn't find a use for.
+take
+  tobin: It moved. I'm going to leave it alone.
+use
+  tobin: My coat came out of there. Most of it.
+
+# cat
+look
+  tobin: That's Evidence. She's a thread cat. They live on washing lines and other people's things.
+talk
+  tobin: Evidence. Drop it.
+  wait 500
+  tobin: Fifty people on this street, and she follows ME home. 'Whose cat is that, Latch?' 'That's Evidence.' You can see the trouble it makes.
+take, use
+  tobin: She'll come down when she's bored of being up.
+use litpole
+  tobin: No! What's wrong with you?
+
+# wool
+look
+  tobin: Three balls of wool. One red, one blue, one the colour of being told to eat it anyway.
+talk
+  tobin: No answer. Wool's like that.
+take
+  tobin: I've had my wool.
+
+# pel
+look
+  tobin: Aunt Pel. Nobody's aunt, everybody's Aunt. If you've got a cough on this street, she heard it before you did.
+  pel: And you're stood in a draught. Stand here. No, HERE.
+take
+  pel: Try it, and see which of us ends up in the other's pocket.
+use badge
+  pel: Look at that. Look at YOU. Stand still. I'm not crying, it's the onions.
+  tobin: You haven't got any onions.
+  pel: I've got them somewhere.
+
+# quibb
+look
+  tobin: Mrs Quibb. She IS the Lamp Office, Lower. Topside ordered it shut forty years ago.
+  quibb: The order arrived during an outage. Nobody could read it. We await a second copy.
+talk, use
+  quibb: I observe you are about to do something, Mr Latch. The Department would prefer not to observe what.
+take
+  quibb: I am not issued to members of the public.
+use pole
+  quibb: Not yet, Mr Latch. You are on duty.
+use order
+  quibb: It is perfectly in order. It is merely in the wrong place. I sympathise.
+use badge
+  quibb: Yes. It suits you. Do go away.
+use quill
+  quibb: That is the Astronomer Royal's own pen. The Department has seen it only in engravings. Kindly do not wave it about.
+
+# bell
+look
+  tobin: A brass bell. 'Ring for attention.' She is eight inches behind it.
+talk, use
+  sound bell
+  wait 500
+  quibb: Yes?
+  tobin: You were already looking at me.
+  quibb: I was looking at you unofficially.
+take
+  refuse
+
+# notices
+look
+  tobin: 'No singing.' 'No whistling.' 'No humming with intent.'
+  tobin: And the fourth just says 'We know it was you, Dennick.'
+talk
+  tobin: I could read them aloud, but that's nearly singing.
+take
+  refuse
+
+# clock
+look
+  tobin: The Sump Street clock. Somebody stole the hands.
+  tobin: ...It was Uncle Maddock. He got the big one and Auntie Fen got the little one.
+take
+  tobin: There's nothing left on it to take. My family are very thorough.
+use
+  tobin: It's right at no times a day.
+
+# washing
+look
+  tobin: One blue shirt, one grey, and something orange that's either a cardigan or an apology.
+take
+  tobin: Off a washing line? I've got a future to think of. I'm not starting at the bottom.
+use
+  tobin: Still damp. It was damp when it was stolen.
+
+# fryer
+look
+  tobin: Hot oil on an open fire on a wooden cart in a stone room with one exit. It's the safest business on Sump Street.
+take
+  tobin: It's on fire. It's meant to be, but still.
+use
+  tobin: I'd need something to do it with.
+
+# buns
+look
+  tobin: They're golden, they're hot, and they've all got a slightly different idea of what a bun is.
+take, use
+  tobin: I haven't any money.
+  tull: And I haven't any skimmer! Look at us! Tragedy on both sides of the counter!
+
+# tull
+look
+  tobin: Bosko Tull. Buns, pies and loose talk. He's standing on a box. He'd like you to ask about the moustache instead.
+talk, use
+  tull: It's all LEGAL, boy! There's no such thing as a crime! I could sell ANYTHING!
+  tobin: What are you selling?
+  tull: ...Buns. I panicked.
+  wait 400
+  tull: A man came up and just TOOK one! And then he brought it back! He said even for FREE!
+take
+  tull: Many have tried! Mostly at closing!
+use badge
+  tull: An OFFICIAL! In my QUEUE! Have a bun! Have it for the full price, so nobody can say anything!
+
+# asterisk
+look
+  tobin: 'Buns*.' And down here... '*probably.'
+  tull: That's the honesty people come for.
+take
+  refuse
+
+# stairs (exit)
+look
+  tobin: Two hundred and twelve steps to daylight.
+take
+  tobin: One at a time, maybe.
+use
+  tobin: Not yet. When I go up those stairs I'm going up them with a job.
+
+# edge (exit)
+look
+  tobin: That way's the Edge. Where the undercity stops being under anything.
+
+# city (exit)
+look
+  tobin: The Second Cistern. Four storeys of people who couldn't afford the first three.
+  tobin: Topside calls it 'infrastructure'. We call it Mrs Abbot's, Dennick's, and the one with the goose.
+take
+  tobin: One day somebody'll try.

@@ -1,0 +1,34 @@
+// The Clink
+
+# gran
+talk, use
+  gran: I came back on my own two feet. The kettle's here. And somebody's got to beat that Grice at whist.
+use jailkeys
+  gran: Don't look at me like that. Give them HIM.
+
+# grice
+talk, use [keysback]
+  grice: She's let me win one. I'm not to mention it.
+  gran: It was a MISTAKE.
+talk, use
+  grice: I've lost the keys, young Tobin. All the doors are open. They're all sat very still, so as not to embarrass me.
+use jailkeys
+  grice: Young Tobin! I'm in a bit of a pickle. I've mislaid the keys. All the doors are open, and nobody's gone anywhere. They're all just sat there being polite.
+  tobin: These are yours, Mr Grice.
+  wait 700
+  grice: Ah. Did I drop them?
+  wait 600
+  tobin: ...No. Somebody took them. I'm not going to tell you it was an accident.
+  return jailkeys
+  set keysback
+  wait 500
+  gran: It was me.
+  grice: Mrs Latch! You came BACK!
+  gran: I took your keys, and I got as far as the tram, and I felt like something you'd find in a drain. I'm seventy-three. I'd never felt it before. I don't recommend it.
+  wait 400
+  grice: Well. That's all right, then. Isn't it?
+  gran: No. But deal the cards.
+
+# gout
+use
+  go tram-menu

@@ -1,0 +1,56 @@
+// The Upper Terraces
+
+# fen
+use tiara
+  fen: Not me! Don't tempt me!
+
+# lady5
+look [tiaraback]
+  tobin: Lady Pettibone's got her tiara on, and a parrot on her tiara.
+talk, use [tiaraback]
+  lady: Do you know, I hadn't noticed it was gone until you brought it back? I wonder how much else I haven't noticed.
+  tobin: Quite a lot, my lady. It's all downstairs.
+  wait 600
+  lady: Is it? ...Perhaps I ought to go and look.
+use tiara
+  lady: Oh! That's what it was! I knew I was shorter.
+  return tiara
+  set tiaraback
+  lady: Wherever did you find it?
+  tobin: Somebody picked it up by mistake. They're very sorry.
+  parrot: LIAR!
+  wait 500
+  tobin: ...They're QUITE sorry.
+
+# down
+use
+  enter market 400 850
+
+# tstop
+use
+  go tram-menu
+
+# oclock
+look
+  tobin: It's going. It's half past ten. I've got till midnight.
+use hands
+  tobin: It's got a pair. These are shorter. And they've been slept on.
+
+# odoor (exit)
+look
+  tobin: The door's wide open. Mossop's gone home. He left a note: 'It was open on the inside.'
+  tobin: It's the way up to the bell.
+use
+  [not beenup]
+    set beenup
+    tobin: Eleven hundred steps. He's on them already.
+    wait 400
+    tobin: There's a dumb waiter. It says 'Bell-ringer's supper, 40 lb max.' I'm about that.
+    sound whoosh
+  enter belfry 400 890
+  [not muffled and not heardhim]
+    set heardhim
+    holm: (Two hundred and ninety... oh dear... two hundred and ninety-one...)
+    tobin: He's still coming. I've got a bit of time. I need something to put on a bell. Something big and soft and warm.
+    wait 400
+    tobin: I know somebody who makes things that are soft and warm. I don't know about BIG.

@@ -1,0 +1,176 @@
+// Under Lamp Seven
+
+# holm5
+talk, use [crabout]
+  go holm-end
+talk, use [jammed]
+  * It's over, Mr Holm.
+    holm: It isn't, though. Is it? You've stopped the drill. You haven't stopped the GAUGE. It still says empty.
+    holm: You've saved the bottom of the city, and there'll be no top to it by spring.
+  * Has anybody ever been down to look at it?
+    holm: You asked me that before.
+    wait 600
+    holm: No. I've never... I sent a memo. I asked for it to be checked, and it came back 'Lower Levels: no staff available.' And I thought, well. That's that.
+    tobin: Shall I look?
+    holm: What could YOU see that a wire can't?
+  * Excuse me a minute. (end)
+    holm: I've nowhere to be.
+talk, use
+  * Turn it off!
+    holm: WHAT?
+    tobin: TURN IT OFF!
+    holm: I CAN'T HEAR YOU! IT'S THE DRILL!
+  * There's PEOPLE up there!
+    holm: I KNOW! I'M TRYING TO DO IT QUICKLY!
+  * It'll have to be stopped the other way. (end)
+    holm: WHAT WAY?
+use quill
+  holm: No. I don't want it. I don't ever want to hold it again.
+use bunbag
+  holm: No. Thank you. I couldn't eat.
+  tobin: I don't think anybody could.
+
+# gauge
+look
+  go gauge-look
+talk [crabseen]
+  go crab-talk
+use [crabout]
+  go gauge-look
+use [not jammed]
+  tobin: I can't hear a thing with that drill going.
+use [crabseen]
+  go crab-talk
+use
+  reach
+  wait 500
+  sound snip
+  lower
+  tobin: I'll just give it a tap.
+  sound snip
+  wait 600
+  tobin: It tapped BACK.
+  wait 400
+  holm: What was that?
+  tobin: Mr Holm? When did you last LOOK in this gauge?
+  holm: Look IN it? One doesn't... it's got a wire.
+  set crabseen
+  sound snip
+  wait 700
+  tobin: There's somebody living in it.
+  holm: ...What?
+  tobin: There's a market crab in your gauge. He's got a little mat down. He's sat on the needle.
+  wait 1000
+  tobin: I KNOW him. That's my bun!
+use bunbag [not crabseen]
+  tobin: I'm not feeding a gauge. ...Not yet.
+use bunbag [crabout]
+  stop
+use bunbag
+  tobin: Sir? That one you've got's eleven weeks old. This one's FRESH. It's got a porch.
+  sound snip
+  wait 700
+  sound snip
+  tobin: He's looking at it. He's measuring it. He's getting his MAT.
+  set crabout
+  lose bunbag
+  run crab-moves-out
+  sound chime
+  music lit
+  wait 700
+  tobin: Mr Holm?
+  wait 500
+  tobin: It says F.
+  wait 1200
+  holm: ...What?
+  tobin: It's full. It's been full the whole time. There was a crab sat on the needle.
+  wait 1500
+  holm: A CRAB.
+  tobin: He must've moved in when it got cold. It's nice in there. It's warm, and it hums.
+  go holm-end
+
+# hopper
+use bunbag [jammed]
+  tobin: It's had enough.
+use bunbag
+  face left
+  reach
+  tobin: 'Grit only.' Well. They're nearly grit.
+  run buns-roll-in
+  lower
+  wait 500
+  sound grind
+  set jammed
+  wait 2300
+  sound hiss
+  wait 600
+  tobin: It's stopped.
+  wait 400
+  tobin: It got through forty foot of solid rock, and it couldn't get through ONE of Mr Tull's buns.
+  holm: What have you DONE? What did you PUT in it?
+  tobin: I don't know. Nobody does. That's what the asterisk's for.
+  tobin: I've got one bun left.
+
+# ddesk5
+use [jammed]
+  tobin: It's already stopped.
+
+# machine
+look [jammed]
+  tobin: It's stopped. It's got indigestion.
+use bunbag
+  tobin: I can't get near it. But there's a hopper.
+
+# dladder
+use
+  enter edge 420 880
+
+== holm-end
+  wait 600
+  holm: I took a day off ninety thousand people. I tried to put four hundred out on the Edge. I haven't slept, I haven't... I made a speech to a MIRROR.
+  holm: Because of a crab.
+  tobin: It wasn't because of the crab.
+  wait 700
+  tobin: You could've asked somebody to go and look. Anybody down here'd have gone. I'd have gone. I'd have taken a lamp.
+  wait 1000
+  holm: It never occurred to me there was anybody down here to ask.
+  wait 1200
+  holm: What happens to me now?
+  tobin: I don't know. What do you owe?
+  holm: I beg your pardon?
+  tobin: I keep a ledger. You write down what you've had that wasn't yours. And then you give it back, and you cross it out. It takes ages. But it does go down.
+  wait 900
+  holm: I don't think I'd know where to start.
+  wait 500
+  tobin: You could start by saying it to somebody. I know where there's soup.
+  wait 800
+  holm: Would she... I shouldn't think she'd want to see ME.
+  tobin: She doesn't help people who don't want it. She says you can't carry a man who's enjoying the ride.
+  wait 400
+  tobin: Are you enjoying it?
+  wait 1200
+  holm: No.
+  wait 500
+  holm: No. I'm not. Would you... could somebody help me, please?
+  fade
+    set holmdone
+  tobin: He's gone up the ladder. He said 'excuse me' to Mr Nobby. I think that's a start.
+  tobin: Now. The ledger. And then the bell. PROPERLY, this time.
+
+== gauge-look [crabout]
+  tobin: Full. It's been full the whole time.
+
+== gauge-look
+  set gaugeseen
+  tobin: 'Gas Under Spire.' There's an E, and an F, and the needle's right down on E.
+  wait 400
+  tobin: It's shaking a bit. As if it's leaning on something.
+
+== crab-talk
+  tobin: Hello, sir. It's me, from the valve. I see you've gone up in the world.
+  sound snip
+  tobin: Only you're sat on something important. There's ninety thousand people been frightened of you for a season.
+  sound snip
+  sound snip
+  wait 400
+  tobin: He says it's rent-controlled. I'll have to offer him something better.
