@@ -81,7 +81,7 @@ function listen() {
   stage.addEventListener('click', e => { if (!e.target.closest('button')) tap(e); });
   stage.addEventListener('pointermove', e => { Hand.move(e); if (busy || !started || e.pointerType !== 'mouse') return; const s = at(e)[2]; if (s !== hover) { hover = s; line(); } });
   stage.addEventListener('pointerleave', () => { if (hover) { hover = null; if (!busy && started) line(); } });
-  verbs().forEach(b => b.onclick = () => press(b.dataset.v));
+  verbs().forEach(b => b.onclick = e => { if (e.detail) b.blur(); press(b.dataset.v); }); // or Space, skipping a line a moment too late, would press it again
 }
 
 export { act, at, chat, forget, line, listen, mix, picked, refuse, run, shown, spots, tapKind, tapVerb };

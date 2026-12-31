@@ -1,6 +1,6 @@
 // Written by tools/offline/list.js. Don't edit it by hand.
 self.OFFLINE = {
- "version": "5146d84e6fff",
+ "version": "d7a4c3749e50",
  "files": {
   "art/belfry.webp": "8c2e77ac2afd",
   "art/cat.webp": "ed1e8f874594",
@@ -253,7 +253,7 @@ self.OFFLINE = {
   "src/engine/dom.js": "f8a7814860ed",
   "src/engine/draw.js": "03f691b25747",
   "src/engine/game.js": "31ac243cefb4",
-  "src/engine/input.js": "591c51acfd94",
+  "src/engine/input.js": "c68c06769081",
   "src/engine/life.js": "c1d3656349fb",
   "src/engine/loading.js": "bde106c1cec7",
   "src/engine/menu.js": "f862d8c9f411",

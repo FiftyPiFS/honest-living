@@ -103,6 +103,7 @@ test('the mouse shows what can be done, and the buttons act on what was touched'
   await p.click('#verbs [data-v=look]'); assert.match(await name(), /^Look at \.\.\./, 'a button pressed first still waits for a tap'); q = await spotAt(p, 'hcoat'); await p.mouse.click(q.x, q.y);
   await p.waitForFunction(() => /thirty-one/.test(document.querySelector('#speech').textContent)); await idle(p); await p.mouse.move(top.x + 5, top.y + 5); assert.match(await name(), /coat/i, 'it stays named');
   await p.click('#verbs [data-v=take]'); await p.waitForFunction(() => /NOW/.test(document.querySelector('#speech').textContent)); await idle(p);
+  await p.keyboard.press('Space'); await p.waitForTimeout(400); assert.ok(!await state(p, 'm => m.busy'), 'skipping a line too late does not do it again');
   await p.click('#inv button:nth-child(2)'); assert.match(await name(), /^Use .+ with .*coat/i); await p.click('#verbs [data-v=look]'); await p.waitForFunction(() => document.body.classList.contains('busy')); await idle(p); assert.deepEqual(p.errors, []);
 });
 
