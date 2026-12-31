@@ -81,8 +81,8 @@ function parse(text) {
       if (title === 'enter') { scene.enter.push({ when, body: body(kids), line }); continue; }
       if (kids.length) throw new Mistake(`"${head}" needs a line such as "look" before this`, kids[0].line);
       if (item) { into = [scene.items[item[1]] ||= { rules: [], line }]; continue; }
-      const m = /^([\w, ]+?)(?: \((exit|switch|loose)\))?$/.exec(title); if (!m) throw new Mistake(`don't understand "${head}"`, line);
-      if (when && !m[2]) throw new Mistake('a condition here says when a plain tap uses it, so it needs (exit), (switch) or (loose)', line);
+      const m = /^([\w, ]+?)(?: \((exit|switch|loose|person)\))?$/.exec(title); if (!m) throw new Mistake(`don't understand "${head}"`, line);
+      if (when && !m[2]) throw new Mistake('a condition here says when a plain tap uses it, so it needs (exit), (switch), (loose) or (person)', line);
       into = m[1].split(',').map(q => { const s = scene.spots[q.trim()] ||= { rules: [], line }; if (m[2]) s.tap = { kind: m[2], when }; return s; }); continue;
     }
     if (!into) throw new Mistake(`"${head}" needs a "# hotspot" line above it`, line);

@@ -1,6 +1,6 @@
 // Cold Halt
 
-# stove
+# stove (loose) [not propped]
 look [propped]
   tobin: The stove. There's a fish holding the door shut. It looks proud.
 take, use [propped]
@@ -68,7 +68,7 @@ use fish
 use scarf
   ulla: I have a scarf! I have a beard's worth of scarf!
 
-# hay
+# hay (loose) [not hayed]
 look
   set hayseen
   [hayed]
@@ -102,7 +102,7 @@ use hay
   tobin: There. Dinner. I've put a bit on top so it looks nice.
   tobin: Now somebody has to tell her.
 
-# gong
+# gong (switch)
 use [has beater]
   go ring-the-gong
 use fish
@@ -132,7 +132,7 @@ use rod
   gain pole
   tobin: And that's the line back on its reel, near enough.
 
-# scrate
+# scrate (loose) [not lined]
 take, use [lined]
   tobin: Got it.
 take, use

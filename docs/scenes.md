@@ -103,13 +103,17 @@ Each choice disappears once it's been asked. `(end)` closes the conversation. Ev
 | Write | For |
 |---|---|
 | `# door (exit)` | a plain tap uses it. `(exit) [open]` only while that's true |
-| `# dial (switch)`, `# wool (loose)` | a plain tap uses it, or picks it up |
+| `# dial (switch)`, `# wool (loose)`, `# cat (person)` | a plain tap uses it, picks it up, or talks to it |
 | `# combine line + pole` | using one item on another |
 | `# item gran` | somebody Tobin carries: `talk` to them, and `use` for when they're no help with something |
 | `# enter`, `# enter [first time]` | arriving in a room |
 | `== the-sum` | a part that `go` can play. It can have a condition, and several versions |
 | `== begin` | how the chapter opens, in `shared.scene` |
 | `// a note` | ignored |
+
+Without one of these, a plain tap talks to anybody in `content/people.js` and looks at everything else. If looking isn't the useful thing to do, add one, so that nobody has to guess that a button is needed. Leave it off if a plain tap would do something that can't be undone, like the last bell.
+
+Once something has been touched, or the mouse is over it, its name is above the buttons and the buttons act on it. Those with something written for them light up. The rest still work, and get a refusal. A light only means that something is written, not that it's the answer.
 
 ## The to-do list
 

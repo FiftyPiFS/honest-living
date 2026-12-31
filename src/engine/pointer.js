@@ -6,7 +6,7 @@ import { Cast, INK } from '../art/cast.js';
 import { calm, ctx, stage } from './dom.js';
 import { T, scaleAt } from './draw.js';
 import { started } from './game.js';
-import { at, tapVerb } from './input.js';
+import { at, tapKind, tapVerb } from './input.js';
 import { LIFE } from './life.js';
 import { sfx } from './sound.js';
 import { G, actor, busy, item, verb, view } from './state.js';
@@ -46,7 +46,7 @@ const Hand = (() => {
   function want() { // [kind, lit, item]
     if (busy) return ['wait', false]; const [x, y, s] = at(mouse), who = (!s || !PEOPLE.has(s[0]) && s[4] * s[5] > 90000) && !item && LIFE.over(x, y);
     if (item) return ['', !!s, item]; if (verb) return [verb, !!(s || who)]; if (who) return ['talk', true]; if (!s) return ['', false];
-    const v = tapVerb(s[0]); return [v === 'use' ? 'go' : v, true];
+    return [tapKind(s[0]) === 'exit' ? 'go' : tapVerb(s[0]), true];
   }
   function aim() { const [k, hot, it] = want(), c = css(k, hot, it, hot && !calm ? Math.floor(T * 9) % FR : 0); if (c !== now) stage.style.cursor = now = c; }
   const move = e => { mouse = e?.pointerType === 'mouse' ? { clientX: e.clientX, clientY: e.clientY } : null; if (mouse && started) aim(); };

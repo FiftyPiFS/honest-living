@@ -47,7 +47,7 @@ use order
 use litpole
   dame: How kind. But I should like to be warmed, not finished.
 
-# inkwell
+# inkwell (loose) [not ink]
 look [ink]
   tobin: There's a ring where the ink was.
 take, use [ink]

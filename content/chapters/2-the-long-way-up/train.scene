@@ -34,7 +34,7 @@ use brine
 use letters
   rime: Don't give them to ME. I'm the reason they get lost.
 
-# brake
+# brake (switch)
 look
   set brakeseen
   [thaw]
@@ -94,7 +94,7 @@ use mug
   sound splash
   tobin: One mug of brine. Mr Tull puts it on his step in Niveus, so nobody slips over before they've paid.
 
-# mail
+# mail (loose) [not letters]
 look [letters]
   tobin: The rest are just bills. They can look after themselves.
 look

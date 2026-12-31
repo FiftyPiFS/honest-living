@@ -25,7 +25,7 @@ use pawn
 use parrot
   sallow: Two shillings. Five, if you can get it to stop.
 
-# hcoat
+# hcoat (loose) [not coat]
 take, use
   go coat-talk
 
