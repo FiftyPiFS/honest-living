@@ -29,10 +29,17 @@ const CAST = {
   mossop: { colour: '#b8e8c4', voice: [160, 'sine', 0.09] },
   harbin: { colour: '#b4c4f4', voice: [185, 'triangle', 0.09] },
   parrot: { colour: '#ff8a7a', voice: [620, 'sawtooth', 0.04] },
-  nobby: { colour: '#dccaa0', voice: [240, 'triangle', 0.08] }
+  nobby: { colour: '#dccaa0', voice: [240, 'triangle', 0.08] },
 };
-const pick = k => Object.fromEntries(Object.entries(CAST).filter(([, v]) => v[k]).map(([i, v]) => [i, v[k]]));
-const talkers = pick('colour'), VOICE = pick('voice'), tall = pick('tall');
+const pick = k =>
+  Object.fromEntries(
+    Object.entries(CAST)
+      .filter(([, v]) => v[k])
+      .map(([i, v]) => [i, v[k]]),
+  );
+const talkers = pick('colour'),
+  VOICE = pick('voice'),
+  tall = pick('tall');
 const PEOPLE = new Set(Object.keys(VOICE).filter(p => p !== 'tobin' && p !== 'huddle')); // a plain tap talks to these
 
 export { PEOPLE, VOICE, talkers, tall };

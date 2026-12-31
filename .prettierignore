@@ -1,0 +1,8 @@
+# written by npm run check
+offline-files.js
+package-lock.json
+
+# laid out by hand
+*.html
+*.md
+*.webmanifest

@@ -218,5 +218,5 @@ export const ROUTE = {
     cosy on pel
     use stairs
     use odoor
-    use rope5`
+    use rope5`,
 };

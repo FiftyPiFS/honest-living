@@ -18,6 +18,24 @@ import { room_summit } from './summit/room.js';
 import { room_terraces } from './terraces/room.js';
 import { room_train } from './train/room.js';
 
-const ROOMS = { market: room_market, edge: room_edge, falls: room_falls, train: room_train, harbour: room_harbour, ship: room_ship, rock: room_rock, cistern: room_cistern, hock: room_hock, summit: room_summit, dome: room_dome, terraces: room_terraces, clink: room_clink, hall: room_hall, clocks: room_clocks, belfry: room_belfry, drill: room_drill };
+const ROOMS = {
+  market: room_market,
+  edge: room_edge,
+  falls: room_falls,
+  train: room_train,
+  harbour: room_harbour,
+  ship: room_ship,
+  rock: room_rock,
+  cistern: room_cistern,
+  hock: room_hock,
+  summit: room_summit,
+  dome: room_dome,
+  terraces: room_terraces,
+  clink: room_clink,
+  hall: room_hall,
+  clocks: room_clocks,
+  belfry: room_belfry,
+  drill: room_drill,
+};
 
 export { ROOMS };

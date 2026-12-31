@@ -2,19 +2,53 @@
 import { F } from '../../../src/engine/state.js';
 
 const room_market = {
-  name: 'Sump Street', w: 2400, bg: 'market.webp', mid: 'market_mid.webp', fg: 'market_fg.webp', y0: 790, y1: 1005, x0: 250, x1: 2190,
-  tint: ['rgba(255,196,130,.10)', 'rgba(38,20,66,.38)'], rim: '#ffcf8a',
-  glows: [[531, 420, 90], [1177, 320, 60], [1332, 456, 60], [1673, 320, 80], [1776, 460, 100], [2058, 690, 120]],
+  name: 'Sump Street',
+  w: 2400,
+  bg: 'market.webp',
+  mid: 'market_mid.webp',
+  fg: 'market_fg.webp',
+  y0: 790,
+  y1: 1005,
+  x0: 250,
+  x1: 2190,
+  tint: ['rgba(255,196,130,.10)', 'rgba(38,20,66,.38)'],
+  rim: '#ffcf8a',
+  glows: [
+    [531, 420, 90],
+    [1177, 320, 60],
+    [1332, 456, 60],
+    [1673, 320, 80],
+    [1776, 460, 100],
+    [2058, 690, 120],
+  ],
   npcs: [
-    { who: 'cuthbert', x: 1500, y: 846, s: .88, h: 335, when: () => F().ch3 && !F().guard && !F().ch5, pose: () => ({}) },
-    { who: 'goose', x: 1500, y: 850, s: 1.0, h: 120, bw: 220, bh: 200, base: 24, when: () => F().goosecorner && !F().ch5 && F().guard },
-    { who: 'holm', x: 1240, y: 838, s: .84, h: 370, when: () => F().ending, pose: () => ({ nopen: 1 }) },
-    { who: 'maddock', x: 700, y: 846, s: .9, h: 350, when: () => F().ending, pose: () => ({ coat: 1 }) }
+    {
+      who: 'cuthbert',
+      x: 1500,
+      y: 846,
+      s: 0.88,
+      h: 335,
+      when: () => F().ch3 && !F().guard && !F().ch5,
+      pose: () => ({}),
+    },
+    {
+      who: 'goose',
+      x: 1500,
+      y: 850,
+      s: 1.0,
+      h: 120,
+      bw: 220,
+      bh: 200,
+      base: 24,
+      when: () => F().goosecorner && !F().ch5 && F().guard,
+    },
+    { who: 'holm', x: 1240, y: 838, s: 0.84, h: 370, when: () => F().ending, pose: () => ({ nopen: 1 }) },
+    { who: 'maddock', x: 700, y: 846, s: 0.9, h: 350, when: () => F().ending, pose: () => ({ coat: 1 }) },
   ],
   props: [
     { im: 'market_nored.webp', at: [1060, 690], when: () => F().wool && !F().woolback },
     { im: 'market_clockgoing.webp', at: [890, 260], when: () => F().clockback },
-    { im: 'market_nostar.webp', at: [1760, 400], when: () => F().ch5 && !F().starback }
+    { im: 'market_nostar.webp', at: [1760, 400], when: () => F().ch5 && !F().starback },
   ],
   signs: [['city', 1190, 150, 210, 155]],
   spots: [
@@ -37,8 +71,8 @@ const room_market = {
     ['asterisk', 'small print', 1808, 645, 150, 50, [1870, 860]],
     ['stairs', 'stairs up', 215, 330, 265, 395, [380, 815]],
     ['edge', 'way to the Edge', 2115, 270, 200, 460, [2170, 810]],
-    ['city', 'way to the Second Cistern', 1030, 190, 500, 510, [1290, 840]]
-  ]
+    ['city', 'way to the Second Cistern', 1030, 190, 500, 510, [1290, 840]],
+  ],
 };
 
 export { room_market };

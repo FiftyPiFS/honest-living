@@ -1,12 +1,13 @@
 # An Honest Living
 
-A five-chapter point-and-click adventure game in plain JavaScript, drawn on one `<canvas>`. No build step and no dependencies in the game itself. The only development dependency is `playwright-core`, for the playthrough test.
+A five-chapter point-and-click adventure game in plain JavaScript, drawn on one `<canvas>`. No build step and no dependencies in the game itself. The only development dependencies are `playwright-core`, for the playthrough test, and `prettier`, which lays out the code.
 
 ## Running and publishing
 
 - Serve the folder and open it: `python3 -m http.server 8731`, then http://localhost:8731/play.html for the game, or http://localhost:8731 for the front page. It must be served; opening `play.html` as a file does not work, because the code is in modules.
 - `npm install` once, then `npm test` checks the scenes and plays the game in Chrome from start to credits. It runs on every pull request.
-- `npm run check` checks the scenes and brings `offline-files.js` and the list of code in `play.html` up to date. It takes a second, so run it after every edit and commit both with your change. Players keep their old copy until that list changes, so the pull request check fails if it's stale.
+- `npm run check` lays out the JavaScript and CSS, checks the scenes and brings `offline-files.js` and the list of code in `play.html` up to date. It takes a second, so run it after every edit and commit whatever it changes. Players keep their old copy until that list changes, so the pull request check fails if it's stale, or if the layout is off. HTML is laid out by hand.
+- After cloning, `git config blame.ignoreRevsFile .git-blame-ignore-revs` makes `git blame` skip commits that only changed the layout. GitHub does it already.
 - `main` is served by GitHub Pages at honestliving.fiftypifs.dev (`CNAME`). Merging to `main` publishes.
 - Progress autosaves to `localStorage['honest-living']`. Clear it for a clean start. Settings are kept apart, in `localStorage['honest-living-settings']`.
 
