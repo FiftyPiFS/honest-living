@@ -46,10 +46,12 @@ const forget = () => {
 };
 const tapLabel = id => (tapKind(id) === 'exit' ? 'Go to' : V[tapVerb(id)]);
 // do something to a hotspot, or use a carried item on it, or say why not
-const act = (id, v, it) =>
-  (
+const act = (id, v, it) => {
+  actor.tool = it || ''; // so that it's in his hand if he reaches
+  return (
     doing(spotRule(id, v, it) || (it && itemRule(it, 'use'))) || (() => refuse(it ? 'item' : v === 'look' ? 'take' : v))
   )();
+};
 const mix = (a, b) => (doing(combine([a, b].sort().join('+'))) || (() => refuse('combine')))();
 const chat = it => doing(itemRule(it, 'talk'))();
 async function run(f) {
@@ -240,4 +242,4 @@ function listen() {
   ); // or Space, skipping a line a moment too late, would press it again
 }
 
-export { forget, line, listen, run, shown };
+export { act, forget, line, listen, run, shown };

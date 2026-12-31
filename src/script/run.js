@@ -11,23 +11,36 @@ import { PIECES, book, fits, here, test } from './book.js';
 const SIDE = { left: -1, right: 1 },
   MOOD = { happy: 1, plain: 0, sad: -1 };
 const hush = args => args.at(-1) === 'quietly' && args.pop(); // no chime: for swaps, such as a pole for a lit pole
+const inHand = i => {
+  if (actor.reach) actor.tool = i; // what he's handed while his arm is out, such as a pole that has just been lit
+};
 const DO = {
   gain: async (...items) => {
     const q = hush(items);
-    for (const i of items) give(i);
+    for (const i of items) {
+      give(i);
+      inHand(i);
+    }
     if (!q) sfx('get');
   },
-  lose: async (...items) => items.forEach(take),
+  lose: async (...items) => {
+    for (const i of items) {
+      take(i);
+      if (actor.tool === i) actor.tool = '';
+    }
+  },
   // borrowing hands Tobin the thing and writes it in the ledger; returning takes it back and crosses it out. Some debts, like a flame, are only ever in the ledger.
   borrow: async (...a) => {
     const q = hush(a),
       [i, , thing = i] = a;
     give(thing);
+    inHand(thing);
     if (!q) sfx('get');
     owe(i);
   },
   return: async i => {
     take(i);
+    if (actor.tool === i) actor.tool = '';
     paid(i);
   },
   owe: async i => owe(i),
@@ -56,6 +69,9 @@ const DO = {
       await wait(+ms);
       actor.reach = 0;
     }
+  },
+  hold: async i => {
+    actor.tool = i;
   },
   lower: async () => {
     actor.reach = 0;

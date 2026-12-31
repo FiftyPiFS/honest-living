@@ -63,6 +63,10 @@ const pieces = {
     }
     actor.tool = '';
   },
+  'land-fish': () => tween(v => (anim.landed = v), 0, 1, 700),
+  'freeze-fish': () => {
+    anim.landed = 2;
+  },
   // the Observatory
   'quill-up': () => {
     anim.quill = 1;

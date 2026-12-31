@@ -64,6 +64,7 @@ async function begin(how) {
     red: 0,
     speed: 1,
     ox: 0,
+    landed: 0,
     happy: 0,
     ring: 0,
     needle: undefined,

@@ -29,7 +29,19 @@ const img = {},
   crab = { show: 0, phase: 0 },
   cat2 = { show: 0, phase: 0 };
 const view = { s: 1, x: 0, y: 0, w: 0, h: 0, room: null }; // room: the one being drawn
-const anim = { ox: 0, umb: 0, quill: 0, sit: 0, water: 0, trainX: null, red: 0, whaleY: 900, happy: 0, speed: 1 };
+const anim = {
+  ox: 0,
+  landed: 0,
+  umb: 0,
+  quill: 0,
+  sit: 0,
+  water: 0,
+  trainX: null,
+  red: 0,
+  whaleY: 900,
+  happy: 0,
+  speed: 1,
+};
 const chapter = () => {
   const f = G.f;
   return f.ch5 ? 5 : f.ch4 ? 4 : f.ch3 ? 3 : f.ch2 ? 2 : 1;

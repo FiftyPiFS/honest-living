@@ -109,6 +109,79 @@ const Cast = (() => {
     c.restore();
   };
 
+  // what Tobin holds out in front of him. x and y are his hand.
+  const SMALL = /^(bun|bunbag|wool|key|glass|brine|cosy|thimble)$/;
+  function held(c, p, x, y) {
+    const item = Cast.Items[p.tool];
+    c.save();
+    c.translate(x, y);
+    if (p.tool === 'rod') fishing(c, p);
+    else if (/^(lit)?pole$/.test(p.tool)) {
+      // the whole length of it, with the end from the bag's picture on the end
+      const stick = [
+        [-54, 62],
+        [44, -50],
+      ];
+      line(c, stick, 13);
+      line(c, stick, 7, '#9a6a3a');
+      c.translate(20, -22);
+      item(c);
+    } else {
+      const saw = p.tool === 'icesaw',
+        k = SMALL.test(p.tool) ? 0.8 : 1.25;
+      c.translate(10, 0);
+      c.scale(saw ? -k : k, k);
+      c.translate(saw ? -26 : 14, saw ? 18 : -12);
+      item(c);
+    }
+    c.restore();
+  }
+  // the lamp pole with a line on it. landed goes from 0, still in the water, to 1, out and wriggling; at 2 it has frozen
+  function fishing(c, p) {
+    const n = Math.min(1, p.landed || 0),
+      stiff = p.landed > 1,
+      tug = n > 0 && n < 1 ? Math.sin(n * Math.PI) * 16 : 0,
+      tip = [76, -92 + tug],
+      water = 112,
+      end = [tip[0] + 2, water + (tip[1] + 62 - water) * n],
+      stick = [[-58, 70], [20, -26], tip];
+    line(c, stick, 13);
+    line(c, stick, 7, '#9a6a3a');
+    line(c, [tip, end], 3, '#efe6cc');
+    if (!n) return;
+    c.beginPath();
+    c.rect(-200, -300, 500, 300 + water);
+    c.clip();
+    c.translate(end[0], end[1] + 28);
+    c.rotate(-Math.PI / 2 + (stiff ? 0 : Math.sin(p.t * 24) * 0.28));
+    Cast.Items.fish(c);
+    if (stiff)
+      for (const [x, y] of [
+        [-18, -6],
+        [2, 5],
+        [16, -4],
+      ]) {
+        line(
+          c,
+          [
+            [x - 6, y],
+            [x + 6, y],
+          ],
+          3,
+          '#f4fbff',
+        );
+        line(
+          c,
+          [
+            [x, y - 6],
+            [x, y + 6],
+          ],
+          3,
+          '#f4fbff',
+        );
+      }
+  }
+
   // --- Tobin Latch, twelve and three-quarters ---------------------------
   function tobin(c, p) {
     const w = p.walk,
@@ -418,15 +491,9 @@ const Cast = (() => {
       '#96282a',
       7,
     );
-    if (p.reach && p.tool) {
-      const rub = Math.sin(p.t * 9) * 13,
-        saw = p.tool === 'icesaw';
-      c.save();
-      c.translate(62 + rub, sy - 14);
-      c.scale(saw ? -1.25 : 1.25, 1.25);
-      c.translate(saw ? -26 : 14, saw ? 18 : -12);
-      Cast.Items[p.tool](c);
-      c.restore();
+    if (p.reach && p.tool && !p.pole) {
+      const rub = /^(longbrush|icesaw|quill)$/.test(p.tool) ? Math.sin(p.t * 9) * 13 : 0;
+      held(c, p, 52 + rub, sy - 14);
       arm(-20, 52 + rub, sy - 14, '#e0a436', '#8f5e18', '#f0b68a');
     } else nearArm();
     // head

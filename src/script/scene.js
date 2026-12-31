@@ -30,6 +30,7 @@ const COMMANDS = {
   card: '',
   begin: 'chapter',
   reach: 'ms?',
+  hold: 'item',
   lower: '',
   face: 'side',
   mood: 'mood',

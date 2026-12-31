@@ -45,6 +45,7 @@ use pole
   sound whoomp
   lose pole
   gain litpole quietly
+  wait 400
   lower
   marl: Help yourself, son. It's only the kettle that'll mind.
 

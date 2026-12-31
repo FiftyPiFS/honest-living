@@ -121,12 +121,15 @@ use rod
   reach
   wait 900
   sound splash
-  wait 500
-  lower
+  run land-fish
   set fished
-  tobin: Got one! It's... it was wriggling. It's stopped wriggling.
+  wait 700
+  tobin: Got one! It's...
+  run freeze-fish
+  tobin: It was wriggling. It's stopped wriggling.
   wait 500
   tobin: It's frozen. In the AIR. It's as stiff as a poker, and it looks furious.
+  lower
   gain fish
   lose rod
   gain pole
@@ -179,6 +182,7 @@ use icesaw
   tobin: She's still on the first course.
 
 == ring-the-gong
+  hold beater
   reach
   wait 300
   sound gong
