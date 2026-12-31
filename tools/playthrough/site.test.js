@@ -42,6 +42,11 @@ test('every picture and icon the pages and the manifest mention is there', async
   for (const i of [...man.icons, ...man.screenshots]) { const b = await readFile(resolve(root, i.src)); if (i.type === 'image/png') assert.equal(`${b.readUInt32BE(16)}x${b.readUInt32BE(20)}`, i.sizes, i.src); }
 });
 
+test('the page lists all the code the game starts with', async t => {
+  const s = await site(), p = await open(t, s.url + 'play.html'); await ready(p); const listed = await p.evaluate(() => [...document.querySelectorAll('link[rel=modulepreload]')].map(l => l.getAttribute('href')));
+  const used = new Set(s.asked.filter(f => f.endsWith('.js'))); assert.deepEqual([...used].sort(), [...listed].sort()); assert.ok(listed.length > 20); assert.deepEqual(p.errors, []);
+});
+
 test('settings are kept, and take effect', async t => {
   const s = await site(), p = await open(t, s.url + 'play.html'); await ready(p); await p.click('#menu [data-open=settings]');
   await p.selectOption('[data-set=size]', 'larger'); await p.selectOption('[data-set=pace]', 'tap'); await p.fill('[data-set=music]', '0'); await p.uncheck('[data-set=sound]'); await p.check('[data-set=labels]'); await p.click('#settings [data-close]');
@@ -91,6 +96,11 @@ test('a slow room brings the loading screen back, and a missing picture can be a
 test('it says so when the game itself does not arrive', async t => {
   const s = await site(), p = await open(t, 'about:blank'); await p.route('**/src/engine/draw.js', r => r.abort()); await p.goto(s.url + 'play.html'); await p.waitForSelector('#boot button', { state: 'visible' });
   await p.unroute('**/src/engine/draw.js'); await p.click('#boot button'); await ready(p);
+});
+
+test('a part of the story that does not arrive can be asked for again', async t => {
+  const s = await site(), p = await open(t, 'about:blank'); let broken = true; await p.route('**/1-good-character/market.scene', r => broken ? r.abort() : r.continue()); await p.goto(s.url + 'play.html');
+  await p.waitForSelector('#boot button', { state: 'visible' }); assert.ok(!await p.isVisible('#menu')); broken = false; await p.click('#boot button'); await ready(p); assert.deepEqual(p.errors, []);
 });
 
 test('a new version waits to be asked for, and only fetches what changed', { timeout: 120000 }, async t => {

@@ -40,15 +40,15 @@ async function begin(how) {
 const kept = () => { try { const s = JSON.parse(localStorage.getItem('honest-living')); return !!(s?.f && ROOMS[s.room] && !s.f.end && Object.keys(s.f).length); } catch (e) { return false; } };
 function sure() { return new Promise(r => { const o = $('#over'), done = v => { o.hidden = true; r(v); }; o.innerHTML = '<div class="end"><h2>Start again?</h2><p>You have a game in progress. Starting here will replace it.</p></div><div class="row"><button class="big" id="keep">Keep my game</button><button class="big" id="wipe">Start again</button></div>'; o.hidden = false; $('#keep').onclick = () => done(false); $('#wipe').onclick = () => done(true); $('#keep').focus(); }); }
 function toTitle() { started = false; $('#hud').hidden = true; $('#title').hidden = false; $('#cont').hidden = true; title(); }
-function boot() {
+function boot(story) {
   marks = mark(); listen();
   startMenus(); $('#hint').onclick = () => { showLabels(); };
   document.querySelectorAll('[data-ch]').forEach(b => b.onclick = async () => { b.closest('dialog')?.close(); if (!kept() || await sure()) begin(b.dataset.ch); }); $('#cont').onclick = () => begin('cont'); $('#map').onclick = $('#card').onclick = () => skip?.();
   document.addEventListener('visibilitychange', () => { if (ac) document.hidden ? ac.suspend() : ac.resume(); });
   addEventListener('keydown', e => { if (e.key === ' ' && skip && !e.target.closest('button')) { e.preventDefault(); skip(); } });
-  // the first room, the title screen's own pictures and the lettering
-  const parts = [0, 0, 0], got = (i, q) => { parts[i] = q; progress(parts[0] * .7 + parts[1] * .2 + parts[2] * .1); };
-  Promise.all([load('market', q => got(0, q)), Promise.all(['art/hero.webp', 'art/title.webp'].map(f => picture(f))).then(() => got(1, 1)), Promise.all(['400 20px "Chelsea Market"', '500 20px "Alegreya Sans"', '700 20px "Alegreya Sans"', '800 20px "Alegreya Sans"'].map(f => document.fonts.load(f).catch(() => {}))).then(() => got(2, 1))]).then(() => {
+  // the first room, the title screen's own pictures, the lettering and the story
+  const parts = [0, 0, 0, 0], got = (i, q) => { parts[i] = q; progress(parts[0] * .7 + parts[1] * .2 + parts[2] * .05 + parts[3] * .05); };
+  Promise.all([load('market', q => got(0, q)), Promise.all(['art/hero.webp', 'art/title.webp'].map(f => picture(f))).then(() => got(1, 1)), Promise.all(['400 20px "Chelsea Market"', '500 20px "Alegreya Sans"', '700 20px "Alegreya Sans"', '800 20px "Alegreya Sans"'].map(f => document.fonts.load(f).catch(() => {}))).then(() => got(2, 1)), story.then(() => got(3, 1))]).then(() => {
     ready(); $('#menu').hidden = false; requestAnimationFrame(loop); title();
     const start = d => { let s = d?.G; if (!s) try { s = JSON.parse(localStorage.getItem('honest-living')); } catch (e) {} if (s?.f && ROOMS[s.room] && !s.f.end && Object.keys(s.f).length) { setG(s); $('#cont').hidden = false; $('#cont small').textContent = `Chapter ${['one', 'two', 'three', 'four', 'five'][chapter() - 1]}, ${ROOMS[s.room].name}`; $('#new').classList.add('quiet'); if (d?.started) begin('cont'); } };
     window.claude?.hot?.ready ? window.claude.hot.ready(start) : start(window.claude?.hot?.data);

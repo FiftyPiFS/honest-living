@@ -1,4 +1,4 @@
-/* Loads the art, then the story, then starts the game. */
+/* Starts the game, with the story arriving alongside the first pictures. */
 import './art/cast.js';
 import './art/cast-journey.js';
 import './art/cast-harbour.js';
@@ -9,5 +9,4 @@ import { ROOMS } from '../content/rooms/index.js';
 import { boot } from './engine/game.js';
 import { loadScenes } from './script/run.js';
 
-await loadScenes(CHAPTERS, Object.keys(ROOMS));
-boot();
+boot(loadScenes(CHAPTERS, Object.keys(ROOMS)));
