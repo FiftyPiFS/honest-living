@@ -1,0 +1,62 @@
+// The Second Cistern
+
+# enter [freed and fenin]
+  go council
+
+# dennick
+talk, use
+  * Could I borrow the Admiral? [cuthask and not goosecorner]
+    dennick: What for?
+    tobin: To stand on a corner and look at people.
+    dennick: She'd be good at that. But she won't walk to market for humming, son. Humming's for sleeping. She'd want a MARCH. She'd want it sung.
+    tobin: Well, sing it, then.
+    dennick: It's forbidden! It's on the...
+    wait 500
+    tobin: Mr Dennick. There isn't a today. There's no rules on it.
+    wait 900
+    dennick: There's no rules.
+    tobin: Not till the last bell.
+    dennick: I could sing. In the street. With INTENT.
+    wait 700
+    dennick: Stand back from that window, son.
+  * Go on, Mr Dennick. Sing. [cuthask and not goosecorner] (end)
+    sound bell
+    wait 400
+    sound honk
+    dennick: OOOOOOH, THE ADMIRAL SAILED ON A MONDAY...
+    crowd: HONK!
+    dennick: ...WITH A CREW THAT WAS MOSTLY CHEESE...
+    crowd: HONK! HONK!
+    wait 400
+    tobin: She's up! She's marching! She's got her CHEST out!
+    crowd: Is that DENNICK? Is that Dennick SINGING?
+    crowd: Open the window! OPEN THE WINDOW, HE'S SINGING!
+    fade
+      set dsing goosecorner
+      owe goose
+      set guard
+    tobin: He's gone right up Sump Street with his arms out and a goose in front of him, and there's people hanging out of every window in the stacks.
+    tobin: Nobody asked him to stop. Eleven years, and nobody'd ever actually wanted him to.
+    wait 400
+    tobin: And there goes Small Cuthbert, the other way. He's going to guard a DOOR.
+  * Did you see the Edge-fall?
+    dennick: I heard it. It's in B flat. I'd forgotten that.
+  * Bye, Mr Dennick. (end)
+    dennick: Mind the wet bit.
+
+# hockin
+use [not guard]
+  set sallowknow
+  tobin: It's shut. It's shut and barred, and there's a wardrobe against the inside.
+  sallow: GO AWAY! There's no LAW out there! I've forty years of other people's things in here, and nobody to stop them coming to get them!
+  tobin: It's only me, Mother Sallow. It's Tobin.
+  sallow: It's a LATCH! On a day with no LAW! I'm putting another wardrobe!
+  tobin: What if there was somebody to stand on the door? Somebody really big?
+  wait 500
+  sallow: ...HOW big?
+use
+  enter hock 1880 870 left
+
+# cout
+use
+  enter market 1290 850

@@ -1,8 +1,8 @@
 /* Script for the demo: rooms, hotspots, dialogue and puzzle logic.
    say(who, line) waits for the line; every action is a plain async function. */
 import { quibbTalk } from './longer.js';
+import { pelTalk, tullTalk } from '../2-the-long-way-up/longer.js';
 import { chapterTwo, pel2 } from '../2-the-long-way-up/script.js';
-import { pelTalk, tullTalk } from '../3-the-family-business/script.js';
 import { give, owe, paid, take } from '../../../src/engine/bag.js';
 import { refuse } from '../../../src/engine/input.js';
 import { enter, move, walk } from '../../../src/engine/move.js';

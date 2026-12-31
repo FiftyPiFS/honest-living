@@ -1,7 +1,6 @@
 /* Chapter two: The Long Way Up. Edge-fall, ice train, packet ship, Cantle Rock, and back. */
 import { nope } from '../1-good-character/script.js';
-import { askSign, signalScene, trySign } from './longer.js';
-import { keelTalk, waterScene } from '../3-the-family-business/script.js';
+import { askSign, keelTalk, signalScene, trySign, waterScene } from './longer.js';
 import { give, owe, paid, take } from '../../../src/engine/bag.js';
 import { enter, tween } from '../../../src/engine/move.js';
 import { music, sfx } from '../../../src/engine/sound.js';

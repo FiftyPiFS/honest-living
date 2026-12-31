@@ -1,0 +1,54 @@
+// Anywhere in this chapter
+
+== begin
+  [not at market] enter market 960 870
+  card
+  tobin: I've got a signed order for a whole day in my pocket, and it's starting to curl.
+  tobin: Mrs Quibb'll know where it goes.
+
+== council
+  run round-the-table
+  set council
+  watch 620
+  wait 300
+  gran: Is this it? Is this everyone? I've had bigger crews for a pork pie.
+  maddock: Hello, Fen.
+  fen: Hello, Mad. You're thinner.
+  maddock: I'm not.
+  fen: No. I was bein' nice. It's a habit I've picked up.
+  wait 500
+  tobin: Right. Um. Thank you for coming.
+  tobin: This is a day. It's signed, but it's not entered. It's got to go in the Master Almanac before the last bell, or there's four hundred people in these stacks who'll be out on the Edge in the morning.
+  wait 400
+  gran: Where's the Almanac?
+  tobin: In the vault, in the Office of Days.
+  wait 700
+  maddock: Nobody's ever done the Office of Days. Great-Grandad Silas tried. He's still in the queue.
+  tobin: And there's one rule. Nobody takes ANYTHING.
+  wait 900
+  fen: What, nothin'?
+  tobin: Nothing.
+  maddock: Not even a pen?
+  tobin: It's not a crime today. It isn't ANYTHING today. You could walk out with the chandeliers. That's why it matters.
+  tobin: If we go in there and take one single thing, then it was just a robbery, and I'm just a Latch.
+  wait 900
+  gran: He's got his grandad's chin.
+  wait 400
+  gran: All right. One job. Backwards. In, and leave it better than we found it.
+  gran: Eleven generations. I never thought I'd live to see the day.
+  tobin: You will, if we're quick.
+  clear council
+  begin 4
+
+== tram-menu
+  * The Clink, please, Mr Harbin. [not at clink] (end)
+    sound bell
+    enter clink 1880 880 left
+  * The harbour, please, Mr Harbin. [not at harbour] (end)
+    sound bell
+    enter harbour 230 880
+  * The terraces, please, Mr Harbin. [not at terraces] (end)
+    sound bell
+    enter terraces 880 890
+  * Not just yet. (end)
+    harbin: Take your time. I'm early. I'm EARLY! For something!

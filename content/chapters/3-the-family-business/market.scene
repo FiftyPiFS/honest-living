@@ -1,0 +1,160 @@
+// Sump Street
+
+# cuthbert
+talk, use
+  set cuthknow
+  * Could you guard a shop for an hour?
+    [not sallowknow]
+      cuthbert: What shop?
+      tobin: I don't know yet. I've a feeling.
+      cuthbert: Come back when it's a shop.
+      stop
+    [goosecorner] stop
+    set cuthask
+    cuthbert: Mother Sallow's? She'd pay?
+    tobin: She's terrified. It's a day with no law in it.
+    cuthbert: I'd like that. A shop. With a DOOR. I've never guarded anything with a door.
+    wait 400
+    cuthbert: Can't, though. If I leave my corner, somebody'll have it. Six years, that's taken me.
+    tobin: What if somebody minded it for you?
+    cuthbert: They'd have to be somebody people are scared of. More than me.
+    wait 500
+    tobin: ...I might know someone. She's quite short.
+  * What do you DO on this corner?
+    cuthbert: Stand on it.
+    tobin: And then what?
+    cuthbert: Nobody ever asks 'and then what'. That's how it works.
+  * Isn't it all legal today?
+    cuthbert: I know. I don't like it. If anyone can do anything, how do they know to be scared of ME?
+  * Bye, Cuthbert. (end)
+    cuthbert: Mind the corner.
+
+# pel
+talk, use
+  * They're out, Aunt Pel. Both of them. [freed]
+    pel: I heard. By the FRONT door. The whole street's had to sit down.
+    tobin: Uncle Maddock's being ever so good.
+    pel: I know he is. I've put his spoon back out.
+  * Is Uncle Maddock done with it now? [spoonok and not freed]
+    pel: He brought me something back, didn't he? That's how you can tell.
+    pel: Fetch me that form when you've got it, and I'll put my name to the pair of them.
+  * I need to get Gran and Uncle Maddock out. [not spoonok]
+    pel: Your gran's a wicked old woman, and she knows it. I'll always have time for her.
+    pel: Maddock... No. He's not done with it yet, pet. I'd know.
+    set pelspoon
+  * Everything's legal today, Aunt Pel.
+    pel: So I hear. I've had a man round who'd helped himself to a clock. He asked me if it was all right.
+    tobin: What did you say?
+    pel: I said, 'You're asking, aren't you?' He took it back.
+    wait 400
+    pel: It's never been the law that did it. The law's for them as can't tell.
+  * Did you hear the Edge-fall?
+    pel: I felt it in the floor. The lady under the tarp sat up. She said, 'That's the water.'
+    wait 600
+    pel: She's had two bowls. I'm not saying anything. I'm just telling you she's had two bowls.
+  * Bye, Aunt Pel. (end)
+    pel: Tuck that shirt in. You're going UPSTAIRS.
+use spoon
+  tobin: This is yours, Aunt Pel.
+  wait 900
+  pel: Where'd you get that?
+  tobin: Uncle Maddock. He'd sewn it into his coat so he wouldn't lose it. He didn't want me to say anything.
+  pel: Then what did he say, when he was telling you not to say anything?
+  tobin: He said he's tired of it.
+  wait 1200
+  return spoon
+  pel: Eleven years I left that door on the latch.
+  wait 600
+  pel: Well. There you are, then. Took him long enough. Give me that form, if you've got it.
+  set spoonok
+use release [spoonok]
+  pel: Form Twelve. 'I undertake to keep an eye on the above.' Both eyes, I think, for your gran.
+  wait 400
+  lose release
+  gain signedrelease
+  pel: Tell Maddock there's soup. Tell him there's a spoon.
+use release
+  pel: Your gran? I'd sign for her tomorrow. She's a wicked old woman, and she knows it, and she sends me wool.
+  tobin: It's for both of them. It's one form.
+  wait 500
+  pel: Then no, pet.
+  tobin: He might be different now.
+  pel: He might. I hope so. But I'll not put my name to a hope. I've people here who'd go short if I'm wrong. When he's done with it, he'll bring me something back. They always do. It's how you can tell.
+  set pelspoon
+use coat
+  pel: That's Maddock's. It's got my second-best teatowel in the lining. ...Give it him. It's cold in there.
+
+# quibb
+talk, use
+  go quibb
+use release
+  quibb: I have known your uncle since he was a lamp-boy. I could not possibly comment.
+
+# fryer
+use pole
+  go try-fryer
+
+# tull
+use pole
+  go try-fryer
+use release
+  tull: I'd sign it! But nobody's ever believed me about ANYTHING!
+
+# stairs
+use [not badge]
+  tobin: The man at the top'll want papers. I should see what Mrs Quibb can do.
+use [not climbed]
+  set climbed
+  tobin: Two hundred and twelve steps. I'm going up them with a job.
+  enter terraces 220 880
+  tobin: He asked for my papers. I showed him the badge.
+  wait 400
+  tobin: He didn't laugh. He said 'Evening, Lamps.'
+  wait 400
+  tobin: I'm going to remember that when I'm OLD.
+use
+  enter terraces 220 880
+
+# edge
+use
+  enter edge 160 890
+
+# city
+use
+  enter cistern 260 880
+
+== try-fryer
+  tobin: Seven's lit. I'm not greedy.
+
+== quibb [not badge]
+  tobin: Mrs Quibb! I got it signed!
+  quibb: So I see. And in ink. With... is that cat hair?
+  quibb: Well. It is in order. But a signature is only a promise, Mr Latch. It must be ENTERED. In the Master Almanac, in the vault of the Office of Days, before the last bell tonight.
+  tobin: Can I just hand it in?
+  quibb: The Office is shut today. There being no today.
+  wait 600
+  tobin: So it can't be put back, because it's gone, and it's gone, because it hasn't been put back.
+  quibb: You have a gift for administration.
+  wait 400
+  quibb: I will observe one other thing. The law of Solgram applies on any day of the calendar. I have read it. Twice. It says nothing whatever about a day that is NOT in the calendar.
+  tobin: What does that mean?
+  quibb: It means that until the last bell, Mr Latch, there is no such thing as a crime. I expect that by now somebody has noticed. I have bolted the hatch.
+  wait 700
+  tobin: Nothing's a crime. All day. And I'm the only one in my family who ISN'T a...
+  tobin: Oh no.
+  tobin: Oh, NO. I need Gran.
+  quibb: Topside will not admit a boy with a pole. It will, however, admit the Lamp Office. You have been on duty since yesterday, and I believe I omitted to give you this.
+  set badge
+  gain badge
+  tobin: It's a badge.
+  quibb: It is a very small lamp. Kindly do not cry on it, it is brass.
+
+== quibb
+  * Where's the Almanac again?
+    quibb: In the vault of the Office of Days, on the Upper Terraces. Behind a door, behind a desk, behind a queue.
+  * Is EVERYTHING legal?
+    quibb: Nothing is illegal. It is not at all the same thing. I have been watching Mr Tull. He has been giving people the right change, out of sheer nerves.
+  * How do I get people out of the Clink?
+    quibb: One does not. However. A sentence is counted in days. If there is no day, I do not see what they are being held FOR. You might put that to the gaoler. Politely.
+  * Bye, Mrs Quibb. (end)
+    quibb: Until the last bell, Mr Latch. After that, the Department will have seen everything.

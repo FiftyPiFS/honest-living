@@ -27,7 +27,7 @@ These are JavaScript modules. Another module can read an exported `let` such as 
 
 ### Scenes and scripts
 
-Chapters are being moved from JavaScript to `.scene` files, last chapter first. Chapters 4 and 5 have been moved so far. **`docs/scenes.md` explains the format; read it before editing one.** `told()` in `src/script/run.js` decides which to use: once a chapter has been moved, only its scenes are used there and the tables below are ignored. Don't add to the old scripts.
+Chapters are being moved from JavaScript to `.scene` files, last chapter first. Chapters 3 to 5 have been moved so far. **`docs/scenes.md` explains the format; read it before editing one.** `told()` in `src/script/run.js` decides which to use: once a chapter has been moved, only its scenes are used there and the tables below are ignored. Don't add to the old scripts.
 
 ### Main tables
 
