@@ -1,0 +1,72 @@
+// The Office of Days: the same in every chapter, unless a chapter says otherwise
+
+# enter [first time]
+  wait 300
+  tobin: It's like being inside a wedding cake.
+  fen: Look at them chandeliers.
+  gran: Fen.
+  fen: I'm only LOOKIN', Mam.
+  tobin: There's people working. I thought it was shut?
+  maddock: It is shut. I don't think anyone's told them.
+
+# pym
+look
+  tobin: Miss Pym. 'Losses.' She's got a pencil behind each ear, and one she's forgotten about in her hair.
+take
+  pym: I'm not lost. I've checked.
+
+# vane
+look
+  tobin: Mr Vane. 'Weather.' He's got a little weathercock on his head. It's pointing at me.
+take
+  vane: Unhand me. There's a breeze.
+
+# tubes
+talk
+  tobin: Hello?
+  wait 900
+  crowd: ...Is somebody THERE? What YEAR is it?
+  tobin: I'll put that back.
+take
+  tobin: They're holding the ceiling up.
+use
+  tobin: You put a thing in, and it goes 'thoop'. I'd need something to send.
+
+# ticketm
+look
+  tobin: 'Take a number.' It's a very polite machine for telling people to go away.
+
+# number
+look
+  tobin: 'Now serving: 12.' There's dust on the two.
+take
+  tobin: I only want it to be a different number.
+use
+  tobin: It's too high up for me.
+
+# gapday
+look
+  tobin: There's a hole where today should be. You can see the wall behind it. Somebody's cut it out with a little knife, ever so neatly.
+  tobin: They must've stood right here on a ladder, and taken out a day, and gone home for tea.
+
+# calendar
+look
+  tobin: All of Niveus, thirty feet wide. Every day's got its own card. Even the rubbish ones.
+
+# vault
+look
+  tobin: A vault door. There's a keyhole, and a wheel with numbers on.
+take
+  tobin: Uncle Maddock looked hopeful for a second.
+use
+  tobin: It wants a key first.
+
+# asign4
+look
+  tobin: 'Almanac. Authorised Days Only.' I've got an authorised day. I've got it in my POCKET.
+
+# hexit (exit)
+look
+  tobin: The way out. I'm not using it yet.
+use
+  tobin: Not till it's done.

@@ -53,15 +53,6 @@ t('sig12', 3, f => f.form12 && !f.freed && !has('signedrelease'), "Get Form Twel
 t('rel', 3, f => has('signedrelease'), "Give Mr Grice the signed form.", "Gran has to agree to come first.");
 t('fen', 3, f => f.metfen && !f.fenin, "Get Auntie Fen out of the hat business.", "She's stuck making a hat for Lady Pettibone, who's lost her parrot.", "Harbourmaster Keel has a parrot. Remember the notice board: one lost, one found.", "Ask Lady Pettibone what he says. Then try it on the parrot, at the harbour.", "Give the parrot to Lady Pettibone, then talk to Auntie Fen.");
 t('meet', 3, f => f.freed && f.fenin, "Everybody's waiting at home.", "The Second Cistern.");
-// four
-t('door', 4, f => !f.inside, "Get into the Office of Days.", "The doorman lets in staff and inspectors. Tap a member of the family, then tap what they should deal with. Pick 'Talk to' and tap one of them for advice.", "Uncle Maddock could be an inspector, if he had the right hat. Auntie Fen owns a hat shop.", "Fen on the hat shop. Hat on Maddock. Maddock on the doorman.");
-t('numb', 4, f => f.inside && !f.served, "Get served.", "Take a number. Then look at which number they're on.", "Somebody who can climb could change that board. Use Fen on it.");
-t('dock', 4, f => f.served && !has('vaultslip') && !f.vkeyed, "Get a vault slip from Miss Pym.", "She wants the docket stamped by Weather. Mr Vane wants to see something with today's weather actually on it.", "What have I been carrying all day, that's been snowed on, and dripped on, and sat near a waterfall?", "Show Mr Vane the signed order. Then take the stamped docket to Miss Pym.");
-t('vkey', 4, f => has('vaultslip') && !f.vkeyed && !has('guardkey'), "Get the vault key.", "It's in the Evidence Room. They can't send a person to Evidence.", "They can only send evidence. I've GOT Evidence.", "Use Evidence on the tubes. Tube three.");
-t('vlt', 4, f => (has('guardkey') || f.vkeyed) && !f.vaulted, "Open the vault.", "The key's half of it. Gran does the other half by ear, so it needs to be quiet.", "Ask Miss Pym or Mr Vane when they last went home.", "Key on the vault, send the clerks home, then Gran on the vault.");
-t('cage', 4, f => f.vaulted && !f.caged, "Open the cage.", "Read the plate on it. Nothing turning, nothing ringing, nothing weighing, and no moon.", "The order matters. Everything's driven by the big gold wheel, so stop that first.", "Fen up the ladder. Gran on the chimes. Maddock on the weight. Then turn the moon dial to DARK, and try the cage.");
-t('pen', 4, f => f.holmin && !f.penpicked, "Get the pen.", "Mr Holm keeps it behind his ear. One of us is very good at that sort of thing.", "Use Gran on Mr Holm.");
-t('write', 4, f => f.penpicked, "Write the day in.", "Use the pen on the book.");
 }
 
 export { setupTodo };

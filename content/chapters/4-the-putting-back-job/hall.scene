@@ -1,0 +1,287 @@
+// The Office of Days
+
+# pym
+talk, use, use ticket
+  go pym-talk
+use order [docketed]
+  pym: That's a lovely order. But it's the docket I want stamping.
+use order
+  go pym-talk
+use stamped
+  pym: 'Weather observed: some.' Oh, he IS careful. Well! It's official. There was a day, and you've lost it, and you're entitled to put it back.
+  lose stamped
+  lose ticket
+  gain vaultslip
+  pym: That'll get you into the vault. If you've got the key.
+  tobin: Where's the key?
+  pym: Ah.
+use maddock
+  pym: Are you lost, sir?
+  maddock: All my life, miss.
+use fen
+  fen: Lovely blouse. Is that real mother-of-pearl?
+  gran: FEN.
+
+# vane
+talk, use
+  * Could you stamp this, please? [has docket]
+    vane: 'One day, lost.' And I'm to certify there was weather on it?
+    vane: Out of the question. I've had no weather in since yesterday. It's all supposed to come up the tube.
+    tobin: There's been loads of weather! There was a storm! There was snow! There was a WATERFALL!
+    vane: So you say. I'd want to see some. I'm not signing for a day on hearsay. Bring me something with today's weather actually ON it.
+  * What's it going to do tomorrow?
+    vane: Officially? There's a forty per cent chance of tomorrow.
+  * What does your hat do?
+    vane: It indicates the prevailing wind.
+    tobin: We're indoors.
+    vane: You'd be surprised what goes on in an office.
+  * When did you last go home? [vkeyed and not quiet]
+    go send-home
+  * Goodnight, Mr Vane. (end)
+    vane: Mild, with a chance of paperwork.
+use docket
+  vane: I'd want to see some weather, young man. Actual weather. From today.
+use order [not has docket]
+  vane: Very handsome. What is it for?
+use order
+  tobin: What about this? It's the order. It's been with me all day.
+  vane: Let me see. Hm. Salt. That's harbour.
+  wait 400
+  vane: A snowflake, pressed flat. High pass, northerly. What's this grey hair?
+  tobin: That's local.
+  vane: And it's DAMP. That's not rain. That's spray. That's fresh water, falling, forty fathoms, in evening light. I haven't seen that on a document in nineteen YEARS.
+  wait 700
+  vane: My father used to take me to look at that.
+  wait 500
+  vane: There was weather. There was a GREAT DEAL of weather. Give me that docket.
+  lose docket
+  gain stamped
+
+# tubes
+look
+  set tubeseen
+  tobin: Three tubes. 'ONE: Weather, Upper.' 'TWO: Umbrellas, Lost.' 'THREE: Evidence.'
+  wait 400
+  tobin: ...There's an Evidence Room.
+use evidence [keyed]
+  tobin: She's been. She didn't think much of it.
+use evidence
+  [not tubeseen]
+    set tubeseen
+    tobin: Three tubes. 'ONE: Weather, Upper.' 'TWO: Umbrellas, Lost.' 'THREE: Evidence.'
+    wait 400
+    tobin: ...There's an Evidence Room.
+  [not has vaultslip]
+    tobin: I could send Evidence to Evidence. I can't think why I'd want to, yet. It just feels right.
+    stop
+  * Tube one: Weather, Upper. (end)
+    sound whoosh
+    wait 1200
+    sound hiss
+    tobin: She's back. She's wet, and she's got a small cloud.
+    vane: That's MINE!
+  * Tube two: Umbrellas, Lost. (end)
+    sound whoosh
+    wait 1200
+    sound hiss
+    tobin: She's back. She's sent me an umbrella. She's inside it.
+  * Tube three: Evidence. (end)
+    tobin: Evidence. There's a key in there. It's shiny, it's important, and it belongs to SOMEBODY ELSE.
+    sound whoosh
+    wait 900
+    tobin: Thoop.
+    wait 1600
+    pym: What did you send?
+    tobin: Evidence.
+    pym: Oh, that's quite all right, then.
+    wait 1200
+    sound hiss
+    tobin: She's BACK! And she's got... Evidence, is that the KEY?
+    sound meow
+    set keyed
+    borrow guardkey
+    tobin: She's left them half a mouse. I think that's a receipt.
+use gran
+  gran: I'm not that kind of evidence.
+use maddock
+  maddock: I got stuck in one of them once. Long story. Well. LONG.
+use fen
+  fen: I've been down worse.
+
+# ticketm
+take, use [ticketed]
+  tobin: I've got one. I'm 9,411.
+take, use
+  sound snip
+  set ticketed
+  gain ticket
+  tobin: 9,411. And they're serving...
+  wait 400
+  tobin: Twelve.
+  maddock: That's Great-Grandad Silas's number! He was THIRTEEN! He was NEXT!
+
+# number
+look [served]
+  tobin: 'Now serving 9,411.' That's me!
+use fen [served]
+  fen: I'm not doin' it twice.
+use fen [not ticketed]
+  fen: I can have it say anythin' you like. What d'you want it to say?
+  tobin: I don't know. I haven't got a number yet.
+use fen
+  stroll fen 1400
+  run fen-up-to-board
+  sound snip
+  wait 400
+  sound snip
+  set served
+  wait 300
+  run fen-down-from-board
+  sound chime
+  crowd: NOW SERVING. NINE THOUSAND. FOUR HUNDRED. AND ELEVEN.
+  tobin: That's ME!
+  fen: Skipped nine thousand people. I feel a bit bad about that.
+  wait 400
+  fen: No, I don't.
+use maddock
+  maddock: I could knock it down for you.
+
+# gapday
+use fen
+  fen: I could reach that. But we've got to put it back in the BOOK first, or it's only a bit of card.
+
+# calendar
+use fen
+  fen: Nice paper.
+
+# vault
+use [not served]
+  pym: You can't go in there without a slip! And you can't have a slip without a number! And it's not your number!
+use [vkeyed]
+  tobin: The key's turned. Now there's the wheel. That's Gran's department.
+use vaultslip
+  tobin: There's nobody here to show it to. It just wants the key.
+use guardkey [vkeyed]
+  stop
+use guardkey
+  sound snip
+  set vkeyed
+  tobin: It turned! ...It hasn't opened.
+  gran: That's only half of it. There's a combination, and I do them by ear.
+  wait 400
+  crowd: STAMP. STAMP. STAMP.
+  gran: And I can't hear myself THINK with them two at it. Can't you make them stop?
+use gran [not vkeyed]
+  gran: Two-part lock. Key first, then the wheel. Find me the key.
+use gran [not quiet]
+  gran: Shh. Shh... Click. No, that was a stamp. Cl... STAMP. It's no good, boy, it's like doing it in a drum. Get them two to go HOME.
+use gran
+  stroll gran 1130
+  gran: Hush, now. Everybody.
+  wait 900
+  sound snip
+  wait 700
+  sound snip
+  wait 1000
+  gran: Hello, my love. Aren't you a stiff old thing.
+  sound snip
+  wait 800
+  maddock: Forty years, I've never seen her do it. She always said look the other way.
+  gran: You can look. It's not a crime.
+  wait 500
+  sound snip
+  wait 300
+  sound rumble
+  set vaulted
+  gran: There.
+  wait 400
+  gran: Nobody's ever opened that. Not in two hundred years. And I can't tell a SOUL.
+  enter clocks 1840 890 left
+use maddock
+  maddock: I leaned on it. It leaned back.
+
+== pym-talk [not served]
+  pym: Do you have a number?
+  [ticketed]
+    tobin: I'm 9,411.
+  otherwise
+    tobin: No, miss.
+  [ticketed]
+    pym: We're serving twelve. Do take a seat. There's one in the basement.
+  otherwise
+    pym: Then you're not here. The machine's by the pillar.
+
+== pym-talk [not docketed]
+  pym: Nine thousand, four hundred and eleven! Good gracious, that was quick. I had a whole knitting pattern planned.
+  pym: What have you lost?
+  tobin: A day.
+  pym: Whereabouts did you last have it?
+  tobin: It was tomorrow. Then somebody cancelled it.
+  wait 600
+  pym: I've done gloves. I've done umbrellas. I did a horse, once. I've never done a DAY. Oh, this is LOVELY.
+  pym: 'Item lost: one day. Colour?'
+  tobin: ...Sort of purple, towards the end.
+  pym: Now. I can't find a day unless I know there was one. It'll want stamping by Weather. If there was weather, there was a day. That's just science.
+  set docketed
+  gain docket
+
+== pym-talk [has stamped]
+  pym: 'Weather observed: some.' Oh, he IS careful. Well! It's official. There was a day, and you've lost it, and you're entitled to put it back.
+  lose stamped
+  lose ticket
+  gain vaultslip
+  pym: That'll get you into the vault. If you've got the key.
+  tobin: Where's the key?
+  pym: Ah.
+
+== pym-talk [has vaultslip and not vkeyed]
+  * Where's the vault key?
+    pym: In the Evidence Room. It was used in a burglary, so it had to be kept as evidence of itself.
+    tobin: Can I go and get it?
+    pym: Oh, no. We can't send a PERSON to Evidence.
+    tobin: What can you send?
+    pym: Well. Only Evidence.
+    wait 700
+    tobin: Only evidence.
+    wait 400
+    sound meow
+    set evknow
+  * How do things get to the Evidence Room?
+    pym: By tube, dear. Number three. It's quite safe. We sent a trifle once.
+  * Goodnight, Miss Pym. (end)
+    pym: Is it? I haven't been outside since the leaves were on.
+
+== pym-talk
+  * When did you last go home? [vkeyed and not quiet]
+    go send-home
+  * Is it nice, working in Losses?
+    pym: It's very peaceful. People come in upset, and I write it down, and then it's written down.
+    wait 400
+    pym: I don't think we've ever actually FOUND anything.
+  * Goodnight, Miss Pym. (end)
+    pym: Do mind the rope. It's a good rope.
+
+== send-home
+  wait 400
+  pym: Home?
+  vane: One doesn't simply... We've been on since Brumaris. Nobody's rung the bell for going home.
+  pym: Mr Holm used to ring it. Then he went into the vault with a lamp, and he stopped coming to the door.
+  tobin: But there isn't a today.
+  vane: No. It's been cancelled. We had the memo.
+  tobin: Then you can't be at WORK in it.
+  wait 1000
+  pym: ...Mr Vane?
+  vane: Miss Pym?
+  pym: I've a CAT. I've got a cat, and a sister, and a window with a geranium.
+  wait 400
+  vane: I have a kite, Miss Pym. I've had it eleven years. I've never... there's never been an evening.
+  pym: I should like to see a kite.
+  wait 600
+  fade
+    set quiet
+  fen: They've gone. They've gone out holdin' HANDS.
+  maddock: That's the nicest burglary I've ever been on.
+  gran: Shh. Listen.
+  wait 700
+  gran: Now THAT'S quiet. I can hear that lock from here.
+  end

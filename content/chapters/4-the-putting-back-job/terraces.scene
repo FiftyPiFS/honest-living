@@ -1,0 +1,111 @@
+// The Upper Terraces
+
+# mossop
+talk, use
+  go door-try
+use tophat
+  mossop: Very nice, sir. Whose is it?
+use maddock [not inspector]
+  maddock: Evening, squire! I'm an inspector!
+  mossop: You're a Latch.
+  maddock: ...How'd he know?
+  tobin: You look like one. You need to look like somebody else. From the neck up, at least.
+use maddock
+  stroll mossop 1600
+  maddock: You there! My good man! Inspector of Closures!
+  mossop: ...Inspector of what, sir?
+  maddock: CLOSURES! I'm told this Office is closed! I'm here to see that it's closed PROPERLY!
+  mossop: It's very closed, sir.
+  maddock: So you SAY! Is it closed on the inside? Have you LOOKED?
+  wait 700
+  mossop: I... I'm on the outside, sir.
+  maddock: So you've been guardin' a door for a whole day, and for all you know it's WIDE OPEN in there!
+  wait 900
+  mossop: Oh my word.
+  maddock: I shall have to go in and check. Me, and my staff. This is my mother, she's the Deputy.
+  gran: Charmed.
+  maddock: That's the Hat Officer. That's the Boy. And that's the... cat.
+  mossop: Go in, sir! Go in! Please! And if it IS open, sir, you won't tell Mr Holm?
+  maddock: My lips are sealed. PROPERLY.
+  set inside
+  sound snip
+  enter hall 300 890
+use gran
+  gran: I could have his buttons off. All of 'em. He'd not know till he bent over.
+  tobin: That's not what we're here for, Gran.
+use fen
+  mossop: Madame de Latche! What an honour! The wife adores your pheasant!
+  fen: Zut alors.
+use evidence
+  mossop: No cats.
+  tobin: She's not a cat, she's Evidence.
+  mossop: Then she's admissible, but she's not coming in.
+
+# down
+use
+  enter market 400 850
+
+# shopw
+take
+  tobin: I'd better ask Auntie Fen. It's her shop. She knows which ones are paid for.
+use fen [hatted]
+  fen: One hat's plenty. He's only got the one head.
+use fen
+  set hatted
+  fen: Gentleman's silk, seven and a quarter. It's not even stolen. I MADE that.
+  borrow tophat
+  fen: An' I want it back without a dent.
+
+# tstop
+use
+  go tram-menu
+
+# statue
+use fen
+  fen: I've already had the shoes off him. I put 'em back. I was goin' through a phase.
+use tophat
+  tobin: He's got one.
+
+# odoor
+look
+  tobin: The Office of Days. Big door. Bigger doorman.
+use
+  go door-try
+use gran
+  gran: Bolted on the inside, with fourteen stone of doorman stood on the outside. I'm a locksmith, not a cannon.
+use fen
+  fen: No windows under twenty feet, an' the ones over it have got spikes. They've met us.
+use maddock [not inspector]
+  maddock: Evening, squire! I'm an inspector!
+  mossop: You're a Latch.
+  maddock: ...How'd he know?
+  tobin: You look like one. You need to look like somebody else. From the neck up, at least.
+use maddock
+  stroll mossop 1600
+  maddock: You there! My good man! Inspector of Closures!
+  mossop: ...Inspector of what, sir?
+  maddock: CLOSURES! I'm told this Office is closed! I'm here to see that it's closed PROPERLY!
+  mossop: It's very closed, sir.
+  maddock: So you SAY! Is it closed on the inside? Have you LOOKED?
+  wait 700
+  mossop: I... I'm on the outside, sir.
+  maddock: So you've been guardin' a door for a whole day, and for all you know it's WIDE OPEN in there!
+  wait 900
+  mossop: Oh my word.
+  maddock: I shall have to go in and check. Me, and my staff. This is my mother, she's the Deputy.
+  gran: Charmed.
+  maddock: That's the Hat Officer. That's the Boy. And that's the... cat.
+  mossop: Go in, sir! Go in! Please! And if it IS open, sir, you won't tell Mr Holm?
+  maddock: My lips are sealed. PROPERLY.
+  set inside
+  sound snip
+  enter hall 300 890
+
+== door-try
+  mossop: The Office is closed.
+  tobin: Could I just...
+  mossop: There being no today.
+  tobin: Then what are you guarding?
+  wait 600
+  mossop: ...Yesterday.
+  mossop: Nobody comes in but staff and inspectors. Good evening.

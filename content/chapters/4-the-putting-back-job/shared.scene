@@ -1,0 +1,96 @@
+// Anywhere in this chapter
+
+# item gran
+talk [at terraces]
+  gran: That door's bolted from the inside, with a man stood on it. No use to me. You want somebody to be let IN.
+talk [at hall and quiet]
+  gran: Now it's quiet, I can hear that lock thinking. Let me at it.
+talk [at hall and has guardkey]
+  gran: Key's half of it. Then there's a combination, and I do those by ear. I can't hear a thing with them two stampin'.
+talk [at hall]
+  gran: That's a two-part lock. There'll be a key somewhere. There's always a key somewhere.
+talk [geared]
+  gran: Them chimes'll go off if the cage opens. That lever wants a hairpin and a firm word.
+talk
+  gran: I can't stop a chime while that wheel's drivin' it. One thing at a time.
+use
+  one of
+    gran: It's not locked. Don't waste me.
+    gran: I don't DO that, love. I'm a specialist.
+    gran: If I touch that, I'll only end up owning it.
+
+# item maddock
+talk [at terraces and inspector]
+  maddock: Point me at him, Tobe. I feel IMPORTANT.
+talk [at terraces]
+  maddock: I could talk my way past him. But look at me. I look like me. I'd need a hat.
+talk [at hall]
+  maddock: I like it in here. Nobody's hit me.
+talk
+  maddock: That weight's eight hundredweight. I could hold it. Not if the wheel's pullin' the other way, though.
+use
+  one of
+    maddock: I could lift it. But then I'd be holding it.
+    maddock: That wants brains, Tobe. I'm more of a back.
+    maddock: Do I have to? I'm being so GOOD.
+
+# item fen
+talk [at terraces]
+  fen: If anybody wants a hat, I've got a shop full. I'd not want to be seen carryin' one myself.
+talk [at hall and served]
+  fen: I did a nice job of that number.
+talk [at hall]
+  fen: That number board. There's a little man inside with cards. Or there would be, if he'd not gone home. I could have that sayin' anything.
+talk [geared]
+  fen: She's jammed. Lovely view.
+talk
+  fen: See the big gold wheel? Everythin' runs off that. One hatpin, right in the teeth.
+use
+  one of
+    fen: It's not high enough to be interestin'.
+    fen: I've got my good shoes on.
+    fen: Give me somethin' to climb.
+
+# item evidence
+talk
+  tobin: Evidence, what do you think?
+  sound meow
+  wait 500
+  tobin: She thinks there's fish somewhere.
+use
+  one of
+    tobin: She's looking at it. She's not impressed.
+    tobin: She's washing. That means no.
+    sound meow
+
+# combine maddock + tophat
+  lose tophat
+  set inspector
+  sound get
+  maddock: How do I look?
+  wait 400
+  gran: Like a bailiff's funeral.
+  maddock: I feel TALLER. I feel like I own a horse.
+
+== begin
+  enter terraces 880 890
+  card
+  tobin: There it is. The Office of Days.
+  gran: Bolts. Bars. One doorman. No windows under twenty feet.
+  fen: I could go up the drainpipe.
+  maddock: I could go THROUGH the drainpipe.
+  tobin: We go in the front. We just have to think of something.
+  gran: Tap one of us, boy, then point. We'll do as we're told. For ONE night.
+
+== tram-menu
+  * The Clink, please, Mr Harbin. [not at clink] (end)
+    sound bell
+    enter clink 1880 880 left
+  * The harbour, please, Mr Harbin. [not at harbour] (end)
+    sound bell
+    enter harbour 230 880
+  * The terraces, please, Mr Harbin. [not at terraces] (end)
+    sound bell
+    enter terraces 880 890
+  * Not just yet. (end)
+    harbin: Take your time. I'm early. I'm EARLY! For something!

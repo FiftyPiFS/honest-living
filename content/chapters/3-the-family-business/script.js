@@ -1,6 +1,7 @@
 /* Chapter three: The Family Business. A day outside the law, and four relatives to talk into doing something decent. */
-import { marlTalk } from '../2-the-long-way-up/script.js';
-import { chapterFour, doorTry } from '../4-the-putting-back-job/script.js';
+import { pelTalk1, tullTalk1 } from '../1-good-character/script.js';
+import { keelTalk2, marlTalk } from '../2-the-long-way-up/script.js';
+import { LEDGER } from '../../items.js';
 import { ROOMS } from '../../rooms/index.js';
 import { owe } from '../../../src/engine/bag.js';
 import { T } from '../../../src/engine/draw.js';
@@ -9,6 +10,7 @@ import { music, sfx } from '../../../src/engine/sound.js';
 import { card, overlay, say } from '../../../src/engine/speech.js';
 import { F, G, actor, anim, has, view, wait } from '../../../src/engine/state.js';
 import { A, D, U, asFn, menu } from '../../../src/script/dsl.js';
+import { beginChapter } from '../../../src/script/run.js';
 import { ACT, OPEN, START, USE } from '../../../src/script/tables.js';
 
 const START3 = () => { G.f = { ...G.f, applied: 1, slipsigned: 1, goosesleep: 1, wicked: 1, wick: 1, job: 1, lit: 1, crab: 1, skim: 1, tull: 1, read: 1, wool: 1, metpel: 1, woolback: 1, ref: 1, seen: 1, seenfalls: 1, done: 1, ch2: 1, form: 1, scarf: 1, metmarl: 1, glass: 1, sail: 1, order: 1, metkeel: 1, signed: 1, back: 1, wet: 1, done2: 1 }; G.inv = ['pole', 'order', 'key']; for (const [k, d] of [['slip', 1], ['wick', 1], ['pole', 1], ['wool', 1], ['skimmer', 1], ['fire', 1], ['pole2', 0], ['glass', 1], ['line', 1], ['beater', 1], ['icesaw', 1], ['letters', 1], ['mug', 1], ['gap', 0], ['brush', 1], ['flame2', 1], ['ink', 1], ['key', 0]]) if (!G.led.some(l => l[0] === k)) G.led.push([k, d]); anim.water = anim.umb = 1; };
@@ -38,7 +40,6 @@ async function waterScene() {
 // ---- conversations
 async function quibb3() {
 
-  if (F().ch4) return D(`q: I observe you are about to do something, Mr Latch. The Department would prefer not to observe what.`);
   if (!F().badge) return D(`t: Mrs Quibb! I got it signed!
     q: So I see. And in ink. With... is that cat hair?
     q: Well. It is in order. But a signature is only a promise, Mr Latch. It must be ENTERED. In the Master Almanac, in the vault of the Office of Days, before the last bell tonight.
@@ -393,10 +394,97 @@ async function council() {
     g: All right. One job. Backwards. In, and leave it better than we found it.
     g: Eleven generations. I never thought I'd live to see the day.
     t: You will, if we're quick.`);
-  G.f.council = 0; await chapterFour();
+  G.f.council = 0; await beginChapter(4);
 }
 
 // ---- what everything does
+const inHall = () => false;
+
+async function doorTry() {
+  return D(`x: The Office is closed.
+    t: Could I just...
+    x: There being no today.
+    t: Then what are you guarding?
+    ~600
+    x: ...Yesterday.
+    x: Nobody comes in but staff and inspectors. Good evening.`);
+}
+
+const HAUL = ['hands', 'trumpet', 'tiara', 'jailkeys', 'asterisk'];
+
+const outstanding = () => G.led.filter(l => !l[1] && LEDGER[l[0]] && l[0] !== 'goose');
+async function ACT4door() { return D(`t: I can't just walk in with a bit of paper. That's exactly what they're expecting NOBODY to do, so there'll be a rule about it.
+      t: I need people who know about getting into places. I know some people like that. I've been trying not to.`); }
+
+async function lady5() { return D(F().tiaraback ? `l: Do you know, I hadn't noticed it was gone until you brought it back? I wonder how much else I haven't noticed.
+      t: Quite a lot, my lady. It's all downstairs.
+      ~600
+      l: Is it? ...Perhaps I ought to go and look.` : `l: Has anybody seen my... I had something on my head. I'm almost sure I did. I felt taller.`); }
+async function nobbyTalk() {
+  if (F().through) return enter('drill', 260, 890);
+  return menu(() => [
+    ["Do you live here?", `i: I do now. It's a good spot. Bit of a view, nobody shouts, and it's LIT.
+      ~400
+      i: You're the lamp-boy.
+      t: Yes.
+      i: I used to be a schoolteacher. I've had this book eleven weeks and couldn't see to finish it.
+      ~500
+      i: I finished it last night. It was the butler. I want you to know that.`],
+    F().holmrun && ["There's a drill under your bed.", `i: I KNOW. It's been going since half past. My cup walked off the shelf.
+      t: I need to get down there and stop it. Can I come through your house?
+      ~700
+      i: Do you know, nobody's asked me that before? They've all just walked through it.
+      i: Wipe your feet. It's behind the picture.
+      !through
+      t: Thank you, sir.
+      i: 'Sir.' Get on with you.`, 1],
+    ["Goodnight, sir.", `i: Goodnight, Lamps.`, 1]
+  ]).then(() => { if (F().through && !F().v_drill) return enter('drill', 260, 890); });
+}
+
+const plankBox = async k => D(k === 'key' ? `t: Captain? Would you take something to Cantle Rock for me?
+      c: Is it a long way DOWN?
+      t: It's up.
+      c: Oh, I don't mind UP any more. I looked at it. It's just more of the same.
+      t: It's Dame Isolde's key. For the tides.
+      -key =key
+      c: I'll put it in her hand myself. I might even open my eyes for it.` : `t: This is Dame Isolde's pen, Captain. She'll want it for tomorrow.
+      -quill =quill
+      c: Tomorrow! Is there one? Is it... what's it like?
+      t: I don't know. Nobody's looked down yet.
+      c: ...I'll go first.`);
+
+const pelTalk = async () => F().ch3 ? pel3() : pelTalk1(); const keelTalk = async () => { return keelTalk2(); if (!F().trumpback) return D(`k: (...)
+    t: Pardon?
+    k: (...lost my trumpet...)
+    t: I think she said she's lost her crumpet.`); return menu(() => [!G.led.some(l => l[0] === 'gap' && l[1]) && ["Is it a real day yet?", `k: YOU TELL ME! I've still got a GAP! Show me something in WRITING!`], ["Is the storm over?", `k: IT'S BLOWN ITSELF OUT! THEY'RE ALL COMING IN! EVERY LAST ONE!`], ["Bye, Harbourmaster.", `k: BETWEEN THE LIGHTS, LAD! ALWAYS BETWEEN THE LIGHTS!`, 1]]); };
+const tullTalk = async () => {  if (F().ch3) return D(`u: It's all LEGAL, boy! There's no such thing as a crime! I could sell ANYTHING!
+    t: What are you selling?
+    u: ...Buns. I panicked.
+    ~400
+    u: A man came up and just TOOK one! And then he brought it back! He said even for FREE!`); return tullTalk1(); };
+async function pel3() {
+  return menu(() => [
+    F().freed && ["They're out, Aunt Pel. Both of them.", `p: I heard. By the FRONT door. The whole street's had to sit down.
+      t: Uncle Maddock's being ever so good.
+      p: I know he is. I've put his spoon back out.`],
+    F().spoonok && !F().freed && ["Is Uncle Maddock done with it now?", `p: He brought me something back, didn't he? That's how you can tell.
+      p: Fetch me that form when you've got it, and I'll put my name to the pair of them.`],
+    !F().spoonok && ["I need to get Gran and Uncle Maddock out.", `p: Your gran's a wicked old woman, and she knows it. I'll always have time for her.
+      p: Maddock... No. He's not done with it yet, pet. I'd know.
+      !pelspoon`],
+    ["Everything's legal today, Aunt Pel.", `p: So I hear. I've had a man round who'd helped himself to a clock. He asked me if it was all right.
+      t: What did you say?
+      p: I said, 'You're asking, aren't you?' He took it back.
+      ~400
+      p: It's never been the law that did it. The law's for them as can't tell.`],
+    ["Did you hear the Edge-fall?", `p: I felt it in the floor. The lady under the tarp sat up. She said, 'That's the water.'
+      ~600
+      p: She's had two bowls. I'm not saying anything. I'm just telling you she's had two bowls.`],
+    ["Bye, Aunt Pel.", `p: Tuck that shirt in. You're going UPSTAIRS.`, 1]
+  ]);
+}
+
 function setup3() {
 START.three = () => { START3(); G.room = 'market'; G.x = 960; G.y = 870; }; OPEN.three = () => chapterThree();
 
@@ -435,8 +523,8 @@ A({
       ~600
       t: He's the politest person I've met up here.` },
   oclock: { look: `t: It says ten to four. It's been ten to four since I got here. I think it's the only clock in Solgram that's lying on PURPOSE.` },
-  odoor: { look: async () => F().ch4 ? D(`t: The Office of Days. Big door. Bigger doorman.`) : D(`t: The Office of Days. It's got pillars. There's a sign on the door, 'Closed, there being no today.'
-      t: That's where the Almanac is. That's where my day goes.`), use: async () => F().ch4 ? doorTry() : D(`t: I can't just walk in with a bit of paper. That's exactly what they're expecting NOBODY to do, so there'll be a rule about it.
+  odoor: { look: async () => D(`t: The Office of Days. It's got pillars. There's a sign on the door, 'Closed, there being no today.'
+      t: That's where the Almanac is. That's where my day goes.`), use: async () => D(`t: I can't just walk in with a bit of paper. That's exactly what they're expecting NOBODY to do, so there'll be a rule about it.
       t: I need people who know about getting into places. I know some people like that. I've been trying not to.`), talk: `t: HELLO?
       ~600
       t: It's a very expensive kind of nothing.` },
@@ -571,7 +659,49 @@ U({
 });
 USE['thimble>maddock'] = asFn(`o: Not me, Tobe! You want to do HER!`);
 // everyone's home: the family council
-ROOMS.cistern.onenter = async () => { if (F().ch3 && !F().ch4 && F().freed && F().fenin) await council(); };
+ROOMS.cistern.onenter = async () => { if (F().ch3 && F().freed && F().fenin) await council(); };
+A({
+  mossop: { look: `t: The doorkeeper. 'E. Mossop.' He's got more braid than a horse. I think he comes with the building.`, talk: async () => doorTry(), use: async () => doorTry(), take: `x: I beg your pardon?` },
+  shopw: { ...ACT.shopw, take: async () => D(`t: I've got a hat. It's got a past.`) },
+
+  // ---- the Works
+
+});
+U({
+
+        'order>mossop': `x: That's an order to put back a day. We've not got a day to put it back on. You see the difficulty.`,
+
+  // ---- the Works
+
+});
+A({
+  // the terraces
+  lady5: { look: async () => D(F().tiaraback ? `t: Lady Pettibone's got her tiara on, and a parrot on her tiara.` : `t: Lady Pettibone. She keeps patting the top of her head, as if something ought to be there.`), talk: async () => lady5(), use: async () => lady5() },
+  odoor: { ...ACT.odoor, use: async () => ACT4door(), look: async () => D(`t: The Office of Days. It's got pillars. There's a sign on the door, 'Closed, there being no today.'
+      t: That's where the Almanac is. That's where my day goes.`) },
+  oclock: { look: async () => D(`t: It says ten to four. It's been ten to four since I got here. I think it's the only clock in Solgram that's lying on PURPOSE.`) },
+  // the belfry
+
+  // the Edge
+  nobby: { look: `t: So that's who lives under the tarp. He's got a hat, a blanket, and a book. He's holding the book up to my lamp.`, talk: async () => nobbyTalk(), use: async () => nobbyTalk() },
+  crates: { ...ACT.crates, look: async () => D(`t: 'Property of the Office of Days. Surveying equipment. NOT A DRILL.'
+      t: And underneath, in different handwriting: 'It is a drill.'
+      t: Somebody's already put a tarp over it and moved in.`), use: async () => D(`t: Nailed shut. I know four ways to open it, and I'm trying very hard to forget them.`) },
+  // under Lamp Seven
+
+});
+
+U({
+
+  'order>keel': async () => D(`t: It's signed, Harbourmaster. It's not in the book yet.
+    k: THEN IT'S NOT A DAY YET! IT'S A NOTE!
+    t: I'll come back when it's been entered.
+    k: I'LL KEEP THE GAP WARM!`),
+  'order>hboard': `t: The board's got a new notice. 'HARBOUR OPEN. SEE HARBOURMASTER. YOU'LL HEAR HER.'`,
+
+});  USE['key>plank'] = () => plankBox('key');
+
+{ const pl = ACT.plank; const pl0 = pl.use; pl.use = async () => F().ch3 ? D(`c: I'm not sailing tonight! I'm practising! I've looked at two whole ropes!`) : pl0(); }
 }
 
-export { A3hock, START3, coatTalk, dennick3, quibb3, sallow3, setup3, waterScene };
+export { A3hock, START3, coatTalk, dennick3, keelTalk, pelTalk, quibb3, sallow3, setup3, tullTalk, waterScene };

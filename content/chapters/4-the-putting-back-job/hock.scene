@@ -1,0 +1,24 @@
+// Mother Sallow's
+
+# sallow
+talk, use, use pole
+  * I've got a ticket for this. [has pawn]
+    sallow: N. Harbin. One bell. I've had folk try to buy that. I've told them it's not for sale.
+    sallow: He used to let me on without a ticket, when my knees were bad.
+    lose pawn
+    borrow trambell
+    sallow: No charge. Don't tell ANYBODY.
+  * Is Cuthbert working out?
+    sallow: He said 'good evening' to me. In that voice. I've not felt so safe since my husband left.
+    cuthbert: It's a nice door.
+    sallow: I'm keeping him. I don't care what day it is.
+  * Bye, Mother Sallow. (end)
+    sallow: Show me your hands. ...Oh, never mind. Go on.
+
+# hcoat
+take, use
+  stop
+
+# hout
+use
+  enter cistern 1930 870 left

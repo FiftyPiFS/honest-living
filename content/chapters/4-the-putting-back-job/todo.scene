@@ -1,0 +1,45 @@
+// The to-do list, and its hints from vaguest to plainest
+
+# door [not inside]
+Get into the Office of Days.
+- The doorman lets in staff and inspectors. Tap a member of the family, then tap what they should deal with. Pick 'Talk to' and tap one of them for advice.
+- Uncle Maddock could be an inspector, if he had the right hat. Auntie Fen owns a hat shop.
+- Fen on the hat shop. Hat on Maddock. Maddock on the doorman.
+
+# numb [inside and not served]
+Get served.
+- Take a number. Then look at which number they're on.
+- Somebody who can climb could change that board. Use Fen on it.
+
+# dock [served and not has vaultslip and not vkeyed]
+Get a vault slip from Miss Pym.
+- She wants the docket stamped by Weather. Mr Vane wants to see something with today's weather actually on it.
+- What have I been carrying all day, that's been snowed on, and dripped on, and sat near a waterfall?
+- Show Mr Vane the signed order. Then take the stamped docket to Miss Pym.
+
+# vkey [has vaultslip and not vkeyed and not has guardkey]
+Get the vault key.
+- It's in the Evidence Room. They can't send a person to Evidence.
+- They can only send evidence. I've GOT Evidence.
+- Use Evidence on the tubes. Tube three.
+
+# vlt [(has guardkey or vkeyed) and not vaulted]
+Open the vault.
+- The key's half of it. Gran does the other half by ear, so it needs to be quiet.
+- Ask Miss Pym or Mr Vane when they last went home.
+- Key on the vault, send the clerks home, then Gran on the vault.
+
+# cage [vaulted and not caged]
+Open the cage.
+- Read the plate on it. Nothing turning, nothing ringing, nothing weighing, and no moon.
+- The order matters. Everything's driven by the big gold wheel, so stop that first.
+- Fen up the ladder. Gran on the chimes. Maddock on the weight. Then turn the moon dial to DARK, and try the cage.
+
+# pen [holmin and not penpicked]
+Get the pen.
+- Mr Holm keeps it behind his ear. One of us is very good at that sort of thing.
+- Use Gran on Mr Holm.
+
+# write [penpicked]
+Write the day in.
+- Use the pen on the book.
