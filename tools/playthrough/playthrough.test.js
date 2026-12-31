@@ -62,7 +62,10 @@ const STUCK = {
   'a lit pole at Cold Halt': ['two', { room: 'summit', inv: ['form', 'scarf', 'litpole', 'line'], f: { form: 1, scarf: 1, lined: 1 } }, 'line + litpole\nrod on shole\nexpect has fish\nexpect has pole'],
   'a lit pole aboard ship': ['two', { room: 'ship', inv: ['litpole', 'brush'], f: { whale: 1, trust: 1, brush: 1 } }, 'brush + litpole\nexpect has longbrush'],
   'the order given away too early': ['four', { inv: ['pole', 'key', 'badge', 'gran', 'maddock', 'fen', 'evidence'], led: [['gap', 1]] }, 'expect has order\nexpect owed gap'],
-  'the cosy put back on the bell': ['five', { room: 'belfry', inv: ['pole'], f: { holmdone: 1, muffled: 1, cosyoff: 1, cosyask: 1 }, led: [['cosy', 0]] }, 'expect has cosy\nuse hatch\nuse down\ncosy on pel\nexpect returned cosy']
+  'the cosy put back on the bell': ['five', { room: 'belfry', inv: ['pole'], f: { holmdone: 1, muffled: 1, cosyoff: 1, cosyask: 1 }, led: [['cosy', 0]] }, 'expect has cosy\nuse hatch\nuse down\ncosy on pel\nexpect returned cosy'],
+  'the sluice in chapter three': ['three', { inv: ['pole', 'order', 'key'], f: { badge: 1, coat: 1, bellask: 1, form12: 1, spoonok: 1 }, led: [['coat', 0], ['thimble', 0]] }, 'expect has badge\nexpect has coat\nexpect has pawn\nexpect has release\nexpect has thimble'],
+  'the sluice in chapter four': ['four', { inv: ['pole', 'order', 'key'], f: { hatted: 1 }, led: [['tophat', 0]] }, 'expect has gran\nexpect has maddock\nexpect has fen\nexpect has evidence\nmaddock + tophat\nexpect lacks tophat'],
+  'the sluice in chapter five': ['five', { inv: ['pole', 'order', 'key'], f: { starback: 1 }, led: [['asterisk', 1]] }, 'expect has quill\nexpect has hands\nexpect has tiara\nexpect has trumpet\nexpect has jailkeys\nexpect has bunbag\nexpect lacks asterisk']
 };
 for (const [what, [chapter, change, then]] of Object.entries(STUCK))
   test(`a save stuck by ${what} recovers`, { timeout: 120000 }, async t => {
