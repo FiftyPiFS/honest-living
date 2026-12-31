@@ -51,6 +51,15 @@ test('the picture carries on after a bad moment', async t => { // it used to sto
   await p.evaluate(() => { const P = CanvasRenderingContext2D.prototype, was = P.drawImage; P.drawImage = () => { P.drawImage = was; throw Error('one bad frame'); }; }); await moving('after a frame that failed'); assert.deepEqual(p.errors, ['one bad frame']);
 });
 
+test('a walk to where he already is ends, even if the first frame is late', async t => { // the frame is timed from before the walk began. It used to lose him for good
+  const s = await site(), p = await open(t, s.url + 'play.html'); await ready(p); await play(p);
+  const got = await p.evaluate(async () => {
+    const { walk } = await import('/src/engine/move.js'), { actor } = await import('/src/engine/state.js'), was = window.requestAnimationFrame; let first = true;
+    window.requestAnimationFrame = f => was.call(window, n => { const late = first && f.name === 'step'; if (late) first = false; f(late ? n - 100 : n); });
+    const go = (x, y) => Promise.race([walk(x, y), new Promise(r => setTimeout(r, 2000, 'never'))]), there = await go(actor.x, actor.y); window.requestAnimationFrame = was; return [there, first, Number.isFinite(actor.x), await go(actor.x + 60, actor.y)];
+  }); assert.deepEqual(got, [true, false, true, true]); assert.deepEqual(p.errors, []);
+});
+
 test('a room change survives a picture that never answers and a sound that fails', { timeout: 60000 }, async t => {
   const s = await site(), p = await open(t, s.url + 'play.html'); await ready(p); await play(p); let asked = 0; await p.route('**/hock.webp', () => { asked++; });
   await p.evaluate(() => { for (const k of ['createOscillator', 'createGain', 'createBufferSource']) BaseAudioContext.prototype[k] = () => { throw Error('no sound'); }; import('/src/engine/move.js').then(m => m.enter('hock', 900, 900)); });
