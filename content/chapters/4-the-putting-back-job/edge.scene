@@ -1,0 +1,16 @@
+// The Edge
+
+# woolfloor
+take, use
+  clear woolfloor
+  sound get
+  gain wool quietly
+  tobin: Got it. And that's not stealing, that's fetching. It's in the ledger.
+
+# pipepath
+use
+  enter falls 150 870
+
+# exit
+use
+  enter market 2150 830 left

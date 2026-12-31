@@ -1,0 +1,280 @@
+// The Works
+
+# holm
+talk, use [penpicked]
+  holm: What are you... where's my...
+  tobin: I'd better write fast.
+talk, use
+  * Why did you do it?
+    holm: You wouldn't... No. You've come all this way.
+    holm: There's a gauge. It tells me how much gas there is under the Spire. It's what holds the upper city up. And it's running out.
+    wait 500
+    holm: It's been falling since spring. It says empty. It's said empty for eleven weeks.
+    tobin: Who did you tell?
+    holm: Nobody! There are ninety thousand people up here! They'd have run for the ships!
+    holm: I thought there might be more, lower down. Under the cisterns. But I couldn't drill with people living on top of it.
+    set holmwhy
+  * So you just threw us out? [holmwhy]
+    holm: I moved a rent day. That's all I did. I thought, if they simply had to leave, on their own, for an ordinary reason, then nobody would have to be frightened.
+    tobin: WE'D have been frightened.
+    wait 900
+    holm: Yes. I... yes. I didn't have a column for that.
+  * Has anybody been to look? [holmwhy]
+    holm: Look at what?
+    tobin: The gauge.
+    holm: It's down in the dark, under the lower levels. One doesn't go DOWN there. It's got a wire that comes up to my desk.
+  * Can I have the pen, please?
+    holm: I'm sorry. I'll give you anything else. I could find you a place. A proper one, up here, with a window. You'd never have to go back.
+    wait 600
+    tobin: That's kind. But my name's on a lamp.
+  * You look tired, Mr Holm.
+    holm: I haven't slept since Brumaris.
+    wait 400
+    holm: Nobody's asked me that.
+  * Excuse me a minute. (end)
+    holm: Of course.
+use gran [penpicked]
+  stop
+use gran
+  stroll gran 1850
+  gran: Excuse me, young man. You've got a bit of fluff.
+  holm: Have I? Thank you, I...
+  gran: There. All gone.
+  holm: You're very kind.
+  set penpicked
+  stroll gran 1330
+  wait 500
+  borrow quill
+  gran: Behind his EAR. He may as well have worn a bow on it.
+  tobin: We've got to give that back, Gran.
+  gran: Course we do. To HER. After.
+use fen
+  holm: Is that... are you the hat lady?
+  fen: Non.
+use maddock
+  maddock: Shall I sit on him?
+  tobin: No, Uncle Maddock.
+use evidence
+  holm: Please keep that animal off me. I'm allergic to... to most things.
+use order
+  holm: I know what it is. I've been dreading it for a week.
+
+# weight
+use maddock [lifted]
+  maddock: I've GOT it. Don't... ask me... anything.
+use maddock [not geared]
+  maddock: Hnnnnngh! It's... it's pullin'! It's like arm-wrestlin' a TRAM! The wheel's got the other end!
+use maddock [not chimed]
+  maddock: Hnnngh! It's comin'! It's...
+  sound bell
+  gran: PUT IT DOWN! It's tripping the chimes! Let me see to them first, you great lump!
+use maddock
+  stroll maddock 250
+  set lifted
+  maddock: Hnnnnnnngh.
+  wait 500
+  maddock: Got it. Eight hundredweight. That's... that's the most honest work... I've done... since that MORNING.
+  tobin: You're holding up TIME, Uncle Maddock.
+  maddock: Could you... be quick with it?
+use gran
+  gran: I'm seventy-three.
+use fen
+  fen: It's not climbin', it's haulin'.
+
+# moond
+look
+  run read-moon
+use [not geared]
+  run moon-springs-back
+  tobin: I turned it, and it turned itself back. The works are still driving it.
+use
+  run turn-moon
+  [is moonless] tobin: No moon at all. It's just a black hole with a bit of gold round it.
+use fen
+  fen: It's pretty. I'm not touchin' it. I'm NOT.
+use gran
+  gran: Leave me out of it. If I touch that, it's comin' home.
+
+# chime
+use gran [chimed]
+  gran: It's asleep. Let it be.
+use gran [not geared]
+  gran: Hold still, you... ow. There's no stopping it, it's being driven. Every time I pin it, that big wheel shoves it round again. Stop the wheel, and then I'll have a word with this.
+use gran
+  stroll gran 1400
+  sound snip
+  gran: Hairpin. Bit of wool. And a firm tone.
+  wait 600
+  sound snip
+  set chimed
+  gran: There. It'll not ring till it's asked nicely.
+use maddock
+  maddock: It bit me!
+
+# wladder
+use fen
+  go gear-job
+use maddock
+  maddock: It'd take me. I don't know that it'd give me back.
+
+# cage
+look
+  set plaque
+  tobin: The Master Almanac. There's a plate on the cage.
+  tobin: 'I open only between one day and the next. When nothing turns, and nothing rings, and nothing weighs, and there is no moon to see by.'
+  gran: Poetry. I hate a poetical lock.
+use, use order [caged and holmin]
+  tobin: The book's open. All I need's the pen.
+use, use order [caged]
+  tobin: I need something to write with.
+use, use order [not plaque]
+  set plaque
+  tobin: The Master Almanac. There's a plate on the cage.
+  tobin: 'I open only between one day and the next. When nothing turns, and nothing rings, and nothing weighs, and there is no moon to see by.'
+  gran: Poetry. I hate a poetical lock.
+use, use order [not is still-and-dark]
+  run what-still-moves
+use, use order
+  set caged
+  sound chime
+  wait 900
+  tobin: It's opening. All by itself. Like a flower.
+  wait 600
+  gran: Oh, look at that.
+  wait 500
+  gran: Two hundred years of days, and gold on every edge. Do you know what a collector'd give for that? I could name my own price. I could have a street named after me. I could have the STREET.
+  wait 400
+  * You'd get caught, Gran.
+    gran: Tonight? Nobody'd so much as cough at me. It's not even a crime.
+  * Anybody could TAKE it, Gran. (end)
+    wait 600
+    gran: ...What did you say?
+    tobin: Anybody could take it. That's just being quick. In the whole history of everything, nobody's ever got in here and made it BETTER.
+    wait 900
+    gran: Eleven generations.
+    gran: You've got a mouth on you like your grandad. Go on, then. Before I remember who I am.
+  * Please don't.
+    gran: I'm only LOOKING. I'm looking very hard.
+  fen: Tobe? There's a wheel up here with rubies in it.
+  fen: They're only little. They'd not miss the one.
+  * They'd miss it. The whole clock'd stop.
+    fen: It's ALREADY stopped. I stopped it.
+  * Who would you show it to? (end)
+    wait 700
+    fen: What d'you mean?
+    tobin: If you had it. Who'd you show it to? You couldn't tell anyone. You'd have to keep it in a drawer.
+    wait 800
+    fen: ...I've got a drawer like that. It's full. I never open it.
+    wait 500
+    fen: Oh, all RIGHT. It looks better where it is.
+  * Think of your gloves.
+    fen: I took 'em off for this.
+  tobin: Uncle Maddock? Are you...
+  maddock: Tobe. I am holdin' EIGHT. HUNDREDWEIGHT. I haven't got a hand FREE to be tempted with.
+  tobin: Right. This is it. Page one hundred and seventeen. There's a gap, right where today goes.
+  wait 400
+  tobin: I haven't got a PEN.
+  wait 800
+  holm: No. I've got it.
+  set holmin lifted
+  face right
+  run holm-appears
+  stroll holm 1980
+  music edge
+  holm: It's the only one it can be written with. I'm sorry. I should have said so on the notice.
+  tobin: You're Mr Holm.
+  holm: Deputy Registrar. Yes. You must be the boy with the form. I thought you'd be older. I rather thought you'd be a lawyer.
+  set holmin
+use gran
+  gran: It's not a lock, it's a riddle. When everything stops, it'll open itself. Read the plate.
+use maddock
+  maddock: I could bend it. Would that be cheating?
+  tobin: Yes.
+  maddock: Thought so.
+use evidence
+  tobin: She got her head through. Then she got it back. We don't talk about it.
+use quill [not caged]
+  tobin: It's still shut.
+use quill
+  face right
+  holm: Wait. My pen. What are you... PLEASE. You don't understand what happens when you...
+  tobin: It's got to say what sort of day it was. Dame Isolde's done one for every day there is. 'Fair, some cloud.' 'Dull.' 'Dull, with herring.'
+  * 'Cancelled.'
+    tobin: No. That's what HE wrote.
+  * 'Cold. Some whales. The water came back.' (end)
+    set wrote
+  * 'Mine.'
+    tobin: ...No. It isn't. It's everybody's. That's the whole thing about it.
+  * 'A good day for burglary.'
+    gran: Ha! Put that!
+    tobin: No, Gran.
+  reach
+  sound scrub
+  wait 900
+  sound scrub
+  wait 700
+  lower
+  music lit
+  sound chime
+  tobin: 'Day of Filius. Cold. Some whales. The water came back.'
+  wait 900
+  tobin: It's gone gold.
+  sound bell
+  wait 700
+  tobin: It's REAL. It's today. It's actually TODAY!
+  maddock: Can I put this DOWN now?
+  clear lifted
+  sound rumble
+  clear geared
+  run clock-starts
+  wait 900
+  fen: They're all goin' again. Every clock in the city.
+  gran: He did it. Eleven generations, and the smallest one DID it.
+  wait 700
+  holm: You've no idea what you've done.
+  tobin: I put it back.
+  holm: Yes. You did. It's a day. It's a proper, legal day, with LAW on it. All of it. Right back to this morning.
+  wait 600
+  holm: How many people in Solgram do you suppose took something today?
+  wait 900
+  tobin: ...Oh.
+  holm: Every one of them's a thief. The moment the last bell rings, the book shuts, and whatever's out of its place is STOLEN. And who do you think they'll come for first? They'll go straight downstairs.
+  wait 500
+  holm: Your family's been out in it since teatime. Ask them to turn out their pockets.
+  wait 700
+  tobin: We said nobody was to take anything. We SAID. ...Gran?
+  gran: ...
+  tobin: Auntie Fen?
+  fen: It was on the way OVER! It was before you said!
+  maddock: ...I got a few bits.
+  holm: I'm sorry. I truly am. But if I ring it now, they'll clear the lower levels tonight, and I can drill in the morning. I've no more time to be kind in.
+  stroll holm 2140
+  tobin: He's gone to ring the bell! He's going to ring it EARLY!
+  run back-by-midnight
+  begin 5
+use pole
+  tobin: It's a book. I'm not lighting the book.
+
+# wheels
+look [geared]
+  tobin: It's all stopped. Every wheel. It's so quiet you can hear people not breathing.
+use fen
+  go gear-job
+
+== gear-job [geared]
+  fen: She's jammed, love. She's not goin' anywhere.
+
+== gear-job
+  stroll fen 1820
+  run fen-up-to-wheel
+  fen: Oh, you can see EVERYTHIN' up here!
+  fen: Hold still, you great gold lump. One hatpin, best steel, right... in... the...
+  set geared
+  sound grind
+  run clock-stops
+  wait 1700
+  wait 400
+  tobin: It's stopped. It's ALL stopped.
+  fen: Every clock in Solgram, just gone quiet. I did that. With a PIN.
+  run fen-down-from-wheel
+  stroll fen 1660

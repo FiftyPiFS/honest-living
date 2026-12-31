@@ -1,0 +1,57 @@
+// Sump Street
+
+# cuthbert
+talk, use
+  set cuthknow
+  * Could you guard a shop for an hour?
+    [not sallowknow]
+      cuthbert: What shop?
+      tobin: I don't know yet. I've a feeling.
+      cuthbert: Come back when it's a shop.
+      stop
+  * What do you DO on this corner?
+    cuthbert: Stand on it.
+    tobin: And then what?
+    cuthbert: Nobody ever asks 'and then what'. That's how it works.
+  * Isn't it all legal today?
+    cuthbert: I know. I don't like it. If anyone can do anything, how do they know to be scared of ME?
+  * Bye, Cuthbert. (end)
+    cuthbert: Mind the corner.
+
+# pel
+talk, use
+  * They're out, Aunt Pel. Both of them.
+    pel: I heard. By the FRONT door. The whole street's had to sit down.
+    tobin: Uncle Maddock's being ever so good.
+    pel: I know he is. I've put his spoon back out.
+  * Everything's legal today, Aunt Pel.
+    pel: So I hear. I've had a man round who'd helped himself to a clock. He asked me if it was all right.
+    tobin: What did you say?
+    pel: I said, 'You're asking, aren't you?' He took it back.
+    wait 400
+    pel: It's never been the law that did it. The law's for them as can't tell.
+  * Did you hear the Edge-fall?
+    pel: I felt it in the floor. The lady under the tarp sat up. She said, 'That's the water.'
+    wait 600
+    pel: She's had two bowls. I'm not saying anything. I'm just telling you she's had two bowls.
+  * Bye, Aunt Pel. (end)
+    pel: Tuck that shirt in. You're going UPSTAIRS.
+
+# fryer, tull
+use pole
+  go try-fryer
+
+# stairs
+use
+  enter terraces 220 880
+
+# edge
+use
+  enter edge 160 890
+
+# city
+use
+  enter cistern 260 880
+
+== try-fryer
+  tobin: Seven's lit. I'm not greedy.

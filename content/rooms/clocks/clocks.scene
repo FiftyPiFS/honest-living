@@ -1,0 +1,52 @@
+// The Works: the same in every chapter, unless a chapter says otherwise
+
+# enter [first time]
+  wait 300
+  tobin: That's the inside of every clock in Solgram.
+  maddock: It's like being in a watch. I've had a watch. I've had LOTS of watches.
+  tobin: And that's it. In the cage. The Master Almanac.
+
+# holm
+look
+  tobin: Casimir Holm. I thought he'd be bigger. He looks like somebody's tired uncle. Not one of mine.
+take
+  tobin: I'm not taking anything off anyone.
+
+# weight
+look
+  tobin: '8 CWT.' It hangs on a chain, and the whole clock hangs on IT. When it gets to the bottom, somebody has to wind it up. Then it's tomorrow.
+take
+  tobin: I'd need to be Uncle Maddock.
+use
+  tobin: I couldn't lift that. I couldn't lift the NUMBER.
+
+# moond
+take
+  tobin: Gran, NO.
+  gran: I didn't say anything.
+
+# chime
+look
+  tobin: 'CHIMES.' If that goes, every bell in the building goes with it.
+use
+  tobin: It's fighting me. It's got a spring in it like a mule. This wants somebody with a hairpin.
+
+# wladder
+look
+  tobin: It goes up to the big gold wheel. All the way up. In the dark.
+use
+  tobin: I got four rungs up, and my knees sent a letter of resignation.
+
+# cage
+take
+  tobin: Nobody takes it. That's the whole POINT.
+
+# wheels
+look
+  tobin: They're all turning each other. The little ones go like mad, and the big one hardly bothers. But if the big one stopped, they'd all stop.
+
+# cdoor (exit)
+look
+  tobin: Back up to the hall.
+use
+  tobin: Not till it's DONE.
