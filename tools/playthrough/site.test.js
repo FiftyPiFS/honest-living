@@ -194,6 +194,29 @@ describe('site', { concurrency: 4 }, () => {
     assert.deepEqual(p.errors, []);
   });
 
+  test('what he is using is in his hand while he reaches, and goes when he loses it', async t => {
+    const s = await site(),
+      p = await open(t, s.url + 'play.html');
+    await ready(p);
+    await play(p);
+    const got = await p.evaluate(async () => {
+      const { act, run } = await import('/src/engine/input.js'),
+        { G, actor } = await import('/src/engine/state.js'),
+        seen = [];
+      Object.assign(G.f, { tull: 1, wicked: 1 });
+      G.inv = ['pole'];
+      let now = '';
+      Object.defineProperty(actor, 'tool', { get: () => now, set: v => seen.push((now = v)) });
+      const done = run(() => act('fryer', 'use', 'pole'));
+      const tap = setInterval(() => import('/src/engine/speech.js').then(m => m.skip?.()), 50);
+      await done;
+      clearInterval(tap);
+      return seen;
+    });
+    assert.deepEqual(got, ['pole', '', 'litpole', '']);
+    assert.deepEqual(p.errors, []);
+  });
+
   test('a room change survives a picture that never answers and a sound that fails', { timeout: 60000 }, async t => {
     const s = await site(),
       p = await open(t, s.url + 'play.html');
