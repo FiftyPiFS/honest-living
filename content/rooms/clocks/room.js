@@ -1,10 +1,10 @@
 /* The Works */
-import { inHall } from '../../chapters/4-the-putting-back-job/script.js';
 import { Cast } from '../../../src/art/cast.js';
 import { calm, ctx } from '../../../src/engine/dom.js';
 import { T } from '../../../src/engine/draw.js';
-import { F, G, img, view } from '../../../src/engine/state.js';
+import { F, G, chapter, img, view } from '../../../src/engine/state.js';
 
+const inHall = () => chapter() === 4;
 const room_clocks = { name: 'The Works', w: 2100, bg: 'clocks.webp', mid: 'clocks_mid.webp', fg: 'clocks_fg.webp', y0: 830, y1: 1000, x0: 120, x1: 1960, tint: ['rgba(255,210,150,.12)', 'rgba(40,24,60,.42)'], rim: '#ffc870', tune: 'train', glows: [[320, 470, 110], [1350, 470, 110], [2020, 470, 110], [1050, 620, 150]],
   first: `t: That's the inside of every clock in Solgram.
     o: It's like being in a watch. I've had a watch. I've had LOTS of watches.

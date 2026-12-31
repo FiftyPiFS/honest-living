@@ -1,4 +1,5 @@
 /* Starting, continuing, repairing old saves, and the title screen. */
+import { CHAPTERS } from '../../content/chapters/index.js';
 import { ROOMS } from '../../content/rooms/index.js';
 import { drawInv } from './bag.js';
 import { $ } from './dom.js';
@@ -7,6 +8,7 @@ import { line, listen, run } from './input.js';
 import { ac, audio, music, toggleSound } from './sound.js';
 import { overlay, skip } from './speech.js';
 import { G, actor, anim, fresh, has, setG } from './state.js';
+import { beginChapter } from '../script/run.js';
 import { OPEN, START } from '../script/tables.js';
 
 let started = false, marks = [];
@@ -20,9 +22,9 @@ const mark = () => Object.values(ROOMS).flatMap(r => (r.npcs || []).map(n => [n,
 async function begin(how) {
   audio(); ac?.resume?.(); $('#title').hidden = true; $('#hud').hidden = false; Object.assign(anim, { umb: 0, quill: 0, sit: 0, water: 0, trainX: null, red: 0, speed: 1, ox: 0, happy: 0, ring: 0, needle: undefined }); for (const [n, was] of marks) Object.assign(n, was); actor.mood = 0; actor.pole = 0;
   if (how === 'cont') { if (G.room === 'ship' && G.f.scrubbed) { G.room = 'rock'; G.x = 330; G.y = 890; G.inv = [...G.inv.filter(i => !/brush/.test(i) && i !== 'pole'), 'pole']; } if (G.f.wet) anim.water = anim.umb = 1; mend(); } else setG(fresh());
-  if (START[how]) START[how]();
+  const c = CHAPTERS.find(c => !c.partial && c.number === ['one', 'two', 'three', 'four', 'five'].indexOf(how) + 1); if (c) { c.start?.(); if (c.at) [G.room, G.x, G.y] = c.at; } else START[how]?.();
   await load(G.room); actor.x = G.x; actor.y = G.y; cutTo(G.x); setLit(G.f.lit ? 1 : 0); wh.y = G.f.whale ? 560 : 1300; started = true; music(G.room); $('#place').textContent = ROOMS[G.room].name; drawInv(); line();
-  if (OPEN[how]) run(OPEN[how]);
+  if (c) run(() => beginChapter(c.number)); else if (OPEN[how]) run(OPEN[how]);
 }
 const kept = () => { try { const s = JSON.parse(localStorage.getItem('honest-living')); return !!(s?.f && ROOMS[s.room] && !s.f.end && Object.keys(s.f).length); } catch (e) { return false; } };
 function sure() { return new Promise(r => { const o = $('#over'), done = v => { o.hidden = true; r(v); }; o.innerHTML = '<div class="end"><h2>Start again?</h2><p>You have a game in progress. Starting here will replace it.</p></div><div class="row"><button class="big" id="keep">Keep my game</button><button class="big" id="wipe">Start again</button></div>'; o.hidden = false; $('#keep').onclick = () => done(false); $('#wipe').onclick = () => done(true); $('#keep').focus(); }); }

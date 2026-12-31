@@ -39,4 +39,4 @@ async function voyage(k) {
 }
 const grown = n => n.s * (LK[n.who] ? (LK[n.who].s || 1) * 1.27 : 1);
 
-export { card, choose, grown, headOf, overlay, place, say, skip, speaking, voyage };
+export { ROUTE, card, choose, grown, headOf, overlay, place, say, skip, speaking, voyage };

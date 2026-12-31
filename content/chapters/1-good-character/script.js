@@ -4,15 +4,14 @@ import { quibbTalk } from './longer.js';
 import { chapterTwo, pel2 } from '../2-the-long-way-up/script.js';
 import { pelTalk, tullTalk } from '../5-the-last-bell/script.js';
 import { give, owe, paid, take } from '../../../src/engine/bag.js';
+import { refuse } from '../../../src/engine/input.js';
 import { enter, move, walk } from '../../../src/engine/move.js';
 import { music, sfx } from '../../../src/engine/sound.js';
 import { choose, overlay, say } from '../../../src/engine/speech.js';
 import { G, actor, cat2, crab, save, wait } from '../../../src/engine/state.js';
 import { ACT, OPEN, USE } from '../../../src/script/tables.js';
 
-const REFUSE = ["That's not mine.", "That belongs to somebody. Everything belongs to somebody. It's the first thing they don't teach you in my family.", "Uncle Maddock would have had that in his coat already. Which is why I visit Uncle Maddock on Gratias, between two and three.", "No. I'm going straight. I'm the first Latch ever to try it, and there's nobody to ask for directions."];
-let refuse = 0;
-const nope = async () => { await say('tobin', REFUSE[refuse++ % REFUSE.length]); };
+const nope = () => refuse('take');
 async function getWool() { G.f.woolfloor = 0; sfx('get'); give('wool'); await say('tobin', "Got it. And that's not stealing, that's fetching. It's in the ledger."); }
 
 async function pelRef() {
@@ -173,7 +172,7 @@ Object.assign(USE, {
   'bun>gap': async () => say('tobin', "Somebody down there might need it. But I need it more."),
   'bun>pel': async () => { await say('pel', "You keep it, you're like a rake. Eat half now, where I can see you."); },
   'bun>cat': async () => say('tobin', "She only wants it if it's somebody else's."),
-  'bun>tobin': async () => say('tobin', "I'm starving. But it's got a job to go to. So have I, nearly."),
+
   'pole>lamp': async () => say('tobin', G.f.crab ? "The gas is on, but my pole's not lit. I've got the stick half of a lamplighter." : "The pole's not lit, there's no gas and there's a crab. Otherwise I'm ready."),
   'litpole>lamp': async () => {
     if (!G.f.crab) { await say('tobin', "Nothing. No gas."); return say('tobin', "It'll be that crab in the valve."); }

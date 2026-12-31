@@ -12,8 +12,6 @@ import { F, G, actor, anim, crab, save, view, wait } from '../../../src/engine/s
 import { A, D, U, asFn, menu } from '../../../src/script/dsl.js';
 import { ACT, OPEN, START, USE } from '../../../src/script/tables.js';
 
-const crab5 = { x: 1721, y: 540, dx: 0 };
-
 const HAUL = ['hands', 'trumpet', 'tiara', 'jailkeys', 'asterisk'];
 const START5 = () => { START4(); G.f = { ...G.f, ch4: 1, inside: 1, hatted: 1, inspector: 1, served: 1, ticketed: 1, docketed: 1, tubeseen: 1, keyed: 1, vkeyed: 1, quiet: 1, vaulted: 1, geared: 0, chimed: 1, caged: 1, holmin: 1, holmwhy: 1, penpicked: 1, wrote: 1, moon: 3 }; for (const k of ['tophat', 'guardkey']) { const l = G.led.find(q => q[0] === k); if (l) l[1] = 1; else G.led.push([k, 1]); } if (!G.led.some(l => l[0] === 'quill')) G.led.push(['quill', 0]); };
 async function chapterFive() {
@@ -445,7 +443,7 @@ U({
         h: A CRAB.
         t: He must've moved in when it got cold. It's nice in there. It's warm, and it hums.`).then(() => holmEnd()); },
   'bunbag>holm5': `h: No. Thank you. I couldn't eat.
-    t: I don't think anybody could.`, 'bunbag>pel': `p: Are those Tull's? Put one under that table leg, would you?`, 'bunbag>nobby': `i: That's kind. I'll use it for a doorstop. When I've a door.`, 'bunbag>tobin': `t: I'm saving them. I think I'm saving EVERYBODY.`, 'bunbag>machine': `t: I can't get near it. But there's a hopper.`,
+    t: I don't think anybody could.`, 'bunbag>pel': `p: Are those Tull's? Put one under that table leg, would you?`, 'bunbag>nobby': `i: That's kind. I'll use it for a doorstop. When I've a door.`,  'bunbag>machine': `t: I can't get near it. But there's a hopper.`,
   'hands>oclock': `t: It's got a pair. These are shorter. And they've been slept on.`, 'jailkeys>gran': `g: Don't look at me like that. Give them HIM.`, 'tiara>fen': `f: Not me! Don't tempt me!`, 'trumpet>parrot': `t: That's the last thing he needs.`, 'asterisk>notices': `t: It's not off that one.`, 'tiara>pel': `p: Very nice. Whose head's cold?`, 'asterisk>quibb': `q: That is a footnote, Mr Latch. Somebody is missing a qualification.`, 'trumpet>marl': `m: CAN'T HEAR YOU, SON!`
 }); USE['asterisk>tull'] = USE['asterisk>asterisk'] = USE['asterisk>buns'] = star5; USE['key>plank'] = () => plankBox('key'); USE['quill>plank'] = () => plankBox('quill');
 USE['cosy>bell5'] = async () => {
@@ -479,4 +477,4 @@ USE['cosy>bell5'] = async () => {
     c: I'd take it to the MOON! ...Is that further up?`) : F().ch3 ? D(`c: I'm not sailing tonight! I'm practising! I've looked at two whole ropes!`) : pl0(); }
 }
 
-export { HAUL, chapterFive, grice5, keelTalk, outstanding, pelTalk, quibb5, setup5, tullTalk };
+export { HAUL, START5, chapterFive, grice5, keelTalk, outstanding, pelTalk, quibb5, setup5, tullTalk };

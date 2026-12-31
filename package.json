@@ -3,7 +3,8 @@
   "private": true,
   "type": "module",
   "scripts": {
-    "test": "node --test tools/playthrough/playthrough.test.js"
+    "check": "node tools/check/check.js",
+    "test": "node tools/check/check.js && node --test tools/check/rules.test.js tools/playthrough/playthrough.test.js"
   },
   "devDependencies": {
     "playwright-core": "1.66.1"

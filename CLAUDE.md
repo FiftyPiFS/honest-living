@@ -5,7 +5,8 @@ A five-chapter point-and-click adventure game in plain JavaScript, drawn on one 
 ## Running and publishing
 
 - Serve the folder and open it: `python3 -m http.server 8731`, then http://localhost:8731. It must be served; opening `index.html` as a file does not work, because the code is in modules.
-- `npm install` once, then `npm test` plays the game in Chrome from start to credits. It runs on every pull request.
+- `npm install` once, then `npm test` checks the scenes and plays the game in Chrome from start to credits. It runs on every pull request.
+- `npm run check` only checks the scenes. It takes a second, so run it after every edit.
 - `main` is served by GitHub Pages at honestliving.fiftypifs.dev (`CNAME`). Merging to `main` publishes.
 - Progress autosaves to `localStorage['honest-living']`. Clear it for a clean start.
 
@@ -14,15 +15,19 @@ A five-chapter point-and-click adventure game in plain JavaScript, drawn on one 
 | Folder | What it holds |
 |---|---|
 | `content/rooms/<room>/` | `room.js` (art, walk limits, people, hotspots, any drawing special to that room) and its pictures |
-| `content/chapters/<n-name>/` | What happens in each chapter |
+| `content/chapters/<n-name>/` | What happens in each chapter: `.scene` files where it has been moved, `script.js` where it hasn't |
 | `content/items.js`, `content/people.js` | Every item with its description and ledger entry; every speaker with their colour and voice |
 | `content/todo.js` | To-do list and hints in the ledger |
 | `src/engine/` | `state` (the save), `draw`, `move`, `speech`, `bag`, `input`, `sound`, `life` (passers-by), `pointer`, `game` (start-up, saves) |
-| `src/script/` | The tables the chapters fill in, and the script shorthand |
+| `src/script/` | `scene.js` reads scene files, `run.js` acts them out; `tables.js` and `dsl.js` are for the old scripts |
 | `src/art/` | Character and item drawings |
-| `tools/playthrough/` | The test. `route.js` is the route; `page.js` is the only part that knows the game's code |
+| `tools/check/`, `tools/playthrough/` | The tests. `route.js` is the route; `page.js` is the only part that knows the game's code |
 
 These are JavaScript modules. Another module can read an exported `let` such as `G` or `busy` but not assign it; use the setter beside it (`setG`, `setBusy`). Chapter files import each other in circles, so anything that fills a table goes in that file's `setup` function, not at the top level.
+
+### Scenes and scripts
+
+Chapters are being moved from JavaScript to `.scene` files, last chapter first. Only Cold Halt has been moved so far. **`docs/scenes.md` explains the format; read it before editing one.** `told()` in `src/script/run.js` decides which to use: once a chapter has been moved, only its scenes are used there and the tables below are ignored. Don't add to the old scripts.
 
 ### Main tables
 
@@ -34,7 +39,7 @@ These are JavaScript modules. Another module can read an exported `let` such as 
 - `G`: the saved state. `G.f` flags, `G.inv` inventory, `G.led` ledger as `[id, returned]`. Put lasting state here.
 - `anim`: temporary animation state. `begin()` must reset anything added to it.
 
-### Script shorthand (`dsl.js`)
+### Old script shorthand (`dsl.js`)
 
 `A`, `U` and `C` add to `ACT`, `USE` and `COMBO`. Values are functions or strings run by `D()`:
 
@@ -56,7 +61,7 @@ This has been the main source of serious bugs. The game autosaves, so a lost ite
 - The ending requires every ledger entry to be returned except `goose`, which the ending returns itself.
 - If a released bug could leave saves stuck, repair them in `mend()` in `src/engine/game.js`.
 
-When adding a puzzle, also add its `content/todo.js` entry. When adding state a later chapter relies on, also set it in that chapter's `START` function, so chapter select still works.
+When adding a puzzle, also add its to-do entry (`todo.scene`, or `content/todo.js` for a chapter that hasn't been moved). When adding state a later chapter relies on, also set it in that chapter's `start()` or `START` function, so chapter select still works.
 
 ## Checking a change
 
