@@ -31,7 +31,9 @@ async function site() {
       try {
         if (!path.startsWith(root + sep)) throw 0;
         const body = s.changed[f] ?? (await readFile(path));
-        r.writeHead(200, { 'content-type': TYPES[extname(path)] || 'application/octet-stream' }).end(body);
+        // GitHub Pages lets browsers keep everything for ten minutes, so `keeps` does too
+        const keep = s.keeps ? { 'cache-control': 'max-age=600' } : {};
+        r.writeHead(200, { 'content-type': TYPES[extname(path)] || 'application/octet-stream', ...keep }).end(body);
       } catch {
         r.writeHead(404).end();
       }
@@ -631,6 +633,60 @@ describe('site', { concurrency: 4 }, () => {
     await ready(p);
   });
 
+  // a file from before an update, which lacks something the new ones need
+  const older = async f => (await readFile(resolve(root, f), 'utf8')).replace(/export \{ cutTo, /, 'export { ');
+  test('a mixture of old and new files is put right without being asked', async t => {
+    const s = await site(),
+      p = await open(t, 'about:blank');
+    s.keeps = true;
+    s.changed['src/engine/draw.js'] = await older('src/engine/draw.js');
+    p.once('pageerror', () => delete s.changed['src/engine/draw.js']);
+    await p.goto(s.url + 'play.html');
+    await ready(p);
+    assert.equal(p.errors.length, 1, 'it was a mixture to begin with');
+  });
+
+  test('a mixture that will not go away says so, and can be tried again', async t => {
+    const s = await site(),
+      p = await open(t, 'about:blank');
+    s.keeps = true;
+    s.changed['src/engine/draw.js'] = await older('src/engine/draw.js');
+    await p.goto(s.url + 'play.html');
+    await p.waitForSelector('#boot button', { state: 'visible' });
+    assert.equal(p.errors.length, 2, 'it tried once by itself, and only once');
+    delete s.changed['src/engine/draw.js'];
+    await p.click('#boot button');
+    await ready(p);
+  });
+
+  test(
+    'a kept copy with an old file in it is put right, but not without a connection',
+    { timeout: 120000 },
+    async t => {
+      const s = await site(),
+        p = await open(t, s.url + 'play.html?offline');
+      await p.waitForFunction(() => document.documentElement.dataset.offline === 'ready', null, { timeout: 60000 });
+      await p.evaluate(
+        async old => {
+          const c = await caches.open((await caches.keys())[0]),
+            k = (await c.keys()).find(k => k.url.includes('src/engine/draw.js'));
+          await c.put(k, new Response(old, { headers: { 'content-type': 'text/javascript' } }));
+        },
+        await older('src/engine/draw.js'),
+      );
+      s.down = true;
+      await p.reload();
+      await p.waitForSelector('#boot button', { state: 'visible' });
+      assert.ok(
+        await p.evaluate(async () => !!(await navigator.serviceWorker.getRegistration())),
+        'the copy is still there',
+      );
+      s.down = false;
+      await p.click('#boot button');
+      await ready(p);
+    },
+  );
+
   test('a part of the story that does not arrive can be asked for again', async t => {
     const s = await site(),
       p = await open(t, 'about:blank');
@@ -677,6 +733,8 @@ describe('site', { concurrency: 4 }, () => {
     assert.equal(await fresh(), '');
     await p.click('#update');
     await p.waitForFunction(() => getComputedStyle(document.querySelector('#title')).getPropertyValue('--new') === '1');
+    const copies = await p.evaluate(() => caches.keys());
+    assert.equal(copies.length, 2, 'the last version is kept for any page still opening from it');
     assert.deepEqual(p.errors, []);
   });
 });

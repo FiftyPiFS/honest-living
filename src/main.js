@@ -9,4 +9,5 @@ import { ROOMS } from '../content/rooms/index.js';
 import { boot } from './engine/game.js';
 import { loadScenes } from './script/load.js';
 
+window.arrived?.(); // see play.html. An older one has no such thing
 boot(loadScenes(CHAPTERS, Object.keys(ROOMS)));

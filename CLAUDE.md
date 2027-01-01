@@ -71,6 +71,8 @@ When adding a puzzle, also add its `todo.scene` entry. When adding state a later
 
 Everything the game needs must be in `art/`, `content/`, `fonts/`, `src/` or `styles/`, or named in `tools/offline/list.js`. Nothing may be loaded from another website. The offline copy is off on localhost, so it can't hide your edits; open `play.html?offline` to try it.
 
+Just after an update a browser can hold a mixture of old and new files, which won't run together. The script in `play.html` notices, fetches the code afresh and reopens the page. `main.js` calls `arrived()` to say that the code is all in, so nothing may run before that which could fail for another reason. `sw.js` keeps the last version's copy for any page still opening from it.
+
 ## Checking a change
 
 - `node --test tools/check/*.test.js` tries the checker and the choosing of rules without a browser, in a moment.

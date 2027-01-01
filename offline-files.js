@@ -1,6 +1,6 @@
 // Written by tools/offline/list.js. Don't edit it by hand.
 self.OFFLINE = {
- "version": "9a5dc043bf32",
+ "version": "26de899e3851",
  "files": {
   "art/belfry.webp": "8c2e77ac2afd",
   "art/cat.webp": "ed1e8f874594",
@@ -235,7 +235,7 @@ self.OFFLINE = {
   "fonts/chelsea.woff2": "11934fe7c7bb",
   "index.html": "70d7b21b07dd",
   "manifest.webmanifest": "4a5a109441b2",
-  "play.html": "80428b81e6e8",
+  "play.html": "2cb0c1d3118a",
   "src/art/cast-family.js": "440fb147ac85",
   "src/art/cast-harbour.js": "fdf336b7ec2d",
   "src/art/cast-journey.js": "7bd919b16688",
@@ -261,7 +261,7 @@ self.OFFLINE = {
   "src/engine/squalor.js": "d3bbc296b1bc",
   "src/engine/state.js": "96bcbaf7e5c0",
   "src/landing.js": "143f1a548651",
-  "src/main.js": "e5b7a91f8cea",
+  "src/main.js": "342a823d24f4",
   "src/offline.js": "be325325ddde",
   "src/script/book.js": "3c632768d36d",
   "src/script/load.js": "b7602726c3a2",

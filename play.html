@@ -99,7 +99,34 @@
 <g stroke="#1a0f1e" stroke-width="5" stroke-linejoin="round"><path fill="#a34a34" d="M22 304 338 300 341 372 19 375z"/><path fill="none" stroke="#7c3427" stroke-width="3" stroke-linecap="round" d="M34 327c60-7 110 4 160-1s90-4 132 0M30 352c50 5 120-5 180 0s80 2 118-2"/><circle cx="42" cy="316" r="5" fill="#4d4258" stroke-width="3"/><circle cx="318" cy="314" r="5" fill="#4d4258" stroke-width="3"/></g>
 <g transform="rotate(-.7 180 340)"><use href="#fifty" fill="#1a0f1e" opacity=".55" x="3" y="4"/><use href="#fifty" fill="#ffdf9a"/></g><g clip-path="url(#plank)"><path class="shine" fill="#ffe9ae" opacity=".5" d="M-60 290h34l-34 100h-34z"/></g></svg>
 <div class="gauge"><i></i></div><p>Borrowing the pictures. They'll go back.</p><button type="button" hidden>Try again</button></div>
-<script>/* if the game's own code can't be fetched, nothing else is there to say so */function lost(){const b=document.querySelector('#boot'),t=b.querySelector('button');b.classList.add('stuck');b.querySelector('p').textContent="The game didn't arrive. Check your connection.";t.hidden=false;t.onclick=()=>location.reload()}</script>
+<script>
+/* gets the game going when its own code can't, as then nothing else is there to do it. main.js calls arrived() once all the code is in.
+   Just after an update a browser can hold some old files and some new ones. They won't run together, and it only says so as an error */
+const boot=document.querySelector('#boot'),words=boot.querySelector('p'),usual=words.textContent,again=boot.querySelector('button');
+function lost(why="The game didn't arrive. Check your connection."){boot.classList.add('stuck');words.textContent=why;again.hidden=false;again.onclick=afresh}
+// fetches all the code again, past any copies, and reopens the page. With no connection the copies are left alone
+async function afresh(){
+  again.hidden=true;boot.classList.remove('stuck');words.textContent=usual;
+  const late=setTimeout(lost,20000),code=[...document.querySelectorAll('link[rel=modulepreload],link[rel=stylesheet]')].map(l=>l.href);
+  try{
+    await Promise.all([location.href,...code].map(async f=>{if(!(await fetch(f,{cache:'reload'})).ok)throw Error(f)}));
+    await (await navigator.serviceWorker?.getRegistration())?.unregister();
+    location.reload();
+  }catch(e){clearTimeout(late);lost()}
+}
+function mixed(e){
+  if(e.filename&&!e.filename.startsWith(location.origin))return; // a browser extension's, not ours
+  let last=Date.now();
+  try{last=+sessionStorage.getItem('honest-living-afresh');sessionStorage.setItem('honest-living-afresh',Date.now())}catch(e){}
+  Date.now()-last>60000?afresh():lost("The game didn't start.");
+}
+addEventListener('error',mixed);
+const slow=setTimeout(lost,20000,"The game is taking a long time to arrive.");
+function arrived(){
+  removeEventListener('error',mixed);clearTimeout(slow);
+  boot.classList.remove('stuck');words.textContent=usual;again.hidden=true;
+}
+</script>
 <noscript><style>#boot .gauge,#boot p{display:none}</style><p style="position:fixed;z-index:60;inset:auto 0 8vh;text-align:center;color:#f6e6c0;font:700 19px system-ui">The game needs JavaScript. Turn it on and reload the page.</p></noscript>
 <link rel="stylesheet" href="styles/game.css" onerror="lost()">
 <main id="stage"><canvas id="view" aria-label="Game scene"></canvas><div id="fade"></div><div id="speech" aria-live="polite" hidden></div>
