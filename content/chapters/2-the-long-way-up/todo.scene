@@ -76,8 +76,13 @@ Get into the Observatory.
 # orr [(at rock or at dome) and domeopen and not orrery]
 Set the great orrery.
 - Read the plate on the orrery. It wants three things: where I am, how the moon looks, and where the sun's lodging.
-- The almanacs say where the sun lodges in each month. It's Niveus. For the moon, look at the sky outside.
+- For the moon, go outside and look at the sky. For the sun, read the almanacs in here. The month is Niveus.
 - ISLE: Cantle. MOON: Thin. HOUSE: Hare. Tap a dial to turn it.
+
+# butler [(at rock or at dome) and dinnerask and not suppered]
+Find out why Dame Ferrant won't come indoors.
+- Mr Hobday won't go out, and she won't go in. Somebody has to carry the messages.
+- Ask Dame Ferrant whatever Mr Hobday wants to know, then go back and tell him what she said. Keep going until they've both run out.
 
 # sign2 [(at rock or at dome) and warm and inkok and orrery and not signed]
 Get the form signed!

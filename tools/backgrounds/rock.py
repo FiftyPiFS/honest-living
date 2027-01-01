@@ -71,6 +71,27 @@ for i in range(9):   # a waterfall that stopped halfway: long icicles from the l
     lathe('dic',[(0,.12),(r_*.8,.08),(r_,-.1),(r_*.72,-l*.35),(r_*.8,-l*.42),(r_*.45,-l*.75),(0,-l)],(x,y,2.16),M['ice'],9,(R.uniform(-.03,.03),R.uniform(-.04,.04),R.random()))
 for x,r_,h in((-1.25,.24,.5),(-.95,.2,.3),(-.62,.3,.62),(-.3,.22,.36),(-.1,.24,.55)): lathe('dis',[(r_*1.5,-.05),(r_*1.1,h*.25),(r_*.6,h*.7),(0,h)],(ox+x,oy-2.72,0),M['ice'],9,(0,R.uniform(-.1,.1),R.random()))
 lathe('dit',[(.13,-.62),(.16,-.3),(.13,0),(.17,.35),(.12,.6)],(ox-.7,oy-2.6,2.18),M['ice'],9,(0,pi/2,0))
+# a thin new moon, lit from the sun's side. The orrery asks how she looks. She's low enough to be seen on a phone held sideways, which cuts off the top
+mr,mk=7.0,.66; mx,my,mz=-53,284,18.6; n_=40; arc=[-pi/2+pi*k/n_ for k in range(n_+1)]; tl=radians(-24)
+pts=[(mr*cos(a),mr*sin(a)) for a in arc]+[(mr*mk*cos(a),mr*sin(a)) for a in reversed(arc[1:-1])]
+obj('moon',[(mx+x*cos(tl)-z*sin(tl),my,mz+x*sin(tl)+z*cos(tl)) for x,z in pts],[tuple(range(len(pts)))],emis('moonl','#fff0c8',3.2))
+import bmesh; k_=(296+11.5)/(my+11.5); bm=bmesh.new(); st_=D.objects['stars'].data; bm.from_mesh(st_); bmesh.ops.delete(bm,geom=[v for v in bm.verts if hypot(v.co.x-mx*k_,v.co.z-2.9-(mz-2.9)*k_)<mr*k_+.9],context='VERTS'); bm.to_mesh(st_); bm.free()   # no stars shine through the dark of the moon
+# the guard's box, with nobody in it: observatory blue with gold stars, and a notice where the guard should be
+gx,gy=-1.12,3.6; navy=mat('navy','#27336e','#151c46',.6,scale=3,bump=.15,island=.1)
+for a in(-.42,.42): box('gs_',(gx+a,gy,1.15),(.07,.72,2.3),navy,bevel=.01)
+box('gb_',(gx,gy+.33,1.15),(.84,.06,2.3),M['dark'],bevel=0); box('gt_',(gx,gy-.3,2.14),(.84,.08,.32),navy,bevel=.01); box('gf_',(gx,gy,.06),(.95,.8,.12),M['wood'])
+lathe('gr_',[(.74,0),(.68,.07),(.1,.5),(0,.52)],(gx,gy,2.3),M['copper'],4,(0,0,pi/4),smooth=False); lathe('gn_',[(.5,.16),(.34,.33),(.1,.56),(0,.6)],(gx-.02,gy,2.3),M['snow'],12); lathe('gk_',[(.07*sin(k*pi/8),-.07*cos(k*pi/8)) for k in range(9)],(gx,gy,2.94),M['brass'],12)
+def star5(x,y,z,r_): obj('gst',[(x+(r_ if k%2==0 else r_*.42)*sin(k*pi/5),y,z+(r_ if k%2==0 else r_*.42)*cos(k*pi/5)) for k in range(10)],[tuple(reversed(range(10)))],M['brass'])
+for x,z,r_ in((gx-.26,2.14,.07),(gx,2.14,.11),(gx+.26,2.14,.07)): star5(x,gy-.35,z,r_)
+box('gq_',(gx,gy+.1,.62),(.42,.34,.06),M['wood']); [box('gl_',(gx+a,gy+.1,.36),(.05,.05,.5),M['wood']) for a in(-.16,.16)]; lathe('gw_',[(.2,0),(.17,.07),(.08,.13),(0,.14)],(gx,gy+.1,.65),M['snow'],12)   # a stool, snowed on
+sign('GUARD\nRECALLED',(gx,gy-.32,1.42),.76,.44,M['paper'],M['ink'],.15,-.05); lathe('gd_',[(.75,-.05),(.55,.12),(.2,.2),(0,.2)],(gx,gy-.45,0),M['snow'],14)
+# it was built to impress: gilt round the top, columns with gold heads, a sun over the door and a star on the dome
+gilt=mat('gilt','#f0c04e','#b8842c',.22,1,scale=4,bump=.05,island=.05)
+for r_,z in((2.63,2.84),(2.63,3.02)): lathe('gc_',[(r_-.02,-.035),(r_+.03,0),(r_-.02,.035)],(ox,oy,z),gilt,56)
+for dx_ in(-2.28,-1.42,.06,1.3,1.95):
+    y=oy-(2.44**2-dx_**2)**.5; t=asin(dx_/2.44); lathe('co_',[(.19,.3),(.19,.42),(.13,.5),(.115,2.42),(.15,2.5)],(ox+dx_,y-.06,0),M['stone'],14); lathe('cp_',[(.14,0),(.2,.1),(.2,.2),(.14,.2)],(ox+dx_,y-.06,2.46),gilt,14)
+hx,hy,hz=ox-.7,oy-2.72,2.5; lathe('hs_',[(0,-.04),(.2,-.03),(.22,.02),(0,.05)],(hx,hy,hz+.42),gilt,24,(pi/2,0,0)); [cyl('hr_',(hx+.26*cos(k*pi/8),hy,hz+.42+.26*sin(k*pi/8)),(hx+(.42 if k%2 else .34)*cos(k*pi/8),hy,hz+.42+(.42 if k%2 else .34)*sin(k*pi/8)),.022,gilt,8) for k in range(16)]
+cyl('tp_',(ox+.1,oy,5.2),(ox+.1,oy,5.75),.05,gilt,12); obj('ts_',[(ox+.1+(.3 if k%2==0 else .12)*sin(k*pi/8),oy-.03,5.98+(.3 if k%2==0 else .12)*cos(k*pi/8)) for k in range(16)],[tuple(reversed(range(16)))],gilt).modifiers.new('s','SOLIDIFY').thickness=.06
 if not STATES: shoot(ROOT+'/out/rock.png',spp,pct); aux2(ROOT+'/out/rock_aux.png',pct)
 if pct:
     hidden(named('iw','ii'),True); state('rock','noink',(1240,620,1330,710),spp,pct); hidden(named('iw','ii'),False)

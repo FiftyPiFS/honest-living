@@ -16,6 +16,44 @@ use pole
   teal: THAT'S WHAT THEY SAID ABOUT THE LAST ONE!
 
 # dame
+talk, use [metdame and dinnerask and not dinnerno]
+  set dinnerno
+  tobin: Ma'am, Mr Hobday says, what would you like for your dinner?
+  dame: Hobday! Is he near the door?
+  tobin: He says he's an indoor butler.
+  dame: Thank goodness. ...That he's WELL, I mean. I could hear him singing, so I knew he was all right.
+  dame: Tell him I've eaten.
+  tobin: Have you?
+  dame: There was a biscuit. On the hundred and eighth day.
+talk, use [metdame and whyask and not comet]
+  set comet
+  tobin: Mr Hobday wants to know what he's done wrong.
+  dame: Nothing! He's a perfect butler. I sit out here for the AIR.
+  tobin: It's the same air in there, ma'am. It's just got a sofa in it.
+  dame: For the sky, then.
+  tobin: There's a hole in the roof. And a telescope as big as a tram.
+  wait 700
+  tobin: Are you hiding from the butler?
+  wait 900
+  dame: Keep your VOICE down.
+  dame: Twenty-six years, I waited for one comet. It crossed the gap in that roof for four minutes. I was looking at a comet, and then I was looking at SOUP.
+  dame: He'd carried it up specially. It had a little sprig on.
+  tobin: Did you tell him?
+  dame: How could I? He'd warmed the BOWL. So I said I was stepping outside to think.
+  dame: And then the door froze. And I'm ashamed to say I got a great deal done.
+  tobin: He thinks it's his napkins.
+  dame: Oh. Oh, dear.
+  dame: I don't want four courses, young man. I want a cheese sandwich, and nobody announcing it.
+  tobin: Shall I tell him?
+  dame: Would you? I can face the heavens. I can't face another swan.
+talk, use [metdame and plainfood and not suppered]
+  set suppered
+  tobin: He says one cheese sandwich, on the step, at six. He won't say a word.
+  dame: Was he very upset?
+  tobin: He's keeping the sprig in his pocket. So he knows it's there.
+  dame: Good man.
+  wait 500
+  dame: I might go in and eat it on the sofa. Once. With my boots on.
 talk, use
   go dame-talk
 use letters
@@ -102,6 +140,8 @@ use litpole
   settle flame2
   tobin: Open!
   dame: You've unfrozen my OBSERVATORY! I've had that on my list since autumn!
+  dame: Mind the furniture. My predecessors were martyrs to cushions. I've always found that a comfortable astronomer is asleep.
+  dame: And if anybody in there offers you soup, you haven't seen me.
 use pole
   tobin: It's not lit. I'd just be knocking.
 
@@ -128,6 +168,9 @@ use [signed]
     tobin: By you.
     wait 500
     dame: I have done no such thing. I've been up here a hundred and ten days, waiting for the Office to answer my letters.
+    dame: And who let you IN? I'm supposed to have a guard. And two secretaries. And a man who says my name before I come into rooms.
+    tobin: There's only a box, ma'am. There's nobody in it.
+    dame: No. They were called home. One a week, 'pending instructions'. The last one took the kettle.
   [not letters2]
     [has letters]
       go give-letters
@@ -147,6 +190,7 @@ use [signed]
   tobin: These are yours, ma'am. They never got there. Somebody's been sending them back.
   dame: All eleven. Unopened. 'Refused, by order, C. Holm.'
   dame: Little Casimir. He carried my bags to the boat. 'Take the air, Dame Isolde. Await instructions, Dame Isolde.' And then he sat down in my chair, and he picked up MY PEN.
+  dame: And he sent for my guard, and my secretaries. Nobody to ask, and nobody to tell. I thought it was the BUDGET.
   dame: He stole a day! You can't steal a DAY! People have got things ON!
   go ask-sign
 

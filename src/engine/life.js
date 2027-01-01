@@ -54,7 +54,7 @@ function spawn(inside) {
     under = C.under;
   if (/ladder|goose|pieman|pipe|hawker|servant|watch|toff|lady|hollow/.test(kind) && folk.some(f => f.L.kind === kind))
     return;
-  const L = Cast.look(kind, under),
+  const L = Cast.look(kind, under, C.abroad),
     dir = Math.random() < 0.5 ? 1 : -1,
     front = Math.random() < 0.26,
     y = rnd(...(front && !crowded ? C.front : C.y)),

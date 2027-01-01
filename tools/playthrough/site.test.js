@@ -639,8 +639,12 @@ describe('site', { concurrency: 4 }, () => {
     const s = await site(),
       p = await open(t, 'about:blank');
     s.keeps = true;
-    s.changed['src/engine/draw.js'] = await older('src/engine/draw.js');
-    p.once('pageerror', () => delete s.changed['src/engine/draw.js']);
+    const old = await older('src/engine/draw.js');
+    // sent once only, so that it can't still be there when the page tries again
+    Object.defineProperty(s.changed, 'src/engine/draw.js', {
+      configurable: true,
+      get: () => delete s.changed['src/engine/draw.js'] && old,
+    });
     await p.goto(s.url + 'play.html');
     await ready(p);
     assert.equal(p.errors.length, 1, 'it was a mixture to begin with');

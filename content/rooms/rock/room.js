@@ -14,7 +14,7 @@ function far(dt) {
   ctx.globalAlpha = 1;
   skiff(lane(8, 700), 470, 0.3, 1, 0.6, HULL[1]);
   skiff(lane(-6, 300), 505, 0.22, -1, 0.5, HULL[2]);
-  flock(lane(46, 900), 250 + Math.sin(T * 0.4) * 40, 7, 0.9, '#cfdcff');
+  flock(lane(46, 900), 130 + Math.sin(T * 0.4) * 40, 7, 0.9, '#cfdcff');
   flock(lane(-30, 0), 380, 4, 0.6, '#a9bdf0');
   if (T > star) {
     star = T + rnd(3, 8);
@@ -99,6 +99,8 @@ const room_rock = {
     ['globe', 'globe', 1020, 570, 80, 100, [1060, 880]],
     ['rcat', 'Evidence', 860, 720, 190, 150, [960, 920]],
     ['tally', 'tally stone', 375, 490, 200, 310, [500, 880]],
+    ['moon', 'moon', 655, 220, 125, 135, [800, 880]],
+    ['sentry', 'sentry box', 862, 370, 112, 230, [910, 880]],
     ['bigscope', 'telescope', 580, 440, 320, 360, [760, 880]],
     ['rsign', 'sign', 1490, 630, 190, 110, [1560, 880]],
     ['dome', 'observatory', 1420, 20, 660, 760, [1700, 880]],
