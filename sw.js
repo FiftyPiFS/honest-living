@@ -46,7 +46,9 @@ self.addEventListener('install', e =>
 self.addEventListener('activate', e =>
   e.waitUntil(
     (async () => {
-      for (const k of await caches.keys()) if (k.startsWith('honest-living-') && k !== NAME) await caches.delete(k);
+      // the last version's copy stays until the next update, in case a page is still opening from it. Without it the page would get a mixture of old and new
+      const old = (await caches.keys()).filter(k => k.startsWith('honest-living-') && k !== NAME);
+      for (const k of old.slice(0, -1)) await caches.delete(k);
       await self.clients.claim();
     })(),
   ),
@@ -57,6 +59,7 @@ self.addEventListener('message', e => {
 self.addEventListener('fetch', e => {
   const u = new URL(e.request.url);
   if (e.request.method !== 'GET' || !u.href.startsWith(base)) return;
+  if (e.request.cache === 'reload' && !e.request.destination) return; // play.html is fetching the code afresh
   let f = decodeURIComponent(u.href.slice(base.length).split(/[?#]/)[0]) || 'index.html';
   if (f === 'play') f = 'play.html';
   if (!Object.hasOwn(files, f)) return;
