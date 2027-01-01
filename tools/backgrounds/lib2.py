@@ -88,7 +88,10 @@ def shot(room,name,box,spp,pct,kind,on=None):
 def state(room,name,box,spp,pct,on=None):
     """the room as it is now, but only the box. What differs from the main picture (or from the state called `on`) becomes a see-through picture"""
     shot(room,name,box,spp,pct,'state',on)
-def layer(room,name,box,objs,spp,pct):
+def layer(room,name,box,objs,spp,pct,kind='layer'):
     """only these things, on nothing, so that the game can move them"""
     s=bpy.context.scene; was=[o for o in D.objects if o.type in ('MESH','CURVE','FONT') and not o.hide_render and o not in objs]; hidden(was,True); hidden(objs,False)
-    s.render.film_transparent=True; s.render.image_settings.color_mode='RGBA'; shot(room,name,box,spp,pct,'layer'); s.render.film_transparent=False; s.render.image_settings.color_mode='RGB'; hidden(was,False)
+    s.render.film_transparent=True; s.render.image_settings.color_mode='RGBA'; shot(room,name,box,spp,pct,kind); s.render.film_transparent=False; s.render.image_settings.color_mode='RGB'; hidden(was,False)
+def cover(room,name,box,objs,spp,pct):
+    """these things cut out of the main picture, for the game to put back in front of something that moves behind them"""
+    layer(room,name,box,objs,spp,pct,'cover')

@@ -65,6 +65,7 @@ def states(room,grade,main):
         x0,y0,x1,y1=q['box']; r=rd(f"out/{room}_{q['name']}.png"); im,was=done[q['on'] if q['kind']=='state' else None]; im=im.copy(); at_=(slice(y0,y0+r.shape[0]),slice(x0,x0+r.shape[1])); c=r[...,:3]
         if q['kind']=='layer':   # colour bled outwards, so that the edges stay clean when it moves
             a=r[...,3]; w=(a>.6).astype(np.float32); n=cv2.GaussianBlur(w,(0,0),4)[...,None]; bled=cv2.GaussianBlur(c*w[...,None],(0,0),4)/np.maximum(n,1e-4); im[at_]=np.where(w[...,None]>0,c,np.where(n>1e-4,bled,c)); out=grade(im)[at_]
+        elif q['kind']=='cover': out=was[at_]; a=r[...,3]   # the main picture's own colours, in the shape of these things
         else:
             im[at_]=c; t=grade(im); done[q['name']]=(im,t); out=t[at_]; d=cv2.GaussianBlur(np.abs(t-was).max(2)[at_],(0,0),1.2); a=cv2.GaussianBlur(cv2.dilate(np.clip((d-.022)/.03,0,1),np.ones((5,5))),(0,0),1.5)
             h,w=a.shape; e=np.minimum(np.minimum(np.arange(w),np.arange(w)[::-1])[None],np.minimum(np.arange(h),np.arange(h)[::-1])[:,None]); a=a*np.clip(e/8,0,1)

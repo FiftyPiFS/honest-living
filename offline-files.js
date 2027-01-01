@@ -1,6 +1,6 @@
 // Written by tools/offline/list.js. Don't edit it by hand.
 self.OFFLINE = {
- "version": "046b2e2faf63",
+ "version": "b38d4f90a910",
  "files": {
   "art/belfry.webp": "8c2e77ac2afd",
   "art/cat.webp": "ed1e8f874594",
@@ -134,12 +134,14 @@ self.OFFLINE = {
   "content/rooms/clocks/gear7.webp": "1d5c8b3638c0",
   "content/rooms/clocks/room.js": "8db25ec21827",
   "content/rooms/coldstore/coldstore.scene": "00c7b591a5d5",
-  "content/rooms/coldstore/coldstore.webp": "c46fcc8af2e9",
-  "content/rooms/coldstore/coldstore_bite.webp": "3e2cd6c2586a",
-  "content/rooms/coldstore/coldstore_dinner.webp": "a5fa40b971b0",
-  "content/rooms/coldstore/coldstore_fishdoor.webp": "d3a7fab78ad9",
-  "content/rooms/coldstore/coldstore_mid.webp": "440029ec8059",
-  "content/rooms/coldstore/room.js": "7c148569316b",
+  "content/rooms/coldstore/coldstore.webp": "8910728320cf",
+  "content/rooms/coldstore/coldstore_bite.webp": "fffa4dda9ed3",
+  "content/rooms/coldstore/coldstore_block.webp": "64fe26c596ea",
+  "content/rooms/coldstore/coldstore_dinner.webp": "f4455f8262d1",
+  "content/rooms/coldstore/coldstore_fishdoor.webp": "7c19f4b5497f",
+  "content/rooms/coldstore/coldstore_mid.webp": "9d630e9c970f",
+  "content/rooms/coldstore/coldstore_slide.webp": "19c87270d80e",
+  "content/rooms/coldstore/room.js": "6a3bfe8b5d6a",
   "content/rooms/dome/dome.scene": "c8023ad611b9",
   "content/rooms/dome/dome.webp": "667dfc785fd3",
   "content/rooms/dome/dome_flag.webp": "527092ecb7c5",

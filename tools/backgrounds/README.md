@@ -107,6 +107,7 @@ When something in the picture comes, goes or moves during the story, it gets a s
 
 - `state(room, name, box, ...)` renders the box as the scene is at that moment. Hide or move things first, and put them back afterwards. `post2.py` keeps only what differs from the main picture. If it goes on top of another state, name that one with `on=`
 - `layer(room, name, box, things, ...)` renders those things alone, so the game can move them: the bell, its clapper and rope, the planets, the flag
+- `cover(room, name, box, things, ...)` cuts those things out of the main picture, so the game can put them back in front of something that moves behind them, like the posts and icicles in front of the Cold Store's ice slide
 - `at(point)` and `named(name)` find things, `hidden(things, True)` hides them, `turn(things, point, axis, angle)` turns them
 
 `python build.py belfry --states` renders only these, which takes seconds. It needs the room's full render in `out/`. The results are `site/<room>_<name>.webp`.

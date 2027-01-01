@@ -2,30 +2,33 @@
 import { Cast } from '../../../src/art/cast.js';
 import { X, Y, crowdsFar, pick, puff, rnd } from '../../../src/engine/distance.js';
 import { ctx } from '../../../src/engine/dom.js';
-import { F, T, anim, view } from '../../../src/engine/state.js';
+import { piece } from '../../../src/engine/paint.js';
+import { F, T, anim, img, view } from '../../../src/engine/state.js';
 
-// blocks coming down the slide from the harbour. The board along its near side hides the bottom of them
-const SLIDE = { x0: 1760, y0: 78, x1: 1350, y1: 292 };
+// Blocks coming down the slide from the harbour. Each runs off the end, levels out, and comes to rest in a gap in the stack.
+// The block's picture is as it looks on the slide at "at", by its middle
+const BLOCK = { at: [1516, 176], from: [2081, -130], off: [1325, 281], rest: [1197, 331], lean: 0.5 };
+const easeOut = k => 1 - (1 - k) ** 2;
+function block(t) {
+  const im = img['coldstore_block.webp'],
+    { at, from, off, rest, lean } = BLOCK,
+    down = Math.min(1, t / 1.9) ** 1.6,
+    level = easeOut(Math.max(0, Math.min(1, (t - 1.9) / 0.42))),
+    fade = Math.max(0, Math.min(1, (4.4 - t) / 0.9));
+  if (!im?.naturalWidth || !fade) return;
+  const on = i => from[i] + (off[i] - from[i]) * down + (rest[i] - off[i]) * level,
+    size = view.s * (0.94 + 0.08 * down); // it comes nearer as it comes down
+  ctx.save();
+  ctx.globalAlpha = fade;
+  ctx.translate(X(on(0)), Y(on(1)));
+  ctx.scale(size, size);
+  ctx.rotate(lean * level);
+  ctx.drawImage(im, 1420 - at[0], 80 - at[1]);
+  ctx.restore();
+}
 function far(dt) {
-  const { x0, y0, x1, y1 } = SLIDE,
-    k = ((T % 7) / 1.9) ** 1.6;
-  if (k < 1) {
-    ctx.save();
-    ctx.translate(X(x0 + (x1 - x0) * k), Y(y0 + (y1 - y0) * k));
-    ctx.scale(view.s, view.s);
-    ctx.rotate(Math.atan2(y0 - y1, x0 - x1));
-    ctx.beginPath();
-    ctx.rect(-80, -120, 160, 120);
-    ctx.clip();
-    const g = ctx.createLinearGradient(0, -78, 0, 20);
-    g.addColorStop(0, '#cfeaf6');
-    g.addColorStop(1, '#4f9cc4');
-    ctx.fillStyle = g;
-    ctx.beginPath();
-    ctx.roundRect(-48, -72, 92, 96, 8);
-    ctx.fill();
-    ctx.restore();
-  }
+  block(T % 7);
+  piece('coldstore_slide.webp', [1100, 0]); // the near board, the posts and the icicles, which it goes behind
   crowdsFar(dt);
   puff(1920, 300, '#dfe8ff', 5, 90, 1.2);
 }
@@ -55,6 +58,7 @@ const room_coldstore = {
   w: 2100,
   bg: 'coldstore.webp',
   mid: 'coldstore_mid.webp',
+  extra: ['coldstore_block.webp', 'coldstore_slide.webp'],
   y0: 825,
   y1: 995,
   x0: 130,

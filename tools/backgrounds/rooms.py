@@ -127,8 +127,10 @@ if which=='coldstore':
     S.done('face',M['ice'],.05)
     # the slide that it comes down, from the harbour
     a=Vector((13.5,11.5,9.2)); b=Vector((2.9,9.0,3.5)); d=b-a; n_=d.normalized(); rot=(0,atan2(a.z-b.z,a.x-b.x)*-1,atan2(a.y-b.y,a.x-b.x)); c=(a+b)/2
-    box('sl0',c,(d.length,1.3,.12),M['deck'],rot); [box('sl1',c+Vector((0,q,.22)),(d.length,.1,.5),M['woodb'],rot) for q in(-.68,.68)]
-    for t in(.16,.47,.80): p=a+d*t; box('sl2',p+Vector((0,-.02,.52)),(.95,.95,.9),M['ice'],rot,.05)
+    box('sl0',c,(d.length,1.3,.12),M['deck'],rot); rail=[box('sl1',c+Vector((0,q,.22)),(d.length,.1,.5),M['woodb'],rot) for q in(-.68,.68)]
+    blocks=[]
+    for t in(.16,.47,.80): p=a+d*t; blocks.append(box('sl2',p+Vector((0,-.02,.52)),(.95,.95,.9),M['ice'],rot,.05))
+    hidden(blocks,True)   # the game slides one down, so none of them are in the picture
     for t in(.1,.36,.62,.9):
         p=a+d*t
         for q in(-.6,.6): cyl('sl3',(p.x,p.y+q,0),(p.x,p.y+q,p.z-.05),.09,M['wood'],8)
@@ -154,6 +156,8 @@ if which=='coldstore':
     beater=[cyl('bt',(2.98,1.42,.03),(3.30,1.84,.5),.026,M['wood'],10),lathe('bb',[(.1*sin(k*pi/10),-.1*cos(k*pi/10)) for k in range(11)],(3.33,1.86,.55),M['canvas'],14)]
     end({'train':(-7,3.6,1.4),'hole':(-5.1,1,.1),'crate':(-6.1,1.4,.4),'trough':(-2.2,2.5,.4),'gong':(.25,2.7,1.5),'stove':(3.35,2,.5),'door':(4.5,3,1),'hut':(5.6,3,2.3),'hay':(6.3,.9,.45),'beast':(-.6,4.2,.1),'face':(-1,8,4),'foreman':(5.7,2.4,0),'sky':(1,20,12)})
     if CHANGES:
+        # a block for the slide, and everything that it goes behind: the near board, the posts and the icicles
+        layer('coldstore','block',(1420,80,1620,250),[blocks[2]],spp,pct); cover('coldstore','slide',(1100,0,2100,380),[rail[0]]+named('icl','pk','pkb','pka','ch'),spp,pct); hidden(blocks,True)
         hidden(beater,True); fm=mat('stiff','#a9c4d6','#5f7f98',.35,.3,scale=6,bump=.15,island=0); a=Vector((2.98,1.42,.03)); b=Vector((3.33,1.84,.56)); d=b-a; rot=d.to_track_quat('Z','Y').to_euler(); L=d.length
         lathe('fi',[(0,L),(.035,L*.97),(.085,L*.82),(.105,L*.6),(.08,L*.35),(.03,L*.16),(.02,L*.12)],a,fm,16,rot).scale=(1,1,1); lathe('fe',[(0,0),(.022,0),(0,.012)],a+d*.84+Vector((.02,-.09,.02)),M['ink'],10,(pi/2,0,0)); E3=rot.to_matrix()
         for k in(-1,1): obj('ft',[a+E3@Vector(p) for p in((0,0,L*.17),(k*.13,0,0),(k*.03,0,.03))],[(0,1,2)],fm).modifiers.new('s','SOLIDIFY').thickness=.02
