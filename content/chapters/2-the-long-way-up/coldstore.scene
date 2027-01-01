@@ -1,4 +1,4 @@
-// Cold Halt
+// The Cold Store
 
 # stove (loose) [not propped]
 look [propped]
@@ -22,20 +22,20 @@ use fish
   ulla: ...It is GOOD. Every hour we turn him, he will be dinner by Gratia!
 use pole
   ulla: NO! You open that door for a light, the fire goes out, and then WE go out!
-  tobin: I'll leave it unlit. There's nothing up here that wants lighting anyway.
+  tobin: I'll leave it unlit. There's nothing down here that wants lighting anyway.
 
 # ulla
 talk, use [fed]
-  * Will you be all right up here?
-    ulla: We have a stove, a fish and an ox. In the capital they have not so much.
+  * Will you be all right down here?
+    ulla: We have a stove, a fish and an ox. Upstairs they have not so much.
   * Bye, Miss Brill. (end)
-    ulla: Go down! It is warmer! It is ALWAYS warmer!
+    ulla: Go up! It is warmer! It is ALWAYS warmer!
 talk, use
   set metulla
   * What is that?
-    ulla: That is Dorothy! She pulls the big blocks!
-    tobin: Why's she on the railway line?
-    ulla: Because the train comes, and the rails get warm! It is the only warm thing for ninety miles, and she has found it! She is not stupid! She is only very large!
+    ulla: That is Dorothy! She turns the winch! Everything that goes up, Dorothy has sent it!
+    tobin: Why's she on the rails?
+    ulla: Because the trucks come down with the brakes on, and the rails get warm! It is the only warm thing in the whole store, and she has found it! She is not stupid! She is only very large!
   * How do you get her to move?
     ulla: Nobody gets her to move! She moves for one thing. DINNER. You bang the gong, she comes to the trough!
     tobin: So can you bang the gong?
@@ -43,7 +43,7 @@ talk, use
     set gongknow
   * Could I borrow a saw, for the hay? [hayseen and not sawed]
     ulla: My saw? Nobody has my saw. ...But I tell you what. I have a problem in numbers.
-    ulla: The Halt must write down the weight of the train, and my cousin who does numbers has gone home with a nose. Each truck has blocks. You go and look how many. There are three trucks the same. Each block is four hundredweight.
+    ulla: The Store must write down the weight of what goes up, and my cousin who does numbers has gone home with a nose. Each truck has blocks. You go and look how many. There are three trucks the same. Each block is four hundredweight.
     ulla: You tell me how many hundredweight, I lend you the saw.
     set sum
     * Eighty-four. (end)
@@ -51,16 +51,16 @@ talk, use
       tobin: There's seven blocks on a truck. Three sevens is twenty-one. Four twenty-ones is eighty-four.
       ulla: He did it on his FINGERS! And he has only the ten!
       tobin: I keep a ledger, miss.
-      ulla: Take the saw! And you bring it BACK, because I know what I have lent, and I know how to find you. It is DOWN.
+      ulla: Take the saw! And you bring it BACK, because I know what I have lent, and I know how to find you. It is UP.
       borrow icesaw
     * Seventy-two. (end)
-      ulla: Hm. That is a train with somebody's blocks missing! Go and count them on the truck again!
+      ulla: Hm. That is an order with somebody's blocks missing! Go and count them on the truck again!
     * Ninety-six. (end)
       ulla: Ha! If we had cut so many, I would be sitting down! Go and count them on the truck!
     * I'll go and count. (end)
       ulla: Good! It is a boy who CHECKS!
   * Is it always this cold?
-    ulla: This? This is spring! In winter, you say a word, it falls on the floor! In Gratia we sweep them up and find out who was swearing!
+    ulla: This? This is the warm end! At the back, you say a word, it falls on the floor! In Gratia we sweep them up and find out who was swearing!
   * Bye, Miss Brill. (end)
     ulla: Keep moving your toes! Count them! It should be always the same number!
 use fish
@@ -147,6 +147,7 @@ take, use
 # dorothy
 look [fed]
   tobin: She's having her dinner. She's making a noise like a landslide being happy.
+  tobin: I think she's ready to go. I think she's ready to go to the MOON.
 talk [fed]
   tobin: Good girl, Dorothy.
 use fish
@@ -162,16 +163,19 @@ use scarf
 
 # strain
 use [fed]
-  enter train 420 880
+  ulla: You are on? Hold your hat! DOROTHY! WALK ON!
   run full-speed
+  enter truck 420 880
   sound chug
-  rime: You shifted DOROTHY? Drivers have grown OLD up there.
+  rime: You shifted DOROTHY? Crews have grown OLD down there.
   tobin: She only wanted her dinner.
-  rime: Don't we all, pet. Right. Downhill from here. Four hundred tons of ice, and gravity's got opinions. I'll just touch the brake, and...
+  rime: Don't we all, pet. Right. Next stop, the quay. She's... she's pulling well, isn't she? She's never pulled like THIS. What did you FEED her?
+  tobin: Hay.
+  rime: I'll just touch the brake, and...
   wait 500
   rime: Ah.
   tobin: What's 'ah'?
-  rime: It's froze. It's froze solid, while we were sat there. That's not good. That's the opposite of good, with snow on.
+  rime: It's froze. It's froze solid, while we were sat there. That's not good. That's the opposite of good, with frost on.
   set brakeseen
 
 # iceface
@@ -207,13 +211,13 @@ use icesaw
     set fed
     run ox-lies-down
   sound rumble
-  tobin: The whole ground's shaking. She's coming. She's coming. She's... oh, she's DAINTY.
+  tobin: The whole cave's shaking. She's coming. She's coming. She's... oh, she's DAINTY.
   ulla: The line is clear! In four hundred years nobody has ever cleared the line with MANNERS!
   tobin: Here's your saw, Miss Brill. And the beater. And the line. I dried it.
   return icesaw
   return beater
   settle line
   ulla: He brings them BACK! All three! Hanneke! HANNEKE! Where did you FIND this one?
-  rime: At a WATERFALL!
+  rime: At a LAMP!
   tobin: Can the fish stay? I think it's happy there.
   ulla: The fish has a job now! It is on the payroll!

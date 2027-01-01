@@ -3,6 +3,7 @@
 # enter [not seenfalls]
   set seenfalls
   wait 300
+  tobin: That was MILES. I've run out of city. I've never run out of city before.
   tobin: The Edge-fall. My gran saw it once. She said it was the only thing in Solgram too big to steal.
   tobin: Somebody managed it.
 
@@ -68,21 +69,6 @@ look
 use
   tobin: It's asking for a sol. I can see nothing from here for free.
 
-# signal
-look
-  tobin: A signal lamp. 'Falls Halt. Request stop: show RED.' It's on my round, so it's my job. Sort of.
-  [not glassup] tobin: There's a flame-holder, but the red glass has gone out of it.
-take [glassup]
-  tobin: It's doing its job. I'll fetch it back after.
-take
-  refuse
-use [glassup]
-  tobin: Red glass is in. Now it wants a light.
-use
-  tobin: It needs a red glass and a flame. I've got a pole and a good attitude.
-use pole
-  tobin: It needs to be a LIT pole. I've made that mistake before.
-
 # fsign
 look
   tobin: 'The Edge-fall. Wonder of the Skies.' And underneath: 'temporarily paused'.
@@ -128,10 +114,10 @@ talk
 
 # via
 look
-  tobin: The ice line. Trains come down from the pole with half a glacier on the back, go over the top of the fall, and on to the harbour.
+  tobin: The ice line. Trains come down from the pole with half a glacier on the back, go over the top of the fall, and straight on to the harbour. They don't stop for anybody.
   tobin: That's topside, up there. Hats and parasols. They'll look over the wall at us, but they've never once come down.
 use
-  tobin: It's sixty feet up. I'll wait for the train to come to me.
+  tobin: It's sixty feet up, and the trains don't stop. It'd be a very short career.
 
 # fleft (exit)
 look

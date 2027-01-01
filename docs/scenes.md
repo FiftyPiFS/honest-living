@@ -57,7 +57,7 @@ Join them with `and`, `or`, `not` and brackets: `[has pole and not (fed or aslee
 | `wait 500` | waits, in thousandths of a second |
 | `sound gong`, `music lit` | sounds and tunes are in `src/engine/sound.js` |
 | `enter train 420 880 left` | goes to a room, at x and y, facing left (right if you don't say) |
-| `voyage ship` | shows the travel map |
+| `voyage pipe` | shows the travel map |
 | `walk 1790 850`, `face left` | moves or turns Tobin |
 | `reach 500` | holds his arm out for that long. `reach` alone keeps it out until `lower`. Whatever he's using is in his hand, and goes when he loses it |
 | `hold beater` | puts something else in his hand for the next `reach` |
@@ -121,7 +121,7 @@ Once something has been touched, or the mouse is over it, its name is above the 
 `todo.scene` holds the ledger's to-do page: when an entry shows, what it says, then its hints from vaguest to plainest.
 
 ```
-# hay [at summit and not troughful]
+# hay [at coldstore and not troughful]
 Put something in the trough.
 - The hay's frozen solid. It wants a saw.
 - Ulla will lend her saw if I do her sum.

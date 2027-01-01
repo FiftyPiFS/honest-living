@@ -41,14 +41,17 @@ export const ROUTE = {
     expect chapter 2`,
   two: `
     talk quibb
+    talk quibb > get up to the harbour
+    use stairs                  # no day, so no day pass
     talk pel
     use edge
     use pipepath
     talk marl > tour
-    glass on signal
-    pole on stove
-    litpole on signal
-    expect room summit
+    use fleft
+    glass on calllamp
+    pole on lamp
+    litpole on calllamp
+    expect room coldstore
     look strain
     take scrate
     take hay

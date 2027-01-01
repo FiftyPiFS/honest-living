@@ -44,7 +44,7 @@ function camera(room, dt) {
   view.x = Math.max(0, Math.min(room.w - view.w, camX));
   if (room.bob) view.bob = calm ? 0 : Math.sin(T * 0.8) * 8;
   else view.bob = 0;
-  if (room.shake && !calm) view.y += (Math.sin(T * 31) + Math.sin(T * 47)) * 0.9 * view.s * anim.speed;
+  if (room.shake && !calm) view.y += (Math.sin(T * 31) + Math.sin(T * 47)) * 0.9 * view.s * Math.abs(anim.speed);
 }
 function frame(ms) {
   const dt = Math.min(0.05, (ms - (frame.l || ms)) / 1000);

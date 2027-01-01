@@ -128,7 +128,7 @@ function sched() {
       if (beat % 128 >= 64 && MEL[b8]) tone(mid(MEL[b8] + 12), t, 0.6, 0.08, 'triangle', mus, 0, 1800);
       if (b8 === 60 && Math.random() < 0.5) for (const f of [622, 740, 932]) tone(f, t, 0.9, 0.05, 'triangle', mus);
       beat++;
-      nextT += 0.19 / Math.max(0.45, anim.speed);
+      nextT += 0.19 / Math.max(0.45, Math.abs(anim.speed));
       continue;
     }
     if (tune === 'ship') {

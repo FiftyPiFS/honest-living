@@ -1,8 +1,8 @@
-// The Number Seven: the same in every chapter, unless a chapter says otherwise
+// An ice truck on the incline: the same in every chapter, unless a chapter says otherwise
 
 # tcat
 look
-  tobin: Evidence! How did you get on a moving train?
+  tobin: Evidence! How did you get on a moving truck?
   wait 500
   tobin: She's sat on the coldest thing she could find, and she's looking at me like it's my fault.
 talk
@@ -19,7 +19,7 @@ take
 
 # brake
 take
-  tobin: I think it's better on the train.
+  tobin: I think it's better on the truck.
 
 # salt
 look
@@ -46,7 +46,7 @@ take
 
 # ice
 look
-  tobin: Ice from the pole. It'll be somebody's drink by Gratia. Or somebody's drain.
+  tobin: Ice from the pole. It went down this hill yesterday, and it's going up it today. It's travelled more than I have.
 take
   tobin: It's cold, it's heavy, and by the time I'd got away with it there'd be no evidence. ...No, not you, Evidence. Stay there.
 use
@@ -60,7 +60,7 @@ use
 
 # view
 look
-  tobin: Mountains. Actual mountains. I thought they'd be further apart.
-  tobin: And there's green light in the sky, just hanging there, and nobody charging for it.
+  tobin: That's us. That's the undercity, from the outside. I didn't know you could SEE us.
+  tobin: There's hundreds of windows. And there's one light down there that's brighter than the rest. That's mine.
 take
   tobin: Uncle Maddock always said think big.

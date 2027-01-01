@@ -4,7 +4,7 @@ import { overlay } from '../../../src/engine/covers.js';
 import { HULL, X, Y, flock, lane, seen, skiff } from '../../../src/engine/distance.js';
 import { ctx } from '../../../src/engine/dom.js';
 import { draw, glow, lookAt, pose, scaleAt, sprite, tile } from '../../../src/engine/paint.js';
-import { F, G, T, actor, img, litA, view } from '../../../src/engine/state.js';
+import { F, G, T, actor, anim, img, litA, view } from '../../../src/engine/state.js';
 
 function far(dt) {
   flock(lane(34, 300), 330 + Math.sin(T * 0.3) * 30, 7, 0.8, '#5a3f70');
@@ -76,10 +76,36 @@ const motes = Array.from({ length: 46 }, (_, i) => ({
   p: i * 1.7,
   y: (i * 53) % 420,
 }));
+// a truck on the incline, stopping for the call lamp. anim.truck is how far up the slope it still is; null is not there
+const TRUCK = [560, 420],
+  RAIL = [520, 60];
+const bit = (name, x, y) => {
+  const i = img[name];
+  if (i?.naturalWidth)
+    ctx.drawImage(i, (x - view.x) * view.s, y * view.s - view.y, i.naturalWidth * view.s, i.naturalHeight * view.s);
+};
+function incline() {
+  if (anim.truck !== null) {
+    const x = anim.truck,
+      y = -anim.truck * 0.27;
+    bit('edge_truck.webp', TRUCK[0] + x, TRUCK[1] + y);
+    sprite(Cast.rime, pose('rime', 0.3, {}), 752 + x, 652 + y, 0.66, { bw: 380, shadow: false });
+    bit('edge_rail.webp', ...RAIL); // everything that stands in front of it
+  }
+  if (!G.f.glassup || G.f.back) return;
+  ctx.save();
+  ctx.translate((992 - view.x) * view.s, 458 * view.s - view.y);
+  ctx.scale(view.s, view.s);
+  Cast.oval(ctx, 0, 0, 17, 17, anim.red ? '#ff5a48' : '#8c2a28', 4);
+  Cast.oval(ctx, -5, -6, 4, 3, '#ffb0a0', 0);
+  ctx.restore();
+  if (anim.red) glow(992, 458, 300, 'rgba(255,50,40,.75)', 0.75 + 0.06 * Math.sin(T * 12));
+}
 function behind() {
   draw(img['edge_near_off.webp']);
   draw(img['edge_near_on.webp'], litA);
   if (litA) glow(1310, 325, 330, 'rgba(255,190,90,.6)', litA * (0.5 + 0.05 * Math.sin(T * 11)));
+  incline();
 }
 function front() {
   if (!G.f.crab) {
@@ -191,8 +217,10 @@ const room_edge = {
     ['hole', 'chalk mark', 1600, 495, 130, 190, [1660, 850]],
     ['bench', 'bench', 350, 640, 245, 150, [480, 850]],
     ['crates', 'crates', 130, 605, 170, 200, [320, 860]],
-    ['gap', 'gap in the railing', 720, 615, 210, 110, [830, 850]],
+    ['calllamp', 'call lamp', 950, 415, 145, 365, [930, 850]],
+    ['gap', 'gap in the railing', 740, 615, 210, 110, [830, 850]],
     ['exit', 'way back', 0, 380, 120, 470, [130, 870]],
+    ['incline', 'ice incline', 1100, 560, 140, 170, [1130, 850]],
     ['isles', 'isles', 600, 300, 660, 330, [900, 850]],
   ],
   squalor: {
@@ -209,7 +237,7 @@ const room_edge = {
     huddle: [],
   },
   far,
-  extra: ['cloud_c.webp'],
+  extra: ['cloud_c.webp', 'edge_truck.webp', 'edge_rail.webp'],
   still: airship,
   behind,
   front,

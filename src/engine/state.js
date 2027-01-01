@@ -36,7 +36,7 @@ const anim = {
   quill: 0,
   sit: 0,
   water: 0,
-  trainX: null,
+  truck: null,
   red: 0,
   whaleY: 900,
   happy: 0,

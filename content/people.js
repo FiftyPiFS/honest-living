@@ -30,6 +30,7 @@ const CAST = {
   mossop: { colour: '#b8e8c4', voice: [160, 'sine', 0.09] },
   harbin: { colour: '#b4c4f4', voice: [185, 'triangle', 0.09] },
   parrot: { colour: '#ff8a7a', voice: [620, 'sawtooth', 0.04] },
+  warder: { colour: '#c6c9b8', voice: [150, 'sawtooth', 0.05] },
   nobby: { colour: '#dccaa0', voice: [240, 'triangle', 0.08] },
 };
 const pick = k =>

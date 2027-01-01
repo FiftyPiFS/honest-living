@@ -68,7 +68,7 @@ const ITEMS = {
   beater: {
     name: 'gong beater',
     look: 'The beater for the dinner gong. A bit singed down one side.',
-    owed: ['One gong beater', 'Cold Halt'],
+    owed: ['One gong beater', 'the Cold Store'],
   },
   icesaw: {
     name: 'ice saw',

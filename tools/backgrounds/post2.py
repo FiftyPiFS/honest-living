@@ -9,9 +9,14 @@ def ax(p,sh): a=rd(p)[...,:3]; return cv2.resize(a,(sh[1],sh[0]),interpolation=c
 def fg(name,im,m,k=.8):
     if not (np.clip(m,0,1)*255+.5).astype(np.uint8).any(): return print(name,'has nothing in it, so it was not written')
     web(f'site/{name}.webp',np.dstack([np.clip(im*k,0,1),np.clip(m,0,1)]),88)
+def meet(q,n=90):
+    """a strip whose two ends are blended into each other, because the grain in the rock doesn't come round again"""
+    p=q.copy(); p[...,:3]*=p[...,3:]; k=(.5*(1-np.arange(n,dtype=np.float32)/n))[None,:,None]; l,r=p[:,:n].copy(),p[:,::-1][:,:n].copy(); p[:,:n]=l*(1-k)+r*k; p[:,::-1][:,:n]=r*(1-k)+l*k; p[...,:3]/=np.maximum(p[...,3:],1e-4); return p
 def go(wh):
     if 'market' in wh:   # post.py makes the main pictures
         im=rd('out/market.png')[...,:3]; d=ax('out/market_aux.png',im.shape)[...,2]*45; states('market',lambda z:fin(fog(fog(lift(z,.76),d,(.17,.27,.24),17,34,.46),d,(.27,.23,.18),9.5,17,.12),sat=1.02),im)
+    if 'edge' in wh:     # post.py makes the main pictures
+        states('edge',lambda z:fin(lift(z,.84)),rd('out/edge_on.png')[...,:3]); x0,y0,x1,y1=json.load(open('out/edge_rail.state.json'))['box']; web('site/edge_rail.webp',np.dstack([cv2.imread('site/edge_near_on.webp')[y0:y1,x0:x1].astype(np.float32)/255,rd('out/edge_rail.png')[...,3]]),88)
     if 'falls' in wh:
         for k,g,fc,fs in (('night',.70,(.20,.34,.56),.50),('dusk',.88,(.86,.52,.50),.34)):
             im=rd(f'out/falls_{k}.png')[...,:3]; a=ax('out/falls_aux.png',im.shape); d=a[...,2]*45; im=lift(im,g); far=np.where(d>44,0,d); im=fog(im,far,fc,20,44,fs); im=fin(im,sat=1.15)
@@ -24,22 +29,22 @@ def go(wh):
         n,lab,st,_=cv2.connectedComponentsWithStats(hit); big=lab==1+st[1:,4].argmax(); m=cv2.GaussianBlur(cv2.dilate(big.astype(np.float32),np.ones((7,7))),(0,0),2); web('site/harbour_tram.webp',np.dstack([t,m]),88)
     if 'rock' in wh:
         im=rd('out/rock.png')[...,:3]; a=ax('out/rock_aux.png',im.shape); im=fin(lift(im,.90),sat=1.08); web('site/rock.webp',im); fg('rock_fg',im,a[...,0]); states('rock',lambda z:fin(lift(z,.90),sat=1.08),rd('out/rock.png')[...,:3]); cv2.imwrite('site/rock_mid.webp',np.dstack([cv2.imread('site/rock.webp'),(np.clip((44.6-a[...,2]*45)/3,0,1)*255).astype(np.uint8)]),[cv2.IMWRITE_WEBP_QUALITY,86])
-    for n,g in (('ship',.92),('train',.86)):
+    for n,g in (('ship',.92),('truck',.86)):
         if n in wh:
             q=rd(f'out/{n}.png'); a=ax(f'out/{n}_aux.png',q.shape); al=q[...,3]; im=q[...,:3]; bg=np.array((.75,.7,.55) if n=='ship' else (.5,.35,.2),np.float32); im=im*al[...,None]+bg*(1-al[...,None])*.6
             im=fin(lift(im,g),sat=1.1); web(f'site/{n}.webp',np.dstack([im,al]),88); fg(f'{n}_fg',im,a[...,0]*al)
-            if n=='train':   # the ice on the brake: what it changes, in colour or in how much shows through
-                x0,y0,x1,y1=json.load(open('out/train_brakeice.state.json'))['box']; r=rd('out/train_brakeice.png'); q2=q.copy(); q2[y0:y0+r.shape[0],x0:x0+r.shape[1]]=r; al2=q2[...,3]; t=fin(lift(q2[...,:3]*al2[...,None]+bg*(1-al2[...,None])*.6,g),sat=1.1); d=cv2.GaussianBlur(np.maximum(np.abs(t-im).max(2),np.abs(al2-al)),(0,0),1.2); m=cv2.GaussianBlur(cv2.dilate(np.clip((d-.022)/.03,0,1),np.ones((3,3))),(0,0),1); s_=(slice(y0,y1),slice(x0,x1)); web('site/train_brakeice.webp',np.dstack([t,m*al2])[s_],88)
+            if n=='truck':   # the ice on the brake: what it changes, in colour or in how much shows through
+                x0,y0,x1,y1=json.load(open('out/truck_brakeice.state.json'))['box']; r=rd('out/truck_brakeice.png'); q2=q.copy(); q2[y0:y0+r.shape[0],x0:x0+r.shape[1]]=r; al2=q2[...,3]; t=fin(lift(q2[...,:3]*al2[...,None]+bg*(1-al2[...,None])*.6,g),sat=1.1); d=cv2.GaussianBlur(np.maximum(np.abs(t-im).max(2),np.abs(al2-al)),(0,0),1.2); m=cv2.GaussianBlur(cv2.dilate(np.clip((d-.022)/.03,0,1),np.ones((3,3))),(0,0),1); s_=(slice(y0,y1),slice(x0,x1)); web('site/truck_brakeice.webp',np.dstack([t,m*al2])[s_],88)
     if 'strips' in wh:
-        q=rd('out/train_far.png'); a=ax('out/train_far_aux.png',q.shape); d=a[...,2]*300; m=q[...,3]>.01; lo,hi=np.percentile(d[m],[3,97]); im=fog(lift(q[...,:3],.9),d,(.30,.48,.72),lo+(hi-lo)*.1,hi,.78); w=np.linspace(0,1,q.shape[0],dtype=np.float32)[:,None,None]; web('site/train_far.webp',np.dstack([np.clip(im,0,1),q[...,3]]),80)
-        q=rd('out/train_near.png'); web('site/train_near.webp',np.dstack([lift(q[...,:3],.9),q[...,3]]),82)
+        q=rd('out/truck_far.png'); a=ax('out/truck_far_aux.png',q.shape); d=a[...,2]*300; m=q[...,3]>.01; lo,hi=np.percentile(d[m],[3,97]); im=fog(lift(q[...,:3],.9),d,(.62,.38,.52),lo+(hi-lo)*.1,hi,.34); w=np.linspace(0,1,q.shape[0],dtype=np.float32)[:,None,None]; web('site/truck_far.webp',meet(np.dstack([np.clip(im,0,1),q[...,3]]),50),80)
+        q=rd('out/truck_near.png'); q=meet(q); web('site/truck_near.webp',np.dstack([lift(q[...,:3],.9),q[...,3]]),82)
 
 import math
 CAMS={'std':((0,-11.5,2.9),(0,3,1.75),33),'hi':((0,-11.5,3.0),(0,3,2.35),31),'ter':((0,-11.5,2.9),(0,3,2.15),33),'bel':((0,-11.5,2.9),(0,3,2.35),31)}
 def worldy(d,c):
     p,t,l=CAMS[c]; h,w=d.shape; f=np.array(t,float)-np.array(p); f/=np.linalg.norm(f); r=np.cross(f,[0,0,1]); r/=np.linalg.norm(r); u=np.cross(r,f)
     x=(np.arange(w)+.5-w/2)/w*36/l; y=-(np.arange(h)+.5-h/2)/w*36/l; X,Y=np.meshgrid(x,y); D=np.stack([f[i]+X*r[i]+Y*u[i] for i in range(3)],-1); D/=np.linalg.norm(D,axis=-1,keepdims=True); return p[1]+d*D[...,1], p[2]+d*D[...,2]
-NEW={'cistern':('std',7,.72,1.05,((.12,.26,.26),16,30,.35)),'hock':('std',2.56,.80,1.08,None),'summit':('std',3.7,.92,1.08,None),'dome':('hi',None,.80,1.12,None),'terraces':('ter',3.97,.90,1.12,((.80,.56,.62),20,44,.30)),'clink':('std',4.1,.76,1.06,None),'hall':('hi',3.02,.90,1.1,None),'clocks':('hi',5.35,.80,1.12,None),'drill':('hi',None,.74,1.12,None),'belfry':('bel',5.7,.82,1.12,None)}
+NEW={'cistern':('std',7,.72,1.05,((.12,.26,.26),16,30,.35)),'hock':('std',2.56,.80,1.08,None),'coldstore':('std',3.7,.92,1.08,None),'dome':('hi',None,.80,1.12,None),'terraces':('ter',3.97,.90,1.12,((.80,.56,.62),20,44,.30)),'clink':('std',4.1,.76,1.06,None),'hall':('hi',3.02,.90,1.1,None),'clocks':('hi',5.35,.80,1.12,None),'drill':('hi',None,.74,1.12,None),'belfry':('bel',5.7,.82,1.12,None)}
 def new(k):
     c,Y0,g,sat,fg_=NEW[k]; c='std' if k=='drill' else c; im=rd(f'out/{k}.png')[...,:3]; a=ax(f'out/{k}_aux.png',im.shape); d=a[...,2]*45; im=lift(im,g)
     if fg_: im=fog(im,np.where(d>44.5,0,d),*fg_)

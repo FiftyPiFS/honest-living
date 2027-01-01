@@ -1337,7 +1337,7 @@ import { Cast, INK } from './cast.js';
       }
     c.restore();
   };
-  // The Number Seven, seen from below: engine, ice, van
+  // an ice train, seen from below: engine, ice, van
   Cast.train = (c, t) => {
     const W = x => {
       for (const q of [-46, 46]) {

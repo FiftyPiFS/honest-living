@@ -8,6 +8,7 @@ const chapter = {
   card: ['Chapter two', 'The Long Way Up'],
   scenes: [
     'cistern',
+    'coldstore',
     'dome',
     'edge',
     'falls',
@@ -17,8 +18,7 @@ const chapter = {
     'rock',
     'shared',
     'ship',
-    'summit',
-    'train',
+    'truck',
   ],
   // what is true by the time this chapter begins, so that it can also be started from the title screen
   start() {

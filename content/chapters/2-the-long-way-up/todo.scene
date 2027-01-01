@@ -7,39 +7,44 @@ Find out how you un-cancel a day.
 # scarf [form and not scarf]
 See Aunt Pel before I go.
 
-# go2 [scarf and (at market or at edge)]
-Get to the old Edge-fall.
-- There's a pipe path at the Edge, past the notice, on the far right.
+# up [form and scarf and not glass and not glassup and (at market or at edge)]
+Find a way up to the harbour.
+- The steps are no good without a day pass. Mrs Quibb knows another way.
+- The ice trucks at the Edge go up to the harbour. They stop if the call lamp shows RED, but its red glass is missing.
+- They used to give red glasses away at the old Edge-fall. There's a path along the pipe at the Edge, past the notice, on the far right.
 
-# train [at falls and not back]
-Stop the ice train.
-- It's a request stop. The signal has to show RED.
-- The red glass has gone. Mr Marl gives you a souvenir if you let him do his tour.
-- Put the red glass in the signal, light the pole at Mr Marl's stove, then light the signal.
+# glass [at falls and not glass and not glassup and not back]
+Get a red glass for the call lamp.
+- Mr Marl gives you a souvenir if you let him do his tour.
 
-# ox [at summit and not fed]
-Get Dorothy off the line.
+# truck [(glass or glassup) and (at market or at edge or at falls) and not back]
+Stop an ice truck.
+- The call lamp's at the Edge, by the gap in the railing. It has to show RED.
+- Put the red glass in the call lamp, light the pole at Lamp Seven, then light the call lamp.
+
+# ox [at coldstore and not fed]
+Get Dorothy off the rails, and on to the winch.
 - Ulla says she only moves for dinner. That means the gong AND something in the trough.
 
-# beat [at summit and not propped]
+# beat [at coldstore and not propped]
 Get the gong beater.
 - It's holding the stove shut. Something else will have to do that instead: stiff, and not wood.
 - Things freeze solid the moment they come out of the water here.
 - Take the line from the crate, tie it to the pole, and fish in the hole. Then use the fish on the stove.
 
-# hay [at summit and not troughful]
+# hay [at coldstore and not troughful]
 Put something in the trough.
 - The hay's frozen solid. It wants a saw.
-- Ulla will lend her saw if I do her sum. Look at the Number Seven to count the blocks on a truck.
+- Ulla will lend her saw if I do her sum. Look at the truck to count the blocks.
 - Seven blocks, three trucks, four hundredweight each: eighty-four. Then saw the hay and put it in the trough.
 
-# brake [at train and not thaw]
+# brake [at truck and not thaw]
 Free the brake.
 - Salt melts ice. That barrel's full of brine.
 - Ask Miss Rime if there's anything to carry it in.
 - Use the mug on the barrel, then the brine on the brake.
 
-# brake2 [at train and thaw]
+# brake2 [at truck and thaw]
 Use the brake!
 
 # harb [at harbour and not sail]

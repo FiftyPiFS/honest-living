@@ -1,20 +1,30 @@
-/* Cold Halt */
+/* The Cold Store, under the city */
 import { Cast } from '../../../src/art/cast.js';
 import { X, Y, crowdsFar, pick, puff, rnd } from '../../../src/engine/distance.js';
 import { ctx } from '../../../src/engine/dom.js';
 import { F, T, anim, view } from '../../../src/engine/state.js';
 
+// blocks coming down the slide from the harbour. The board along its near side hides the bottom of them
+const SLIDE = { x0: 1760, y0: 78, x1: 1350, y1: 292 };
 function far(dt) {
-  for (let i = 0; i < 26; i++) {
-    const x = ((i * 91 + T * 5) % 2300) - 100,
-      h = 120 + 70 * Math.sin(i * 1.7 + T * 0.3);
-    const g = ctx.createLinearGradient(0, Y(20), 0, Y(20 + h));
-    const c = i % 3 ? '80,255,190' : '150,140,255';
-    g.addColorStop(0, `rgba(${c},0)`);
-    g.addColorStop(0.6, `rgba(${c},.13)`);
-    g.addColorStop(1, `rgba(${c},0)`);
+  const { x0, y0, x1, y1 } = SLIDE,
+    k = ((T % 7) / 1.9) ** 1.6;
+  if (k < 1) {
+    ctx.save();
+    ctx.translate(X(x0 + (x1 - x0) * k), Y(y0 + (y1 - y0) * k));
+    ctx.scale(view.s, view.s);
+    ctx.rotate(Math.atan2(y0 - y1, x0 - x1));
+    ctx.beginPath();
+    ctx.rect(-80, -120, 160, 120);
+    ctx.clip();
+    const g = ctx.createLinearGradient(0, -78, 0, 20);
+    g.addColorStop(0, '#cfeaf6');
+    g.addColorStop(1, '#4f9cc4');
     ctx.fillStyle = g;
-    ctx.fillRect(X(x), Y(0), 120 * view.s, (h + 30) * view.s);
+    ctx.beginPath();
+    ctx.roundRect(-48, -72, 92, 96, 8);
+    ctx.fill();
+    ctx.restore();
   }
   crowdsFar(dt);
   puff(1920, 300, '#dfe8ff', 5, 90, 1.2);
@@ -40,11 +50,11 @@ function fill(add) {
   );
 }
 
-const room_summit = {
-  name: 'Cold Halt',
+const room_coldstore = {
+  name: 'The Cold Store',
   w: 2100,
-  bg: 'summit.webp',
-  mid: 'summit_mid.webp',
+  bg: 'coldstore.webp',
+  mid: 'coldstore_mid.webp',
   y0: 825,
   y1: 995,
   x0: 130,
@@ -52,7 +62,7 @@ const room_summit = {
   tint: ['rgba(190,225,255,.12)', 'rgba(20,28,84,.36)'],
   rim: '#c4e4ff',
   tune: 'rock',
-  snow: 0.4,
+  snow: 0.3,
   glows: [
     [1523, 720, 130],
     [1590, 520, 80],
@@ -88,9 +98,9 @@ const room_summit = {
     { who: 'ulla', x: 1800, y: 842, s: 0.79, h: 350, pose: () => ({}) },
   ],
   props: [
-    { im: 'summit_fishdoor.webp', at: [1400, 600], when: () => F().propped },
-    { im: 'summit_dinner.webp', at: [570, 600], when: () => F().troughful },
-    { im: 'summit_bite.webp', at: [1850, 640], when: () => F().hayed },
+    { im: 'coldstore_fishdoor.webp', at: [1400, 600], when: () => F().propped },
+    { im: 'coldstore_dinner.webp', at: [570, 600], when: () => F().troughful },
+    { im: 'coldstore_bite.webp', at: [1850, 640], when: () => F().hayed },
   ],
   spots: [
     ['stove', 'stove', 1450, 560, 135, 230, [1500, 870]],
@@ -101,12 +111,14 @@ const room_summit = {
     ['shole', 'fishing hole', 170, 765, 215, 90, [400, 880]],
     ['scrate', 'crate', 90, 690, 125, 110, [260, 890]],
     ['dorothy', 'large hairy thing', 340, 540, 460, 200, [880, 870]],
-    ['strain', 'the Number Seven', 0, 380, 390, 300, [330, 860]],
+    ['strain', 'ice truck', 0, 380, 390, 300, [330, 860]],
+    ['winch', 'winch', 1200, 455, 275, 250, [1290, 860]],
     ['hutdoor', 'hut', 1570, 420, 480, 340, [1640, 870]],
-    ['iceface', 'ice face', 0, 60, 1450, 400, [1200, 860]],
+    ['slide', 'ice slide', 1320, 40, 560, 300, [1400, 860]],
+    ['iceface', 'stacks of ice', 0, 60, 1450, 400, [1200, 860]],
   ],
   far,
   fill,
 };
 
-export { room_summit };
+export { room_coldstore };
