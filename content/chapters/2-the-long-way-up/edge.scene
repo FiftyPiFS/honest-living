@@ -14,12 +14,85 @@ take, use
 # lamp
 use litpole
   tobin: It's as lit as it gets.
+use pole [glassup]
+  reach
+  wait 500
+  sound whoomp
+  lose pole
+  gain litpole quietly
+  wait 400
+  lower
+  tobin: Thank you, Mr Wickes. I'll only be borrowing it.
+
+# calllamp
+use glass
+  reach
+  wait 600
+  lose glass
+  set glassup
+  lower
+  sound get
+  tobin: It fits! 'I SAW THE EDGE-FALL', back to front, in red. Now it wants a flame.
+use pole
+  tobin: It needs to be a LIT pole. I've made that mistake before.
+use litpole [not glassup]
+  tobin: If I light it like that, it'll just be a light. The sign says show RED.
+use litpole
+  face right
+  reach
+  wait 700
+  sound whoomp
+  run red-light
+  wait 900
+  lower
+  tobin: Red as anything. Now what?
+  wait 500
+  sound chug
+  watch 1100
+  run truck-stops
+  sound hiss
+  wait 400
+  tobin: It stopped! It actually stopped! Excuse me, miss! Are you going up to the harbour?
+  rime: DOWN, and then UP! It's a hill, pet! Get on, if you're getting on!
+  lose litpole
+  gain pole quietly
+  run going-down
+  enter truck 420 880
+  run truck-gone
+  rime: Now then. Everything on this truck's either ice or crew. Which are you?
+  tobin: I'm a lamp-boy, miss.
+  rime: Do you melt?
+  tobin: Not so far.
+  rime: Crew, then. Hanneke Rime, brakes. Sit where you like, as long as it's not on the...
+  tobin: Why does the ice go all the way down, if it's only going to come back up?
+  rime: Ssh. There's nine of us on wages.
+  sound brake
+  run short-brake
+  sound hiss
+  wait 500
+  tobin: Was that supposed to happen?
+  rime: No. We're at the Cold Store, near enough, but we're meant to roll in gentle. There's something on the rails.
+  rime: Hop down and see what it is, will you, pet? I'd go, but if I let go of this lever we all go.
+  enter coldstore 380 880
+  tobin: It's so cold my eyelashes have stopped working.
+  tobin: And there IS something on the rails. Something with HAIR.
+use [glassup]
+  tobin: Red glass is in. Now it wants a light.
+use
+  tobin: It needs a red glass and a flame. I've got a pole and a good attitude.
+
+# incline
+use
+  tobin: There's gaps in it I could fall through, and trucks on it that'd help. I need one to stop for me.
 
 # pipepath
 use [not form]
   tobin: I need to see Mrs Quibb first. You don't go anywhere official without a form.
 use [not scarf]
   tobin: I should see Aunt Pel before I go. She'd know if I didn't.
+use [not seenfalls]
+  voyage pipe
+  enter falls 150 870
 use
   enter falls 150 870
 

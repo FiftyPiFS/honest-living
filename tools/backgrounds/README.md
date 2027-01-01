@@ -35,15 +35,15 @@ python post2.py hock
 | Name | Place in the game | Script | Seed | Samples |
 |---|---|---|---|---|
 | market | undercity market | market.py | 4 (default in lib.py) | 34 |
-| edge | the Edge, lamp off and lamp on | edge.py | 11 | 34 |
+| edge | the Edge, lamp off and lamp on, and a truck on the ice incline | edge.py | 11 | 34 |
 | falls | the Edge-fall, night and dusk | falls.py | 21 | 34 |
-| train | ice train: carriage, far strip, near strip | train.py | 31, strips 5 | 40, strips 20 |
+| truck | ice truck on the incline: the truck, far strip, near strip | truck.py | 31, strips 5 | 40, strips 20 |
 | ship | the Second Thoughts | ship.py | 41 | 40 |
 | rock | Cantle Rock | rock.py | 51 | 40 |
 | harbour | the harbour | harbour.py | 71 | 40 |
 | cistern | the Second Cistern | rooms.py | 3 | 34 |
 | hock | Mother Sallow's pawnshop | rooms.py | 5 | 34 |
-| summit | Cold Halt | rooms.py | 8 | 34 |
+| coldstore | the Cold Store | rooms.py | 8 | 34 |
 | dome | inside the observatory | rooms.py | 13 | 34 |
 | terraces | the Upper Terraces | rooms.py | 21 | 34 |
 | clink | the Clink | rooms.py | 34 | 34 |
@@ -70,7 +70,7 @@ Cameras (position, looking at, lens):
 
 | Rooms | Position | Looking at | Lens |
 |---|---|---|---|
-| edge, falls, harbour, ship, rock, train carriage, cistern, hock, summit, clink, drill | 0, -11.5, 2.9 | 0, 3, 1.75 | 33 mm |
+| edge, falls, harbour, ship, rock, truck, cistern, hock, coldstore, clink, drill | 0, -11.5, 2.9 | 0, 3, 1.75 | 33 mm |
 | market | 0, -11.5, 2.9 | 0, 3, 1.55 | 31 mm |
 | dome, hall, clocks | 0, -11.5, 3.0 | 0, 3, 2.35 | 31 mm |
 | terraces | 0, -11.5, 2.9 | 0, 3, 2.15 | 33 mm |
@@ -82,10 +82,10 @@ Don't move a camera: the game's click areas and characters are placed to match. 
 
 Each scene also renders `out/<name>_aux.png` (12 samples, no denoise, raw colour), a data picture:
 
-- Red is distance from the camera, divided by 45. `harbour_d` divides by 200 and `train_far_aux` by 300
+- Red is distance from the camera, divided by 45. `harbour_d` divides by 200 and `truck_far_aux` by 300
 - Green marks objects with `idx=1` (near layer), blue marks `idx=2` (foreground). In market and edge, green holds the foreground
 
-`post.py` does market and edge. `post2.py` does everything else. The steps are:
+`post.py` does market and edge. `post2.py` does everything else, and the small pictures for those two. The steps are:
 
 1. Lift the shadows with a power curve, a different value per room
 2. Add distance haze where a room has it

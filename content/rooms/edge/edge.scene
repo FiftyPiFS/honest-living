@@ -49,7 +49,7 @@ use pole
 
 # pipepath (exit)
 look, use
-  tobin: That goes along the pipe to the old Edge-fall. Nobody goes. There's nothing there. That's what's wrong with it.
+  tobin: That goes along the pipe to the old Edge-fall, out past the city walls. Nobody goes. There's nothing there. That's what's wrong with it.
 
 # notice
 look, use
@@ -96,6 +96,25 @@ use
 # exit (exit)
 look
   tobin: Back to Sump Street. You can smell the buns*.
+
+# calllamp
+look [glassup and not back]
+  tobin: The call lamp for the ice trucks. It's got its red glass in.
+look
+  tobin: A call lamp. 'Ice incline. Goods only. To stop, show RED.' There's a flame-holder, but the red glass has gone out of it.
+take
+  refuse
+use
+  tobin: I don't need to stop a truck today.
+
+# incline
+look
+  tobin: The ice incline. The trucks go down it to the Cold Store, right under the city, and then they go all the way up it to the quay.
+  tobin: Somebody upstairs has ice in their drink, and they've never once wondered how it got there.
+take
+  tobin: It's holding up a hill.
+use
+  tobin: I'm not walking up that. It's all gaps.
 
 # isles
 look

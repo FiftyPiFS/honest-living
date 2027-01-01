@@ -32,7 +32,7 @@ def grad(name,w,h,stops,stars=0,aur=0,q=90):
     for _ in range(stars):
         px,py=r.integers(4,w-4),int(r.random()**1.4*h*.62); b=r.random()**3; cv2.circle(im,(int(px),py),1 if b<.6 else 2,tuple(float(v) for v in (hx('#eaf2ff')*(.45+.55*b))),-1,cv2.LINE_AA)
     im+=r.normal(0,.004,(h,w,1)); cv2.imwrite(f'site/{name}.webp',(np.clip(im,0,1)*255).astype(np.uint8),[cv2.IMWRITE_WEBP_QUALITY,q])
-grad('sky_train',2100,1080,[(0,'#080d2c'),(.35,'#13235a'),(.6,'#3a64a0'),(.75,'#7fb0cc')],420,1)
+grad('sky_truck',2100,1080,[(0,'#2c2658'),(.3,'#5a3f86'),(.55,'#b0608f'),(.8,'#ff9a72'),(1,'#ffc98a')])
 grad('sky_ship',2100,1080,[(0,'#2f86b8'),(.32,'#62b7cf'),(.55,'#b9e2d6'),(.68,'#ffeec6'),(1,'#ffe0a8')])
 strip('cloud_a',2800,760,4,11,.62,'#fff3e2','#e6cdb4','#9db4cb')
 strip('cloud_b',3200,620,5,23,.50,'#fffaf0','#f2d9ba','#7f9fc0')

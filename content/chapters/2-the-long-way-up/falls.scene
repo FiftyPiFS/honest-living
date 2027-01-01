@@ -53,56 +53,6 @@ use pole
 use
   go marl-talk
 
-# signal
-use glass
-  reach
-  wait 600
-  lose glass
-  set glassup
-  lower
-  sound get
-  tobin: It fits! 'I SAW THE EDGE-FALL', back to front, in red. Now it wants a flame.
-use litpole [not glassup]
-  tobin: If I light it like that, it'll just be a light. The sign says show RED.
-  marl: Red for stop! Anything else, and they wave!
-use litpole
-  face right
-  reach
-  wait 700
-  sound whoomp
-  run red-light
-  wait 900
-  lower
-  tobin: Red as anything. Now what?
-  sound chug
-  marl: Now you hear THAT.
-  run train-pulls-up
-  sound hiss
-  wait 300
-  marl: She's stopped! She's actually STOPPED! Somebody's getting ON! Here! At MY waterfall!
-  tobin: Thank you, Mr Marl! I'll be back!
-  marl: Everybody says that! ...You've got my glass, though, so you might!
-  lose litpole
-  gain pole
-  voyage train
-  run train-gone
-  enter train 420 880
-  rime: OI. Everything on this train's either ice or crew. Which are you?
-  tobin: I'm a lamp-boy, miss.
-  rime: Do you melt?
-  tobin: Not so far.
-  rime: Crew, then. Hanneke Rime, brakes. Sit where you like, as long as it's not on the...
-  sound brake
-  run short-brake
-  sound hiss
-  wait 500
-  tobin: Was that supposed to happen?
-  rime: No. That was Cold Halt, top of the pass. We don't stop there. Nobody stops there. There's a hut and a hole.
-  rime: Hop down and see what's on the line, will you, pet? I'd go, but if I let go of this lever we all go.
-  enter summit 380 880
-  tobin: It's so cold my eyelashes have stopped working.
-  tobin: And there's something on the line. Something with HAIR.
-
 # fsign
 look
   tobin: 'The Edge-fall. Wonder of the Skies.' And underneath: 'temporarily paused'.
@@ -163,7 +113,7 @@ use
   enter edge 1930 870 left
 
 == marl-talk [back]
-  marl: You're back! I fetched my glass in. You've left a lovely light up there, mind.
+  marl: You're back! And so's my glass! It came down off the viaduct this morning on a bit of string. 'With thanks, H. Rime.'
   tobin: Mr Marl, I've got the key.
   marl: What key?
   tobin: THE key.
@@ -196,8 +146,12 @@ use
     tobin: I'll bring it back anyway. I'm on a run.
   * Why are you still here?
     marl: Well, somebody's got to be. What if it came back, and there was nobody in?
-  * How do I catch the ice train?
-    marl: Falls Halt! Request stop! Hang a red light on that post, and she'll pull up on the viaduct, sweet as you like.
-    marl: Only the red glass fell out. And I'm not allowed to touch railway property. And nobody's wanted to get off here since there stopped being a here.
+  * Does the ice train stop here?
+    marl: It never has, son. Straight over the top and on to the harbour. The drivers used to wave.
+  * Have you got a red glass? [not glass]
+    tobin: It's for the call lamp at the Edge. It's got to show red, or the trucks won't stop.
+    marl: I've got three! But I can't just GIVE you one. They come with the tour.
+    wait 400
+    marl: If anybody wanted the tour.
   * Bye, Mr Marl. (end)
     marl: Tell your friends! ...Tell anyone, really.

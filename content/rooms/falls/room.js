@@ -1,7 +1,7 @@
 /* The Edge-fall */
 import { Cast } from '../../../src/art/cast.js';
 import { X, Y, crowdsFar, flock, lane, pick, puff, rnd, seen } from '../../../src/engine/distance.js';
-import { ctx, cv } from '../../../src/engine/dom.js';
+import { calm, ctx, cv } from '../../../src/engine/dom.js';
 import { glow } from '../../../src/engine/paint.js';
 import { F, G, T, anim, img, view } from '../../../src/engine/state.js';
 
@@ -131,42 +131,20 @@ function water(dt) {
     ctx.restore();
   }
 }
-function signalLamp() {
-  if (G.f.glassup && !G.f.back) {
-    ctx.save();
-    ctx.translate((1567 - view.x) * view.s, 372 * view.s - view.y);
-    ctx.scale(view.s, view.s);
-    Cast.oval(ctx, 0, 0, 21, 21, anim.red ? '#ff5a48' : '#8c2a28', 5);
-    Cast.oval(ctx, -6, -7, 5, 4, '#ffb0a0', 0);
-    ctx.restore();
-    if (anim.red) glow(1567, 372, 330, 'rgba(255,50,40,.75)', 0.75 + 0.06 * Math.sin(T * 12));
-  }
-  if (anim.trainX !== null) {
-    ctx.save();
-    ctx.beginPath();
-    ctx.rect(0, 0, cv.width, 122 * view.s - view.y);
-    ctx.clip();
-    ctx.translate((anim.trainX - view.x) * view.s, 112 * view.s - view.y);
-    ctx.scale(view.s * 0.78, view.s * 0.78);
-    Cast.train(ctx, anim.trainX * 0.02);
-    ctx.restore();
-    glow(anim.trainX - 90, 82, 170, 'rgba(255,230,150,.7)', 0.8);
-    for (let i = 0; i < 7; i++) {
-      const k = (T * 0.6 + i / 7) % 1;
-      ctx.globalAlpha = 0.35 * (1 - k);
-      ctx.fillStyle = '#dfe8ff';
-      ctx.beginPath();
-      ctx.arc(
-        (anim.trainX - 55 + k * 150 - view.x) * view.s,
-        (30 - k * 60) * view.s - view.y,
-        (12 + k * 34) * view.s,
-        0,
-        7,
-      );
-      ctx.fill();
-    }
-    ctx.globalAlpha = 1;
-  }
+// the ice trains, which come down from the pole and go straight over
+function iceTrain() {
+  const x = calm ? 9999 : lane(-120, 2100, 7200);
+  if (!seen(x, 500)) return;
+  ctx.save();
+  ctx.beginPath();
+  ctx.rect(0, 0, cv.width, 122 * view.s - view.y);
+  ctx.clip();
+  ctx.translate(X(x), Y(112));
+  ctx.scale(view.s * 0.78, view.s * 0.78);
+  Cast.train(ctx, x * 0.02);
+  ctx.restore();
+  glow(x - 90, 82, 170, 'rgba(255,230,150,.7)', 0.8);
+  puff(x - 55, 30, '#dfe8ff', 6, 90, 1.1);
 }
 function spray() {
   ctx.fillStyle = '#fff';
@@ -222,7 +200,6 @@ const room_falls = {
     ['stove', 'stove', 480, 650, 90, 160, [560, 870]],
     ['ticket', 'ticket booth', 70, 390, 380, 420, [270, 860]],
     ['scope', 'telescope', 760, 610, 130, 190, [880, 860]],
-    ['signal', 'signal lamp', 1480, 300, 175, 510, [1500, 865]],
     ['fsign', 'sign', 1110, 610, 300, 85, [1250, 860]],
     ['heap', 'rubbish', 1640, 710, 165, 100, [1660, 870], () => !G.f.wet],
     ['sluice', 'sluice wheel', 1820, 530, 220, 290, [1800, 870]],
@@ -247,7 +224,7 @@ const room_falls = {
   fill,
   extra: ['water.webp'],
   behind: dt => G.f.wet && water(dt),
-  middle: signalLamp,
+  middle: iceTrain,
   last: () => G.f.wet && spray(),
 };
 

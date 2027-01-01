@@ -249,9 +249,9 @@ const Hand = (() => {
 
   // ---- marks on the floor: a chalk cross until he gets there, and whatever the floor is made of
   const KIND = {
-    summit: 'snow',
+    coldstore: 'snow',
     rock: 'snow',
-    train: 'snow',
+    truck: 'dust',
     market: 'muck',
     edge: 'muck',
     cistern: 'muck',

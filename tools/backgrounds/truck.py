@@ -52,42 +52,66 @@ if 'wagon' in which or STATES:
     crate((4.6,-4.2,0),(1,.9,.8),M['wood'],.25,2); lathe('snc',[(0,.16),(.4,.12),(.62,0)],(4.6,-4.2,.82),M['snow'],14,idx=2)
     light('SUN',(0,0,0),'#b6ccff',2.6,.08).rotation_euler=Euler((radians(52),0,radians(32))); light('AREA',(0,-7,6),'#9fb2f0',700,7,(0,2,.5)); light('AREA',(-2,7,4),'#8fd0ff',700,5,(-2,1.5,.8)); world((.22,.3,.5),.7)
     cam((0,-11.5,2.9),(0,3,1.75),33,W,H)
-    dump('train',{'rime':(4.55,1.3,0),'brake':(bx,by-.2,1.35),'barrel':(1.95,1.4,.95),'mail':(-2.35,1.1,.4),'fish':(-3.35,1.6,.65),'icetop':(-5.7,2,2.13),'icetop2':(-.35,2,2.07),'van':(vx,vy-1,1.4),'door':(vx+.72,vy-.9,1),'chim':(vx+1.3,vy+.2,4.0),'lant':(-4.3,1.4,2),'edge':(0,3.25,0)})
+    dump('truck',{'rime':(4.55,1.3,0),'brake':(bx,by-.2,1.35),'barrel':(1.95,1.4,.95),'mail':(-2.35,1.1,.4),'fish':(-3.35,1.6,.65),'icetop':(-5.7,2,2.13),'icetop2':(-.35,2,2.07),'van':(vx,vy-1,1.4),'door':(vx+.72,vy-.9,1),'chim':(vx+1.3,vy+.2,4.0),'lant':(-4.3,1.4,2),'edge':(0,3.25,0)})
     # the ice on the brake thaws, so it is left out of the main render. The mountains move behind it, so it has to be see-through
     ice_=named('ic','ifz'); hidden(ice_,True)
-    if not STATES: shoot(ROOT+'/out/train.png',spp,pct); aux2(ROOT+'/out/train_aux.png',pct)
-    hidden(ice_,False); state('train','brakeice',(1440,540,1650,720),spp,pct)
+    if not STATES: shoot(ROOT+'/out/truck.png',spp,pct); aux2(ROOT+'/out/truck_aux.png',pct)
+    hidden(ice_,False); state('truck','brakeice',(1440,540,1650,720),spp,pct)
 def strip(name,L,rx,ry,z0,build,sky_=None,transp=False):
     s=reset(); lib._m.clear(); R.seed(5); M=mats(); build(M,L); s.render.film_transparent=transp
     c=D.cameras.new('c'); c.type='ORTHO'; c.ortho_scale=L; c.clip_end=900; o=D.objects.new('c',c); bpy.context.collection.objects.link(o); hh=L*ry/rx; o.location=(0,-120,z0+hh/2); o.rotation_euler=(pi/2,0,0); s.camera=o; s.render.resolution_x=rx; s.render.resolution_y=ry
     shoot(ROOT+f'/out/{name}.png',max(16,spp//2),pct)
 def P(x,L,k,seed,o=6):
     a=2*pi*x/L; r=L*k/(2*pi); return noise.fractal(Vector((r*cos(a),r*sin(a),seed)),1,2,o)
+# What goes past. The truck climbs to the right up the outside of the cliff, and the picture is level with the truck, so everything that stands upright leans
+LEAN=tan(radians(9))
+def leaning(objs,z0=0):
+    bpy.context.view_layer.update(); k=Matrix.Identity(4); k[0][2]=LEAN; k[0][3]=-LEAN*z0
+    for o in objs:                                                     # the points themselves, because an object can turn and stretch but not lean
+        if o.type in ('MESH','CURVE','FONT'): o.data.transform(o.matrix_world.inverted()@k@o.matrix_world)
+        else: o.location=k@o.location
+def wrapped(L,x): return [x+k for k in(-L,0,L) if -L/2-6<x+k<L/2+6]   # whatever hangs over one end has to come in at the other
 if 'far' in which:
-    s=reset(); lib._m.clear(); R.seed(5); M=mats(); L=80; s.render.film_transparent=True
-    def Q(x,y,k,seed,o): a=2*pi*x/L; r=L*k/(2*pi); return Vector((r*cos(a),r*sin(a),y*k+seed))
-    def fz(u,v):
-        x=-L/2-3+(L+6)*u; y=96*v; g=0;amp=1;k=.055;w=1
-        for o in range(7):
-            n=1-abs(noise.noise(Q(x,y,k,o*7.7,1))*1.6); n=max(0,n)**2*w; g+=n*amp; w=min(1,n*1.6); amp*=.5; k*=2.03
-        env=.10+.9*min(1,v*1.25)**1.3; return (x,y,g*10.5*env-7*(1-env)-1.5)
-    m=D.materials.new('mtn'); m.use_nodes=True; n=m.node_tree.nodes; l=m.node_tree.links; p=[x for x in n if x.type=='BSDF_PRINCIPLED'][0]; ge=n.new('ShaderNodeNewGeometry'); sp=n.new('ShaderNodeSeparateXYZ'); l.new(ge.outputs['Normal'],sp.inputs[0]); nz=n.new('ShaderNodeTexNoise'); nz.inputs['Scale'].default_value=.9; nz.inputs['Detail'].default_value=8; tc=n.new('ShaderNodeTexCoord'); l.new(tc.outputs['Object'],nz.inputs['Vector'])
-    ad=n.new('ShaderNodeMath'); ad.operation='MULTIPLY_ADD'; ad.inputs[1].default_value=.35; l.new(nz.outputs[0],ad.inputs[0]); l.new(sp.outputs[2],ad.inputs[2]); cr=n.new('ShaderNodeValToRGB'); cr.color_ramp.elements[0].position=.58; cr.color_ramp.elements[1].position=.74; cr.color_ramp.elements[0].color=(*hexc('#4a4f7c'),1); cr.color_ramp.elements[1].color=(*hexc('#eaf1ff'),1); l.new(ad.outputs[0],cr.inputs[0]); l.new(cr.outputs[0],p.inputs['Base Color']); p.inputs['Roughness'].default_value=.85
-    surf('mt',fz,900,620,m)
-    light('SUN',(0,0,0),'#cfe0ff',3.6,.05).rotation_euler=Euler((radians(62),0,radians(52))); world((.18,.26,.55),.75)
-    rx,ry=3200,1080; c=D.cameras.new('c'); c.type='ORTHO'; c.ortho_scale=L; c.clip_end=900; o=D.objects.new('c',c); bpy.context.collection.objects.link(o); t=radians(13); o.rotation_euler=(pi/2-t,0,0); tgt=Vector((0,48,17.5)); o.location=tgt-Vector((0,cos(t),-sin(t)))*200; s.camera=o; s.render.resolution_x=rx; s.render.resolution_y=ry
-    shoot(ROOT+'/out/train_far.png',max(16,spp//2),pct); 
-    aux(ROOT+'/out/train_far_aux.png',300,pct)
+    def far(M,L):
+        q=random.Random(7); rk=mat('cliff','#8d6f86','#3f3054',.9,scale=.5,bump=.9,bscale=1.2,island=.1,grime='#4a4f4a'); win=emis('fw','#ffc46a',6); roofs=[mat('fr%d'%i,a,b,.85,scale=2,bump=.3) for i,(a,b) in enumerate((('#5b4a66','#2f2744'),('#6f4f52','#3a2836'),('#4f5f6a','#2a3344')))]
+        top=lambda x: 23+3.2*P(x,L,.06,2)+1.2*P(x,L,.3,5)
+        surf('cf',lambda u,v:((x:=-L/2-6+(L+12)*u),12-5*P(x,L,.10,1+v*1.6)-1.6*P(x,L,.5,3+v*7)-2*v,-4+(top(x)+4)*v),620,190,rk)
+        for i in range(74):                                            # the undercity, hanging on
+            x0=q.uniform(-L/2,L/2); z=q.uniform(1.5,21); w,h,d=q.uniform(1.6,3.6),q.uniform(1.6,3.8),2.6; y=q.uniform(1.6,4.6)-z*.02; c=q.choice(roofs); t=q.uniform(-.03,.03); wn=[(q.choice((-.28,0,.28))*w,q.uniform(-.25,.28)*h) for _ in range(q.choice((1,1,2,3)))]; lit=q.random()<.8; r_=q.uniform(.15,.3)*q.choice((1,-1)); side=q.choice((-1,1))
+            for x in wrapped(L,x0):
+                box('fh',(x,y,z+h/2),(w,d,h),c,(0,t,0),.03); box('fo',(x,y-.15,z+h+.12),(w*1.16,d*1.15,.16),roofs[(i+1)%3],(0,r_*.5,0),.02)
+                for a,b in wn: box('fw',(x+a,y-d/2-.03,z+h/2+b),(.34,.06,.46),win if lit else M['dark'],(0,t,0),0)
+                for e in(-1,1): cyl('fs',(x+e*w*.4,y-d*.4,z),(x+e*w*.3,y+1.6,z-1.7),.07,M['wood'],6)
+                if i%3==0: cyl('fc',(x+w*.3,y,z+h),(x+w*.3,y,z+h+1.0),.1,M['iron'],8)
+                if i%4==0: box('fl',(x+side*(w*.5+.9),y-.4,z+.2),(1.9,1.0,.08),M['deck'],bevel=0); tube('fv',[(x+side*w*.5,y-.8,z+1.0),(x+side*(w*.5+1.8),y-.8,z+1.0)],.025,M['iron'])
+        for z0,r_ in((8.5,.42),(16.8,.3)):                              # the pipes go all the way along
+            tube('fp',[(x,.6+.3*sin(2*pi*3*x/L),z0+.5*sin(2*pi*2*x/L)) for x in [-L/2-8+(L+16)*k/24 for k in range(25)]],r_,M['iron'])
+        leaning([o for o in D.objects if o.type!='CAMERA'],8)
+        light('SUN',(0,0,0),'#ffa476',2.3,.1).rotation_euler=Euler((radians(70),0,radians(-38))); light('SUN',(0,0,0),'#8f8fe0',.9,.2).rotation_euler=Euler((radians(40),0,radians(30))); world((.24,.20,.40),.7)
+    strip('truck_far',80,3200,1080,0,far,transp=True); aux(ROOT+'/out/truck_far_aux.png',300,pct)
 if 'near' in which:
     def near(M,L):
-        def g(u,v): x=-L/2-2+(L+4)*u; return (x,10-9*v,1.35+.9*P(x,L,.12,4,6)-3.2*v+.12*P(x,L,.9,8,4))
-        surf('gs',g,400,24,M['snow'])
-        for i in range(11): 
-            x=-L/2+(i+.5)*L/11+R.uniform(-1,1); h=R.uniform(.7,2.2); box('ib',(x,7.0,.85+h/2),(R.uniform(.8,2.2),1.2,h),M['ice'],(R.uniform(-.2,.2),R.uniform(-.2,.2),R.random()),.12,.2)
-        for i in range(4):
-            x=-L/2+(i+.5)*L/4; cyl('tp',(x,4,0),(x,4,7.6),.12,M['wood'],10); box('ta',(x,3.9,7.1),(1.7,.12,.13),M['wood']); box('ta',(x,3.9,6.6),(1.3,.12,.12),M['wood']); [lathe('is',[(0,0),(.07,0),(.07,.16),(0,.2)],(x+q,3.9,7.17),M['copper'],8) for q in(-.7,.7)]; lathe('sc',[(0,.14),(.2,.05),(.24,0)],(x,4,7.55),M['snow'],10)
-            for z,q in((7.3,.7),(6.75,-.5)):
-                a=(x+q,3.9,z); b=(x+q+L/4,3.9,z); tube('wr',[a,((a[0]+b[0])/2,3.9,z-.75),b],.022,M['dark'])
-                if i==3: tube('wr',[(a[0]-L,3.9,z),((a[0]+b[0])/2-L,3.9,z-.75),(b[0]-L,3.9,z)],.022,M['dark'])
-        light('SUN',(0,0,0),'#c4d6ff',2.8,.05).rotation_euler=Euler((radians(52),0,radians(38))); world((.2,.3,.55),.7)
-    strip('train_near',34,3400,1080,-2.6,near,transp=True)
+        q=random.Random(3)
+        def g(u,v): x=-L/2-2+(L+4)*u; return (x,10-9*v,1.35+.5*P(x,L,.12,4,6)-3.2*v+.22*P(x,L,.9,8,4))
+        surf('gs',g,400,24,M['rock']); made=[]
+        for i in range(4):                                              # lamps, and everybody's washing hung between them
+            x=-L/2+(i+.5)*L/4
+            for X_ in wrapped(L,x):
+                made+=[cyl('tp',(X_,4,0),(X_,4,7.2),.12,M['wood'],10),box('ta',(X_+.5,3.9,6.9),(1.5,.12,.13),M['wood'])]
+                was=set(D.objects); lantern((X_+1.05,3.85,5.95),M['lamp'],M['iron'],1.7,70,hang=(X_+1.05,3.9,6.8)); made+=list(set(D.objects)-was)
+            if i%2==0:
+                sag=lambda t: 6.1-1.5*t*(1-t)*2
+                hung=[(.14+.15*k+q.uniform(-.02,.02),q.uniform(.55,.95),q.uniform(.8,1.5),q.choice('red cloth cream canvas'.split())) for k in range(5)]
+                for X_ in wrapped(L,x):
+                    made.append(tube('wr',[(X_+L/4*t,3.9,sag(t)) for t in(0,.25,.5,.75,1)],.02,M['dark']))
+                    for t,w,h,m in hung:
+                        xx=X_+L/4*t; made.append(surf('wsh',lambda u,v,xx=xx,w=w,h=h,t=t:(xx+w*(u-.5)+.05*sin(v*4),3.88+.09*sin(u*9+v*3),sag(t)-h*v-.03*sin(u*7)),14,12,M.get(m) or M['cloth']))
+        for i in range(9):
+            x=-L/2+(i+.5)*L/9+q.uniform(-1,1); k=i%3; h=q.uniform(.7,1.1)
+            z=g((x+L/2+2)/(L+4),1/3)[2]-.06
+            if k==0: made.append(box('ib',(x,7.0,z+h/2),(1.0,1.0,h),M['ice'],(0,0,q.random()),.08))
+            elif k==1: barrel((x,7.0,z),M['wood'],M['iron'],1.1,.42)
+            else: crate((x,7.0,z),(1.1,.9,.9),M['wood'],q.random())
+        leaning(made,1)
+        light('SUN',(0,0,0),'#ffb088',2.0,.05).rotation_euler=Euler((radians(60),0,radians(-38))); light('SUN',(0,0,0),'#8f8fe0',1.0,.2).rotation_euler=Euler((radians(40),0,radians(30))); world((.24,.20,.42),.7)
+    strip('truck_near',34,3400,1080,-2.6,near,transp=True)

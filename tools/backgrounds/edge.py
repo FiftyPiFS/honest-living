@@ -1,5 +1,6 @@
 import sys, os; sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from lib import *
+import lib2
 pct=int(sys.argv[1]); spp=int(sys.argv[2]); which=sys.argv[3:] or ['off','on']
 s=reset(); W,H=2100,1080; R.seed(11)
 stone=mat('stone','#9a8784','#54485a',.85,scale=2.2,bump=.6,bscale=7,island=.28,grime='#43503f')
@@ -111,7 +112,7 @@ def rail(x0,x1):
     while k<=x1+.01: S.box((k,2.95,.55),(.05,.05,1.1),(R.uniform(-.03,.03),R.uniform(-.04,.04),0)); k+=.42
     S.done('rl',iron,.006); tube('rt',[(x0-.05,2.95,1.1),((x0+x1)/2,2.95,1.07),(x1+.05,2.95,1.1)],.035,iron); tube('rb',[(x0-.05,2.95,.35),(x1+.05,2.95,.35)],.02,iron)
 rail(-6.5,-2.5); rail(-.9,3.6); tube('rg',[(-2.45,2.95,1.0),(-1.7,2.95,.55),(-.95,2.95,1.0)],.025,rope)
-box('sg',(-1.7,2.9,.62),(.9,.04,.34),wood,(0,.1,0)); text('MIND THE\nABYSS',(-1.7,2.87,.62),.125,cream,(pi/2,.1,0),lead=.9)
+box('sg',(-1.7,2.9,.62),(.9,.04,.34),wood,(0,.1,0)); railwords=[text('MIND THE\nABYSS',(-1.7,2.87,.62),.125,cream,(pi/2,.1,0),lead=.9)]
 # bench, junk
 box('bs',(-4.2,2.2,.45),(1.5,.42,.07),wood,(0,.02,0),j=.01); box('bb',(-4.2,2.42,.85),(1.5,.06,.28),wood,(.15,.02,0),j=.01)
 for q in(-.6,.6): box('bl',(-4.2+q,2.2,.22),(.08,.38,.44),iron)
@@ -127,6 +128,32 @@ lathe('wx',[(0,-.02),(.1,-.02),(.11,0),(.09,.02),(0,.025)],(nx_+.3,y,nz_-.56),wa
 lathe('dh',[(0,0),(.17,0)],(4.62,2.66,1.35),dark,20,(pi/2,0,0)); lathe('dr',[(.17,0),(.22,0),(.21,.05),(.17,.05)],(4.62,2.69,1.35),chalk,20,(pi/2,0,0))
 for a in(.7,-.7): box('cx',(4.62,2.66,1.35),(.9,.02,.045),chalk,(0,a,0),0)
 text('No. 7',(4.62,2.66,1.93),.17,chalk); text('DRILL HERE',(4.62,2.66,.82),.125,chalk)
+# the ICE INCLINE: a trestle up the outside of the cliff, from the cold store to the quay. Trucks stop at the gap if the lamp shows red
+def line_(x): return -.12+.27*(x+1.7)
+iy=4.7; S=Soup()
+for q in(-.5,.5): S.box((-1.2,iy+q,line_(-1.2)-.1),(13,.1,.14),(0,-atan(.27),0))
+S.done('ir',iron,.01); S=Soup()
+for k in range(21): x=-7.2+k*.6; S.box((x,iy,line_(x)-.22),(.16,1.5,.1),(0,-atan(.27),0))
+for k in range(7):
+    x=-6.6+k*1.75
+    for q in(-.55,.55): S.box((x,iy+q*1.15,line_(x)-3.3),(.15,.15,6.2),(q*.06,0,0))
+    if k<6:
+        for z in(-1.0,-2.9): S.box((x+.87,iy-.7,line_(x+.87)+z-.35),(2.5,.07,.12),(0,(-.72 if z>-2 else .5),0))
+S.done('it',wood,.012)
+tube('ic',[(-7.5,iy,line_(-7.5)+.04),(5.5,iy,line_(5.5)+.04)],.022,iron)
+S=Soup(); [S.box((-2.35+i*.27,3.85,-.05),(.25,1.35,.07),(0,0,random.Random(i).uniform(-.02,.02))) for i in range(6)]; S.done('id',wood,.01)        # planks across to it
+gx,gy=-.42,2.7; lathe('ib',[(0,0),(.2,0),(.2,.08),(.1,.16),(.055,.3),(.05,2.5),(.09,2.6),(0,2.7)],(gx,gy,0),iron,12); box('il',(gx,gy-.08,2.36),(.4,.3,.46),iron); lathe('ig',[(.12,0),(.165,0),(.165,.1),(.12,.1),(.12,0)],(gx,gy-.22,2.38),brass,20,(pi/2,0,0)); lathe('ih',[(0,0),(.12,0)],(gx,gy-.24,2.38),dark,20,(pi/2,0,0))
+box('is',(gx+.12,gy-.12,1.62),(1.06,.04,.5),paper,(0,.02,0)); railwords+=[text('ICE INCLINE',(gx+.12,gy-.15,1.75),.135,ink,(pi/2,.02,0)), text('goods only\nto stop, show RED',(gx+.12,gy-.15,1.53),.095,ink,(pi/2,.02,0),lead=.95)]
+# an empty truck, rendered by itself so that it can come down and stop
+def truck():
+    x0=-1.7; z=line_(x0); o=[]
+    S=Soup(); [S.box((x0-1.25+i*.28,iy,z+.78),(.27,1.45,.09)) for i in range(10)]; o.append(S.done('kd',wood,.01))
+    o.append(box('kb',(x0,iy-.66,z+.66),(2.85,.1,.18),iron)); o.append(box('kb2',(x0-1.05,iy-.66,z+.28),(.12,.1,.7),iron)); o.append(box('kb3',(x0+1.05,iy-.66,z+.52),(.12,.1,.3),iron))
+    for q,h in((-1.0,-.02),(1.0,.5)): o.append(lathe('kw',[(0,-.05),(.2,-.05),(.22,.05),(0,.05)],(x0+q,iy-.6,line_(x0+q)+.2),iron,18,(pi/2,0,0)))
+    for q in(-1.3,1.3): o.append(box('ks',(x0+q,iy-.62,z+1.25),(.1,.1,.95),wood))
+    o.append(tube('kc',[(x0-1.3,iy-.66,z+1.62),(x0,iy-.72,z+1.36),(x0+1.3,iy-.66,z+1.62)],.025,iron)); o.append(box('kn',(x0+.55,iy-.74,z+.68),(1.0,.03,.24),paper)); o.append(text('ICE  No.7',(x0+.55,iy-.76,z+.68),.15,ink))
+    for q,h in((-.95,.86),(.02,.78)): o.append(box('kz',(x0+q,iy+.05,z+.83+h/2),(.9,1.0,h),lib2.mats()['ice'],(0,0,q*.05),.05))
+    return [q for q in o if q]
 # foreground
 lathe('fp',[(.8,0),(.8,.3),(.62,.45),(.58,.6),(.56,6)],(-4.5,-4.6,0),stone,12,idx=1,smooth=False); barrel((4.35,-4.3,0),wood,iron,1.0,.4,idx=1); tube('fgk',[(4.8,-4.1,0),(4.75,-4.1,2),(4.6,-4.0,5)],.12,rust,1); 
 # lights
@@ -154,3 +181,7 @@ if 'on' in which:
     lgl.hide_render=True
     light('POINT',(px,py-.05,hz),'#ffb45a',620,.12); light('SPOT',(px+.6,py-1.2,3.2),'#ffc47a',900,.3,(5.3,2.7,1.5),1.0,.8)
     shoot(ROOT+'/out/edge_on.png',spp,pct)
+    # whatever stands in front of the truck as it comes down. Only its shape is used: post2.py takes the colours from the main picture
+    front='rl rt rb rg sg ib il ig ih is  pb sc Lc Lb Lw LG flame pl  vb hole hr vw vs vk fd fd2  rwall rwallm bt dh dr cx kerb  kp stal ceil'.split()
+    lib2.layer('edge','rail',(520,60,2100,830),[o for o in D.objects if o.name.split('.')[0] in front]+railwords,spp,pct)
+    lib2.layer('edge','truck',(560,420,1130,760),truck(),spp,pct)

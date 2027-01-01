@@ -1,13 +1,13 @@
-// Cold Halt: the same in every chapter, unless a chapter says otherwise
+// The Cold Store: the same in every chapter, unless a chapter says otherwise
 
 # stove
 look
-  tobin: A stove, right out in the snow. The latch has gone, so somebody's wedged the door shut with a stick with a ball on the end.
+  tobin: A stove, right out in the frost. The latch has gone, so somebody's wedged the door shut with a stick with a ball on the end.
   tobin: That's not a stick. That's a gong beater.
 
 # ulla
 look
-  tobin: Ulla Brill. She cuts the ice. She's got a plait like a ship's rope, and there's frost on it, and I think the frost's scared of her.
+  tobin: Ulla Brill. She runs the Cold Store. She's got a plait like a ship's rope, and there's frost on it, and I think the frost's scared of her.
 take
   ulla: Little man. I carry blocks bigger than you to WARM UP.
 
@@ -19,7 +19,7 @@ use
 
 # gong
 look
-  tobin: 'DINNER.' A big brass gong. Somebody polishes it, up here, with nobody to see.
+  tobin: 'DINNER.' A big brass gong. Somebody polishes it, down here, with nobody to see.
 take
   tobin: It'd be the noisiest getaway in history.
 use
@@ -53,20 +53,36 @@ use
 
 # strain (exit)
 look
-  tobin: The Number Seven. She's ticking, the way hot things do when they stop.
-  tobin: I can see the end truck from here. There's two, four, six blocks stacked up, and one more on its own at the end. Seven.
+  tobin: The next truck to go up. The brakes are ticking, the way hot things do when they stop.
+  tobin: There's two, four, six blocks stacked up on it, and one more on its own at the end. Seven.
 use
-  tobin: There's no point. We're not going anywhere till she does.
+  tobin: There's no point. It doesn't go up till somebody turns the winch, and that somebody's asleep.
 
 # hutdoor
 look
-  tobin: 'Cold Halt. Altitude 9,411 feet. Population: enough.'
+  tobin: 'Cold Store. Depth 941 feet. Population: enough.'
 use
   ulla: Inside is four men and one blanket! You do not want to know who is winning!
 
+# winch
+look
+  tobin: The winch. There's a rope round it that goes to the truck, and a bar across the top about as high as a very tall ox.
+take
+  tobin: It's what gets everybody home.
+use
+  tobin: I pushed. It didn't even creak. It wants somebody bigger. It wants about forty of me.
+
+# slide
+look
+  tobin: The ice comes off the trains at the harbour, and whoosh. All the way down, in the dark, with nobody on it.
+take
+  refuse
+use
+  tobin: It only goes one way, and it's the wrong one.
+
 # iceface
 look
-  tobin: It goes up like a cathedral. They've cut steps in it, and there's little people all the way up with little saws, going 'zz, zz, zz'.
-  tobin: In the summer it's somebody's lemonade.
+  tobin: It goes up like a cathedral. There's little people all the way up it with little saws, going 'zz, zz, zz'.
+  tobin: That's all the ice in Solgram. It's been under my bed my whole life, and nobody said.
 take
   tobin: They're ahead of me.

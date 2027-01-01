@@ -1,4 +1,4 @@
-// The Number Seven
+// An ice truck on the incline
 
 # tcat
 use brine
@@ -14,9 +14,9 @@ talk, use
     borrow mug
   * What's the matter with the brake?
     set brakeseen
-    rime: Froze up at the summit. And in ten minutes we're at the harbour bend, with four hundred tons of ice and a strong sense of direction.
-    tobin: What's past the harbour bend?
-    rime: Harbour. Then no harbour.
+    rime: Froze up in the store. And in ten minutes we're at the top, with a truck full of ice and an ox who's had her dinner.
+    tobin: What's at the top?
+    rime: Quay. Then no quay.
   * Whose are those letters? [mailseen and not letters]
     go take-mail
   * Do you know how to get to Cantle Rock?
@@ -24,7 +24,7 @@ talk, use
     tobin: The height of what?
     rime: Anything.
   * Bye, Miss Rime. (end)
-    rime: Where are you going to GO, pet? It's a train.
+    rime: Where are you going to GO, pet? It's a cliff.
 use scarf
   rime: Me? Cold? Pet, I've got a coat under this coat.
 use mug
@@ -53,7 +53,7 @@ use
     set letters mailseen
     borrow letters
     tobin: 'Dame Isolde Ferrant, Cantle Rock.' That's HER! She's been writing all along!
-  rime: Harbour bend! Lean on it, pet, LEAN ON IT!
+  rime: That's the top! Lean on it, pet, LEAN ON IT!
   face right
   reach
   sound brake
@@ -61,15 +61,14 @@ use
   lower
   sound hiss
   wait 500
-  rime: Six inches. There's six inches of harbour left, look.
+  rime: Six inches. There's six inches of quay left, look.
   tobin: Here's your mug, Miss Rime.
   lose mug
   set mugback
   settle mug
   sound get
   rime: You brought it BACK. I've lost nineteen mugs on this line.
-  rime: Down on the quay, berth four, the Second Thoughts. That's our Ambrose. Tell him Hanneke sent you, and don't tell him anything else.
-  voyage ship
+  rime: Off you hop. Berth four, the Second Thoughts. That's our Ambrose. Tell him Hanneke sent you, and don't tell him anything else.
   run full-speed
   enter harbour 230 880
   tobin: Oh.
@@ -114,7 +113,7 @@ use mug
 == take-mail
   [not mailseen] go read-mail
   tobin: Miss Rime? What happens to these?
-  rime: Pulped, at the harbour. By order. It's a shame. It's nice paper.
+  rime: They send them down to us, by order, to pack round the ice. Then it's pulp. It's a shame. It's nice paper.
   tobin: Would it be stealing if I took them back to her?
   rime: It'd be the opposite, pet. It'd be POST.
   set letters

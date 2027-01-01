@@ -4,7 +4,7 @@ from lib2 import *
 STATES=sys.argv[4:]==['states'] # only the small pictures of things that change
 KF=int(sys.argv[4].split(',')[0]) if len(sys.argv)>4 and not STATES else 0
 which,pct,spp=sys.argv[1],int(sys.argv[2]),int(sys.argv[3]); W,H=2100,1080
-s=reset(); R.seed(hash(which)%1 or {'cistern':3,'hock':5,'summit':8,'dome':13,'terraces':21,'clink':34,'hall':55,'clocks':89,'drill':144,'belfry':233,'gearset':7}[which]); M=mats(); q=random.Random(9)
+s=reset(); R.seed(hash(which)%1 or {'cistern':3,'hock':5,'coldstore':8,'dome':13,'terraces':21,'clink':34,'hall':55,'clocks':89,'drill':144,'belfry':233,'gearset':7}[which]); M=mats(); q=random.Random(9)
 M['plaster']=mat('plaster','#b9a58e','#8a735f',.9,scale=1.6,bump=.25,bscale=6,island=.1,grime='#5a4a3c'); M['marble']=mat('marble','#cfc9d4','#8f8aa6',.25,scale=1.3,bump=.06,island=.18); M['marbled']=mat('marbled','#4d5a66','#2c3442',.2,scale=1.6,bump=.05,island=.2); M['velvet']=mat('velvet','#7c2b34','#4c1822',.95,scale=8,bump=.2); M['green']=mat('green','#3f6a52','#24402f',.8,scale=5,bump=.25,bscale=12,island=.2); M['gold']=mat('gold','#e8b84a','#a8772a',.25,1,scale=4,bump=.08,island=.08); M['water']=mat('water','#0c1a1c','#081012',.03,scale=1,bump=.12,bscale=1.6); M['hide']=mat('hide','#8a6a4c','#5a4230',.95,scale=9,bump=.5); M['slate']=mat('slate','#4c5566','#2c3040',.7,scale=4,bump=.4,island=.35)
 def door(x,y,w,h,m,z=0,knob=1,idx=0):
     S=Soup(); n=max(4,int(w/.18)); [S.box((x-w/2+(i+.5)*w/n,y,z+h/2),(w/n-.012,.08,h),(0,0,0),.006) for i in range(n)]; [S.box((x,y-.05,z+h*k),(w*.94,.04,.12),(0,0,0),.006) for k in(.2,.8)]; S.done('dr',m,.008,idx)
@@ -109,33 +109,46 @@ def straw(c,w,d,h,n,m=None):
     x,y,z=c; surf('st',lambda u,v:(x+w*(u-.5),y+d*(v-.5),z+h*(max(0,sin(pi*u)*sin(pi*v))**.4)*(1+.25*fb(u*7,v*4,c[0]))),40,16,m or M['straw']); S=Soup()
     for i in range(n): a=R.uniform(-1,1); S.box((x+a*w*.47,y+R.uniform(-.45,.45)*d,z+h*(1-a*a*.5)*R.uniform(.7,1.12)),(R.uniform(.12,.3),.014,.014),(R.uniform(-.3,.3),R.uniform(-.7,.7),R.uniform(-1.2,1.2)))
     S.done('sw',m or M['straw'],0)
-if which=='summit':
+if which=='coldstore':
     def gnd(u,v): x=-13+26*u; y=-8+16*v; z=.09*fb(x*.35,y*.35,2)+.03*fb(x*1.7,y*1.7,5)-.02; return (x,y,min(z,.05) if y<2.8 else z+.12*(y-2.8))
-    surf('g',gnd,200,110,M['snow']); sky([(0,'#2a4a8a'),(.42,'#3a5aa0'),(.5,'#6a8ac8'),(.56,'#3a4a90'),(.72,'#141a50'),(1,'#060820')],1.0); S=Soup()
-    for i in range(420): k=R.choice((.22,.28,.4,.6)); S.box((R.uniform(-170,170),296,R.uniform(18,115)),(k,.1,k),(0,pi/4,0))
-    S.done('stars',emis('star','#eaf1ff',5),0)
-    for k,(c,e) in enumerate((('#1f9a78',.30),('#2a6aa0',.34),('#4a3a9a',.34))): surf('au',lambda u,v,k=k:(-150+300*u,280-k,40+k*10+26*v*(1+.4*sin(u*17+k))+14*sin(u*7+k*2)),160,2,emis('au%d'%k,c,e))
-    # the ice face, cut in steps
-    S=Soup(); 
-    for r_ in range(9):
+    surf('g',gnd,200,110,M['snow'])
+    # the cavern: a back wall and a roof, furred with frost, and the shaft that the ice comes down
+    frock=mat('frock','#6f7f9c','#2c3658',.9,scale=1.1,bump=.9,bscale=3,island=.1,grime='#9fb6d6')
+    surf('cw',lambda u,v:(-20+40*u,16.5-2.6*fb(u*9,v*4,11)-1.4*abs(fb(u*22,v*9,3)),-1+14*v),200,90,frock)
+    surf('cr',lambda u,v:(-20+40*u,5.2+12*v,7.5+.6*v+.35*abs(20*u-10)*.1-1.5*abs(fb(u*9,v*3,7))-.5*abs(fb(u*26,v*8,9))),260,80,frock)
+    Q=random.Random(41)
+    for k in range(46): x=Q.uniform(-11,11); L=Q.uniform(.3,1.25); lathe('icl',[(0,.1),(.07+.05*L,.1),(.05+.03*L,-L*.4),(.006,-L)],(x,Q.uniform(5.4,8.5),6.0+.03*abs(x)),M['ice'],8)
+    # the stacks: every block anybody in the city is going to want before autumn
+    S=Soup()
+    for r_ in range(7):
         for i in range(24):
-            x=-13+i*1.12+R.uniform(-.04,.04); top=8-abs(x+3)*.35+1.2*sin(x*.6); 
+            x=-13+i*1.12+R.uniform(-.04,.04); top=6.3-abs(x+3.4)*.36+.8*sin(x*.6)
             if r_*1.0<top: S.box((x,8.2+.55*r_+R.uniform(-.2,.2),r_*1.0+.5),(1.08,1.6,.97),(0,0,0),.035)
     S.done('face',M['ice'],.05)
+    # the slide that it comes down, from the harbour
+    a=Vector((13.5,11.5,9.2)); b=Vector((2.9,9.0,3.5)); d=b-a; n_=d.normalized(); rot=(0,atan2(a.z-b.z,a.x-b.x)*-1,atan2(a.y-b.y,a.x-b.x)); c=(a+b)/2
+    box('sl0',c,(d.length,1.3,.12),M['deck'],rot); [box('sl1',c+Vector((0,q,.22)),(d.length,.1,.5),M['woodb'],rot) for q in(-.68,.68)]
+    for t in(.16,.47,.80): p=a+d*t; box('sl2',p+Vector((0,-.02,.52)),(.95,.95,.9),M['ice'],rot,.05)
+    for t in(.1,.36,.62,.9):
+        p=a+d*t
+        for q in(-.6,.6): cyl('sl3',(p.x,p.y+q,0),(p.x,p.y+q,p.z-.05),.09,M['wood'],8)
+    # the winch that hauls the trucks back up, with a bar on it the height of an ox
+    wx,wy=1.95,5.5; lathe('wd',[(0,0),(.62,0),(.62,.12),(.4,.2),(.36,1.0),(.4,1.1),(.62,1.18),(.62,1.3),(.16,1.3),(.13,2.0),(0,2.0)],(wx,wy,.25),M['wood'],20); [lathe('wc',[(.385,z),(.43,z+.035),(.385,z+.07)],(wx,wy,.25),M['rope'],20) for z in [.22+.072*k for k in range(10)]]
+    box('wb',(wx+.15,wy-.15,2.0),(3.3,.15,.17),M['woodb'],(0,.02,-.1)); box('wk',(wx+1.7,wy-.45,1.76),(.1,.1,.5),M['iron']); tube('wr',[(wx-.1,wy-.43,.8),(-1,4.6,.5),(-4.4,4.35,.62)],.028,M['rope'])
     # track + a train of ice at the left
     S=Soup(); [S.box((-12+i*.62,4.3,.06),(.2,1.5,.1),(0,0,R.uniform(-.03,.03)),.01) for i in range(42)]; S.done('sl',M['wood'],.01); [box('rl',(0,4.3+a,.16),(26,.07,.1),M['iron']) for a in(-.5,.5)]
     box('fc',(-7.0,4.3,.62),(5.2,1.5,.2),M['iron']); [lathe('wh',[(0,-.05),(.34,-.05),(.36,.05),(0,.05)],(x,3.65,.42),M['iron'],20,(pi/2,0,0)) for x in(-9,-7.6,-6,-4.8)]; S=Soup(); [S.box((-8.9+i*.98,4.3,1.25+r_*.95),(.94,1.3,.92),(0,0,0),.03) for i in range(4) for r_ in range(2 if i<3 else 1)]; S.done('ib',M['ice'],.05)
     # hut with stove door
-    front=(5.6,3.4); S=Soup(); [S.box((3.9+i*.29,3.1,1.25),(.28,.14,2.5),(0,0,0),.012) for i in range(12)]; S.done('hu',M['woodr'],.008); box('hr',(5.6,3.5,2.75),(4.2,2.0,.16),M['wood'],(.18,0,0)); surf('hs',lambda u,v:(3.4+4.4*u,2.45+2.0*v,2.80+.36*v+.14*sin(pi*u)+.08*abs(fb(u*6,v*3,2))),50,16,M['snow']); door(4.5,3.0,.8,1.9,M['woodb']); window(6.6,3.0,1.6,.7,.7,M['wood']); sign('COLD HALT\nalt. 9,411 ft.   pop. enough',(5.6,2.95,2.35),2.6,.46,M['wood'],M['cream'],.17); cyl('ch',(7.0,3.9,2.8),(7.0,3.9,4.2),.13,M['iron'])
+    front=(5.6,3.4); S=Soup(); [S.box((3.9+i*.29,3.1,1.25),(.28,.14,2.5),(0,0,0),.012) for i in range(12)]; S.done('hu',M['woodr'],.008); box('hr',(5.6,3.5,2.75),(4.2,2.0,.16),M['wood'],(.18,0,0)); surf('hs',lambda u,v:(3.4+4.4*u,2.45+2.0*v,2.80+.36*v+.14*sin(pi*u)+.08*abs(fb(u*6,v*3,2))),50,16,M['snow']); door(4.5,3.0,.8,1.9,M['woodb']); window(6.6,3.0,1.6,.7,.7,M['wood']); sign('COLD STORE\ndepth 941 ft.   pop. enough',(5.6,2.95,2.35),2.6,.46,M['wood'],M['cream'],.17); cyl('ch',(7.0,3.9,2.8),(7.0,3.9,4.2),.13,M['iron'])
     lathe('stv',[(0,0),(.3,0),(.34,.1),(.36,.7),(.3,.8),(.1,.84),(.1,1.6),(0,1.6)],(3.35,2.3,0),M['iron'],16); box('sg',(3.35,1.96,.45),(.3,.04,.3),emis('fire','#ff7a22',14),bevel=0); light('POINT',(3.35,1.7,.5),'#ff8a3a',60,.2)
     # gong, trough, bale, fishing hole
     for x in(-.35,.85): cyl('gp',(x,2.75,0),(x,2.75,2.35),.06,M['wood'])
     cyl('gx',(-.5,2.75,2.3),(1.0,2.75,2.3),.06,M['wood']); lathe('go',[(0,-.03),(.1,-.05),(.42,-.03),(.46,.03),(.42,.05),(0,.03)],(.25,2.72,1.5),M['brass'],28,(pi/2,0,0)); [tube('gr',[(.25+a,2.72,2.3),(.25+a*.8,2.72,1.88)],.012,M['rope']) for a in(-.25,.25)]; sign('DINNER',(.25,2.68,.55),.9,.28,M['wood'],M['cream'],.17)
     S=Soup(); S.box((-2.2,2.3,.35),(1.8,.06,.4),(-.2,0,0)); S.box((-2.2,2.75,.35),(1.8,.06,.4),(.2,0,0)); S.box((-2.2,2.5,.17),(1.8,.4,.05)); [S.box((-2.2+a,2.5,.3),(.06,.6,.55)) for a in(-.9,.9)]; S.done('tr',M['wood'],.01)
     lathe('hay',[(0,-.55),(.42,-.55),(.45,0),(.42,.55),(0,.55)],(6.3,.9,.42),M['straw'],18,(0,pi/2,.2)); lathe('hc',[(.44,-.4),(.5,-.4),(.5,.4),(.44,.4)],(6.3,.9,.42),M['ice'],18,(0,pi/2,.2))
-    patch((-5.1,1.0),(.62,.34),M['water'],.07,3); lathe('hole',[(.5,.0),(.56,.1),(.75,.05)],(-5.1,1.0,.03),M['snow'],20); crate((-6.1,1.4,0),(.55,.5,.42),M['wood'],.3); [cyl('pk',(x,5.9,0),(x+.02,5.9,3.6),.05,M['wood']) for x in(-2,3)]; tube('wi',[(-9,5.9,3.8),(-2,5.9,3.5),(3,5.9,3.5),(9,5.9,3.9)],.012,M['iron']); [lathe('fl',[(0,0),(.05,0),(.05,.0)],(x,5.9,3.5),M['red'],3) for x in(-2,3)]
+    patch((-5.1,1.0),(.62,.34),M['water'],.07,3); lathe('hole',[(.5,.0),(.56,.1),(.75,.05)],(-5.1,1.0,.03),M['snow'],20); crate((-6.1,1.4,0),(.55,.5,.42),M['wood'],.3); [box('pk',(x,6.6,3.3),(.3,.3,6.8),M['wood'],(0,a_,0)) for x,a_ in((-4.1,.015),(3.6,-.02))]; box('pkb',(-.25,6.6,5.75),(9.4,.34,.36),M['wood'],(0,.012,0)); [box('pka',(x+q*.5,6.5,5.25),(1.3,.16,.18),M['wood'],(0,q*.8,0)) for x,q in((-4.1,1),(3.6,-1))]; [lantern((x,6.3,4.9),M['lamp'],M['iron'],1.25,110,hang=(x,6.35,5.6)) for x in(-1.9,1.5)]
     lantern((3.75,2.7,2.2),M['lamp'],M['iron'],1,60); lantern((-3.4,2.9,1.9),M['lamp'],M['iron'],1,50); cyl('lp',(-3.4,3.0,0),(-3.4,3.0,2.2),.05,M['wood'])
-    lathe('fs',[(0,.5),(.7,.38),(1.2,.1),(1.5,-.1)],(-5.6,-4.6,0),M['snow'],18,idx=2); light('SUN',(0,0,0),'#9fc0ff',1.5,.1).rotation_euler=Euler((radians(58),0,radians(-35))); light('AREA',(-2,-7,6),'#a9b8ff',520,7,(0,2,.5)); light('AREA',(-2,6,1),'#8fe0ff',500,8,(-2,9,4)); world((.16,.22,.5),.8); standard()
+    lathe('fs',[(0,.5),(.7,.38),(1.2,.1),(1.5,-.1)],(-5.6,-4.6,0),M['snow'],18,idx=2); light('AREA',(-3,-8,7),'#a9b8ff',900,7,(0,2,.5)); light('AREA',(-2,6,1),'#8fe0ff',430,8,(-2,9,4)); light('AREA',(12,8.5,8.5),'#dff0ff',420,2.5,(3,8,1)); world((.13,.18,.40),.75); standard()
     # the stove has a door with slots in it, wedged shut with the gong beater. Later it is a fish
     S=Soup(); [S.box((3.35+a,1.92,.45),(.05,.05,.4)) for a in(-.185,.185)]; [S.box((3.35,1.92,.45+a),(.42,.05,.06)) for a in(-.18,-.06,.06,.18)]; S.done('sdr',M['iron'],.006)
     beater=[cyl('bt',(2.98,1.42,.03),(3.30,1.84,.5),.026,M['wood'],10),lathe('bb',[(.1*sin(k*pi/10),-.1*cos(k*pi/10)) for k in range(11)],(3.33,1.86,.55),M['canvas'],14)]
@@ -144,15 +157,15 @@ if which=='summit':
         hidden(beater,True); fm=mat('stiff','#a9c4d6','#5f7f98',.35,.3,scale=6,bump=.15,island=0); a=Vector((2.98,1.42,.03)); b=Vector((3.33,1.84,.56)); d=b-a; rot=d.to_track_quat('Z','Y').to_euler(); L=d.length
         lathe('fi',[(0,L),(.035,L*.97),(.085,L*.82),(.105,L*.6),(.08,L*.35),(.03,L*.16),(.02,L*.12)],a,fm,16,rot).scale=(1,1,1); lathe('fe',[(0,0),(.022,0),(0,.012)],a+d*.84+Vector((.02,-.09,.02)),M['ink'],10,(pi/2,0,0)); E3=rot.to_matrix()
         for k in(-1,1): obj('ft',[a+E3@Vector(p) for p in((0,0,L*.17),(k*.13,0,0),(k*.03,0,.03))],[(0,1,2)],fm).modifiers.new('s','SOLIDIFY').thickness=.02
-        state('summit','fishdoor',(1400,600,1640,840),spp,pct)
-        straw((-2.2,2.52,.42),1.72,.42,.36,90); state('summit','dinner',(570,600,930,800),spp,pct)
+        state('coldstore','fishdoor',(1400,600,1640,840),spp,pct)
+        straw((-2.2,2.52,.42),1.72,.42,.36,90); state('coldstore','dinner',(570,600,930,800),spp,pct)
         # the bale, with a boy-sized bite sawn out of the near top corner
         old=named('hay','hc'); hidden(old,True); new=[]
         for nm,pr,m in(('hay2',[(0,-.55),(.42,-.55),(.45,0),(.42,.55),(0,.55)],M['straw']),('hc2',[(.44,-.4),(.5,-.4),(.5,.4),(.44,.4),(.44,-.4)],M['ice'])):
             o=lathe(nm,pr,(6.3,.9,.42),m,28,(0,pi/2,.2),smooth=False); w_=o.modifiers.new('w','WELD'); w_.merge_threshold=.001; new.append(o)
         cut=box('cut',(5.83,.62,.80),(.62,.8,.62),M['straw'],(.1,.12,.2),bevel=0); cut.hide_render=True
         for o in new: k=o.modifiers.new('c','BOOLEAN'); k.object=cut; k.operation='DIFFERENCE'; k.solver='EXACT'
-        straw((5.62,.35,.02),.7,.4,.1,50); state('summit','bite',(1850,640,2100,860),spp,pct)
+        straw((5.62,.35,.02),.7,.4,.1,50); state('coldstore','bite',(1850,640,2100,860),spp,pct)
 
 if which=='dome':
     n=30

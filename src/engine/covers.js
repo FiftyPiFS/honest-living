@@ -31,8 +31,7 @@ async function card(a, b) {
 }
 // the travel map: a red line across the only chart Tobin has ever seen
 const ROUTE = {
-  train: ['The Number Seven, southbound', 'M486 262 C440 270 396 300 402 350 C406 384 420 400 440 408'],
-  ship: ['Down to the harbour', 'M440 408 C452 414 462 416 478 416'],
+  pipe: ['Along the pipe, on foot', 'M440 408 C420 400 406 384 402 350 C396 300 440 270 486 262'],
   out: ['Out between the lights', 'M478 416 C510 418 540 420 580 412'],
   rock: ['By whale, more or less', 'M580 412 C650 400 640 300 650 250 C660 205 690 176 726 172'],
   home: [
@@ -54,7 +53,7 @@ async function voyage(k) {
   p.setAttribute('d', d);
   const L = p.getTotalLength();
   m.hidden = false;
-  sfx(k === 'train' ? 'chug' : 'whoosh');
+  sfx('whoosh');
   let stop = false;
   setSkip(() => (stop = true));
   await new Promise(r => {

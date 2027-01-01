@@ -40,7 +40,7 @@ const CROWD = {
     front: [930, 960],
     kinds: 'matron matron oldboy urchin urchin ragpicker ragpicker pipe parent goose servant tough hollow',
   },
-  train: {
+  truck: {
     stops: [['rime', 1580, 852, 1, 1]],
     max: 3,
     y: [842, 866],
@@ -80,8 +80,8 @@ const CROWD = {
   clocks: { max: 0, y: [850, 870], front: [930, 960], kinds: '' },
   drill: { max: 0, y: [850, 870], front: [930, 960], kinds: '' },
   belfry: { max: 0, y: [850, 870], front: [930, 960], kinds: '' },
-  summit: {
-    says: () => ['summ', 6],
+  coldstore: {
+    says: () => ['store', 6],
     max: 4,
     y: [880, 900],
     front: [940, 965],
@@ -173,7 +173,7 @@ const BARKS = {
     "I've been here since Brumaris. What's a tree look like?",
     "Don't run in the corridor. Don't stand in it either.",
   ],
-  summ: [
+  store: [
     'Mind the ox.',
     'You are blue. It is a good colour. It means alive.',
     'One more block and we have lunch. It is also a block.',

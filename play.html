@@ -33,6 +33,7 @@
 <link rel="modulepreload" href="content/rooms/cistern/room.js">
 <link rel="modulepreload" href="content/rooms/clink/room.js">
 <link rel="modulepreload" href="content/rooms/clocks/room.js">
+<link rel="modulepreload" href="content/rooms/coldstore/room.js">
 <link rel="modulepreload" href="content/rooms/dome/room.js">
 <link rel="modulepreload" href="content/rooms/drill/room.js">
 <link rel="modulepreload" href="content/rooms/edge/room.js">
@@ -43,9 +44,8 @@
 <link rel="modulepreload" href="content/rooms/market/room.js">
 <link rel="modulepreload" href="content/rooms/rock/room.js">
 <link rel="modulepreload" href="content/rooms/ship/room.js">
-<link rel="modulepreload" href="content/rooms/summit/room.js">
 <link rel="modulepreload" href="content/rooms/terraces/room.js">
-<link rel="modulepreload" href="content/rooms/train/room.js">
+<link rel="modulepreload" href="content/rooms/truck/room.js">
 <link rel="modulepreload" href="src/script/run.js">
 <link rel="modulepreload" href="src/engine/bag.js">
 <link rel="modulepreload" href="src/engine/dom.js">
@@ -135,7 +135,7 @@ function arrived(){
 <div id="title"><h1><img src="art/title.webp" width="1600" height="1120" alt="An Honest Living"></h1><div id="foot"><div id="menu" hidden><button class="big" id="update" hidden>Get the new version</button><button class="big" id="cont" hidden>Continue<small></small></button><button class="big" id="new" data-ch="one">New game</button><button class="big quiet" data-open="chapters">Chapters</button><button class="big quiet" data-open="settings">Settings</button><button class="big quiet" data-open="help">How to play</button><button class="big quiet" id="install">Install</button></div><a href="./">About the game</a></div></div>
 <dialog id="chapters" aria-labelledby="ch-h"><h2 id="ch-h">Chapters</h2><p>You can start anywhere. Later chapters give away how the earlier ones end.</p><ol>
 <li><button data-ch="one"><img src="art/market.webp" alt="" loading="lazy" width="132" height="72"><span>1. Good Character<small>A trial, a goose and an unlit lamp</small></span></button></li>
-<li><button data-ch="two"><img src="art/ship.webp" alt="" loading="lazy" width="132" height="72"><span>2. The Long Way Up<small>An ice train, a harbour and a flying ship</small></span></button></li>
+<li><button data-ch="two"><img src="art/ship.webp" alt="" loading="lazy" width="132" height="72"><span>2. The Long Way Up<small>An ice truck, a harbour and a flying ship</small></span></button></li>
 <li><button data-ch="three"><img src="art/clink.webp" alt="" loading="lazy" width="132" height="72"><span>3. The Family Business<small>Two relatives in the Clink, one in hats</small></span></button></li>
 <li><button data-ch="four"><img src="art/clocks.webp" alt="" loading="lazy" width="132" height="72"><span>4. The Putting-Back Job<small>A burglary with nothing taken</small></span></button></li>
 <li><button data-ch="five"><img src="art/belfry.webp" alt="" loading="lazy" width="132" height="72"><span>5. The Last Bell<small>Everything back by midnight</small></span></button></li>
@@ -161,7 +161,7 @@ function arrived(){
 <h3>One: Good character</h3>
 <p>Tobin talks his way into a trial as lamp-boy. First he needs a neighbour to admit to him, a goose to go to sleep, and a wick his uncle pawned nine years ago. Then he lights the lamp nobody would touch, and reads what was hidden in the dark: tomorrow has been cancelled. The undercity's rent falls due a day early, and nobody can pay.</p>
 <h3>Two: The long way up</h3>
-<p>Only the Astronomer Royal can restore a day. Tobin rides the ice train over the top of the world, wakes the ox that's asleep on the line, argues the great natural harbour open, and crosses the cloud-sea with a captain who has never dared look down. The Astronomer never cancelled anything. Deputy Registrar Casimir Holm did it with her pen. So the city gets something it can't help noticing: the Edge-fall runs again.</p>
+<p>Only the Astronomer Royal can restore a day. The steps up to the harbour want a day pass, and there isn't a day. So Tobin goes up with the ice: down to the Cold Store under the city, where he wakes the ox that turns the winch, and up the outside of the cliff. He argues the great natural harbour open, and crosses the cloud-sea with a captain who has never dared look down. The Astronomer never cancelled anything. Deputy Registrar Casimir Holm did it with her pen. So the city gets something it can't help noticing: the Edge-fall runs again.</p>
 <h3>Three: The family business</h3>
 <p>The order is signed, but the day still has to be written in the Master Almanac, in the most guarded vault in Solgram. A cancelled day is outside the law, so nothing done on it is a crime. Tobin sets out to gather his whole dreadful family: Gran and Uncle Maddock from the Clink, and Auntie Fen, who has gone respectable and is hating it.</p>
 <h3>Four: The putting-back job</h3>
@@ -169,7 +169,7 @@ function arrived(){
 <h3>Five: The last bell</h3>
 <p>At midnight the day becomes real, and so does everything done on it. The family has been busy. Tobin has until the last bell to put it all back, stop the bell being rung early, and find out what is really under Lamp Seven.</p>
 <h3>The company</h3>
-<dl><dt>Aunt Pel</dt><dd>The only face from the books. She lends, she vouches, and she knows why Lamp Seven was warm.</dd><dt>Mrs Ottoline Quibb</dt><dd>Runs a Lamp Office that was closed forty years ago. The letter came during an outage.</dd><dt>Bosko Tull</dt><dd>Buns, probably. Hears everything and understands some of it.</dd><dt>Gethin Marl</dt><dd>Keeper of the Falls. Oilskins on, umbrella ready, bone dry since the pipes went in.</dd><dt>Hanneke Rime</dt><dd>Brakeswoman on the ice train. Mostly coat.</dd><dt>Bett Keel</dt><dd>Harbourmaster. Whispers through a speaking trumpet. There is a gull in her hat and nobody has managed to tell her.</dd><dt>Captain Ambrose Teal</dt><dd>Her cousin. Thirty years aloft without once looking down.</dd><dt>Dame Isolde Ferrant</dt><dd>Astronomer Royal. Has never got a date wrong, and is furious to be blamed for one.</dd><dt>Evidence</dt><dd>A thread cat. She is always being found near Tobin.</dd><dt>Gran</dt><dd>Locks. In the Clink, and rather comfortable there.</dd><dt>Uncle Maddock</dt><dd>Lifting and disguises. Ate the evidence once.</dd><dt>Auntie Fen</dt><dd>Climbing. Currently Madame de Latche, Hats for Heads.</dd><dt>Mother Sallow</dt><dd>Pawnbroker. Has dusted other people's things for thirty years.</dd><dt>Dennick and Small Cuthbert</dt><dd>A man forbidden to sing, and his son, who is not small.</dd><dt>Ulla Brill and Dorothy</dt><dd>She keeps the halt at the top of the ice line. Dorothy is the ox.</dd><dt>Ned Harbin</dt><dd>Drove tram Number Four. Stopped to look at the water, and couldn't start again.</dd><dt>Casimir Holm</dt><dd>Polite, tidy and certain that a thing is only theft if there's a date on it.</dd></dl>
+<dl><dt>Aunt Pel</dt><dd>The only face from the books. She lends, she vouches, and she knows why Lamp Seven was warm.</dd><dt>Mrs Ottoline Quibb</dt><dd>Runs a Lamp Office that was closed forty years ago. The letter came during an outage.</dd><dt>Bosko Tull</dt><dd>Buns, probably. Hears everything and understands some of it.</dd><dt>Gethin Marl</dt><dd>Keeper of the Falls. Oilskins on, umbrella ready, bone dry since the pipes went in.</dd><dt>Hanneke Rime</dt><dd>Brakeswoman on the ice incline. Mostly coat.</dd><dt>Bett Keel</dt><dd>Harbourmaster. Whispers through a speaking trumpet. There is a gull in her hat and nobody has managed to tell her.</dd><dt>Captain Ambrose Teal</dt><dd>Her cousin. Thirty years aloft without once looking down.</dd><dt>Dame Isolde Ferrant</dt><dd>Astronomer Royal. Has never got a date wrong, and is furious to be blamed for one.</dd><dt>Evidence</dt><dd>A thread cat. She is always being found near Tobin.</dd><dt>Gran</dt><dd>Locks. In the Clink, and rather comfortable there.</dd><dt>Uncle Maddock</dt><dd>Lifting and disguises. Ate the evidence once.</dd><dt>Auntie Fen</dt><dd>Climbing. Currently Madame de Latche, Hats for Heads.</dd><dt>Mother Sallow</dt><dd>Pawnbroker. Has dusted other people's things for thirty years.</dd><dt>Dennick and Small Cuthbert</dt><dd>A man forbidden to sing, and his son, who is not small.</dd><dt>Ulla Brill and Dorothy</dt><dd>She keeps the Cold Store, under the city. Dorothy is the ox.</dd><dt>Ned Harbin</dt><dd>Drove tram Number Four. Stopped to look at the water, and couldn't start again.</dd><dt>Casimir Holm</dt><dd>Polite, tidy and certain that a thing is only theft if there's a date on it.</dd></dl>
 </div></template>
 <script type="module" src="src/main.js" onerror="lost()"></script>
 </body></html>

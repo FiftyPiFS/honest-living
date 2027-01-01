@@ -133,10 +133,20 @@ describe('playthrough', { concurrency: 4 }, () => {
   });
 
   const STUCK = {
-    'a lit pole at Cold Halt': [
+    'a lit pole in the Cold Store': [
       'two',
-      { room: 'summit', inv: ['form', 'scarf', 'litpole', 'line'], f: { form: 1, scarf: 1, lined: 1 } },
+      { room: 'coldstore', inv: ['form', 'scarf', 'litpole', 'line'], f: { form: 1, scarf: 1, lined: 1 } },
       'line + litpole\nrod on shole\nexpect has fish\nexpect has pole',
+    ],
+    'an old save at Cold Halt, which is now the Cold Store': [
+      'two',
+      { room: 'summit', inv: ['form', 'scarf', 'pole'], f: { form: 1, scarf: 1, glassup: 1, v_summit: 1, fed: 1 } },
+      'expect room coldstore\nuse strain\nexpect room truck',
+    ],
+    'an old save with the red glass already in the lamp at the Edge-fall': [
+      'two',
+      { room: 'falls', inv: ['form', 'scarf', 'pole'], f: { form: 1, scarf: 1, seenfalls: 1, glass: 1, glassup: 1 } },
+      'pole on stove\nuse fleft\nlitpole on calllamp\nexpect room coldstore',
     ],
     'a lit pole aboard ship': [
       'two',
@@ -185,10 +195,10 @@ describe('playthrough', { concurrency: 4 }, () => {
       assert.deepEqual(g.errors, []);
     });
 
-  test('the picture keeps moving after continuing on the train', { timeout: 120000 }, async t => {
+  test('the picture keeps moving after continuing on the truck', { timeout: 120000 }, async t => {
     const g = await open(t);
     await g.start('[data-ch=two]');
-    await g.resume({ room: 'train', inv: ['form', 'scarf', 'pole'], f: { fed: 1 } });
+    await g.resume({ room: 'truck', inv: ['form', 'scarf', 'pole'], f: { fed: 1 } });
     await g.play('watch 16');
     assert.deepEqual(g.errors, []);
   });

@@ -15,6 +15,17 @@ import { G, actor, anim, chapter, fresh, has, setG, setLit, setStarted, skip, st
 let marks = [];
 window.claude?.hot?.snapshot?.(() => ({ G, started }));
 // saves from before these were fixed could be stuck for good: hand back whatever went missing
+// two rooms had other names, when chapter two went over the mountains by train
+const MOVED = { summit: 'coldstore', train: 'truck' };
+function saved() {
+  const s = JSON.parse(localStorage.getItem('honest-living'));
+  if (!s?.f) return s;
+  for (const was in MOVED) {
+    if (s.room === was) s.room = MOVED[was];
+    if (s.f['v_' + was]) s.f['v_' + MOVED[was]] = 1;
+  }
+  return s;
+}
 function mend() {
   const f = G.f;
   if (f.ch3 && !f.ch5 && !has('order')) {
@@ -60,7 +71,7 @@ async function begin(how) {
     quill: 0,
     sit: 0,
     water: 0,
-    trainX: null,
+    truck: null,
     red: 0,
     speed: 1,
     ox: 0,
@@ -108,7 +119,7 @@ async function begin(how) {
 }
 const kept = () => {
   try {
-    const s = JSON.parse(localStorage.getItem('honest-living'));
+    const s = saved();
     return !!(s?.f && ROOMS[s.room] && !s.f.end && Object.keys(s.f).length);
   } catch (e) {
     return false;
@@ -181,7 +192,7 @@ function boot(story) {
       let s = d?.G;
       if (!s)
         try {
-          s = JSON.parse(localStorage.getItem('honest-living'));
+          s = saved();
         } catch (e) {}
       if (s?.f && ROOMS[s.room] && !s.f.end && Object.keys(s.f).length) {
         setG(s);

@@ -7,24 +7,26 @@ import { G, actor, anim, tween, wait } from '../../../src/engine/state.js';
 import { DIAL, RIGHT, dset } from '../../rooms/dome/room.js';
 
 const pieces = {
-  // the ice train and the ship
+  // the ice incline and the ship
   'red-light': () => {
     anim.red = 1;
   },
-  'train-pulls-up': async () => {
-    anim.trainX = 2400;
+  'truck-stops': async () => {
     await tween(
-      v => (anim.trainX = v),
-      2400,
-      700,
-      4200,
+      v => (anim.truck = v),
+      1000,
+      0,
+      3800,
       q => 1 - (1 - q) ** 3,
     );
   },
-  'train-gone': () => {
-    anim.trainX = null;
+  'truck-gone': () => {
+    anim.truck = null;
   },
-  'short-brake': () => tween(v => (anim.speed = v), 1, 0, 1800),
+  'going-down': () => {
+    anim.speed = -1;
+  },
+  'short-brake': () => tween(v => (anim.speed = v), anim.speed, 0, 1800),
   'long-brake': () => tween(v => (anim.speed = v), 1, 0, 3600),
   'full-speed': () => {
     anim.speed = 1;
@@ -48,7 +50,7 @@ const pieces = {
   'whale-pushes': () => {
     tween(v => (anim.speed = v), 1, 9, 2600);
   },
-  // Cold Halt
+  // the Cold Store
   'ox-stands': () => {
     anim.ox = 1;
   },

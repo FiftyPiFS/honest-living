@@ -3,9 +3,9 @@ Full renders use the settings recorded inside the game's original renders. --pre
 --states renders only the small pictures of things that change, and needs the full render already in out/."""
 import subprocess, sys, os
 os.chdir(os.path.dirname(os.path.abspath(__file__)))
-ROOMS = 'cistern hock summit dome terraces clink hall clocks drill belfry'.split()
-OLD = 'market edge falls train harbour ship rock'.split()
-CHANGE = 'market train rock hock summit dome terraces clink hall clocks belfry'.split()   # rooms where things come, go or move during the story
+ROOMS = 'cistern hock coldstore dome terraces clink hall clocks drill belfry'.split()
+OLD = 'market edge falls truck harbour ship rock'.split()
+CHANGE = 'market truck rock hock coldstore dome terraces clink hall clocks belfry'.split()   # rooms where things come, go or move during the story
 args = [a for a in sys.argv[1:] if a not in ('--preview', '--states')]; small = '--preview' in sys.argv; states = '--states' in sys.argv
 def py(*a): print('>', *a, flush=True); subprocess.run([sys.executable, *map(str, a)], check=True)
 every = OLD + ROOMS + ['gears', 'sky', 'title']
@@ -13,7 +13,7 @@ if not args: sys.exit(__doc__ + '\nNames: ' + ' '.join(every))
 names = every if args == ['all'] else args
 bad = [n for n in names if n not in every]
 if bad: sys.exit('Unknown: ' + ' '.join(bad) + '\nNames: ' + ' '.join(every))
-SPP = dict(harbour=40, ship=40, rock=40, train=40)                          # everything else is 34
+SPP = dict(harbour=40, ship=40, rock=40, truck=40)                          # everything else is 34
 for n in names:
     pct, spp = (25, 8) if small else (100, SPP.get(n, 34))
     if states:
@@ -35,5 +35,6 @@ for n in names:
         py('post2.py', n, *(['reel_drill'] if n == 'drill' else []))
     else:
         py(n + '.py', pct, spp)
-        if not small and n == 'market': py('post2.py', 'market')
-        if not small: py('post.py' if n in ('market', 'edge') else 'post2.py', n, *(['strips'] if n == 'train' else []))
+        if not small and n == 'market': py('post2.py', n)
+        if not small: py('post.py' if n in ('market', 'edge') else 'post2.py', n, *(['strips'] if n == 'truck' else []))
+        if not small and n == 'edge': py('post2.py', n)                          # after post.py, because it uses the picture that makes

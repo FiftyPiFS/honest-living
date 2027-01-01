@@ -35,6 +35,22 @@ use pole
 # stairs
 look
   tobin: Two hundred and twelve steps to daylight. There's a man at the top who asks for your papers and then laughs.
+use [stairstried]
+  tobin: It's day passes only, and there isn't a day. I don't think he's going to budge. I don't think he's allowed.
+use
+  set stairstried
+  tobin: EXCUSE ME! CAN I COME UP?
+  wait 700
+  warder: DAY PASS?
+  tobin: Can I buy one?
+  warder: WHICH DAY?
+  tobin: Today!
+  wait 500
+  warder: THERE ISN'T ONE! IT'S BEEN CANCELLED! I CAN'T SELL A DAY PASS WITHOUT A DAY! IT'D BE FRAUD!
+  tobin: When can I have one, then?
+  warder: COME BACK TOMORROW!
+  tobin: ...He's very good. There's no way round him at all.
+  [form] tobin: Mrs Quibb might know another way up.
 
 # edge
 use
@@ -78,9 +94,17 @@ use
     quibb: One does not, as a rule. Hers is the highest post in the Valentolan Empire that comes without a crown, a sword, a mitre or a desk in the Ministry.
     quibb: There are dukes who have waited nine years for an appointment.
     tobin: I've got till the rent's due.
-    quibb: The Department's last address for her is Cantle Rock, High Reach. It is an isle, a long way offshore. You will want a ship. Before the ship you will want the harbour. Before the harbour you will want the ice train.
-    tobin: And before the train?
-    quibb: The Edge-fall, Mr Latch. It is a request stop. Nobody has requested it since the water left.
+    quibb: The Department's last address for her is Cantle Rock, High Reach. It is an isle, a long way offshore. You will want a ship, and for the ship you will want the harbour.
+    tobin: The harbour's topside.
+    quibb: It is directly above us, Mr Latch. That is the difficulty.
+  * How do I get up to the harbour?
+    quibb: By the steps, with a day pass. For a day pass, one needs a day.
+    tobin: Is there another way?
+    quibb: The ice has one. It comes off the trains at the harbour, and goes down the incline to the Cold Store, underneath us. Then it goes up again when somebody is thirsty. It has never been asked for a pass.
+    quibb: The trucks run past the Edge. Show a RED light at the call lamp, and they stop.
+    tobin: Has the lamp got a red glass?
+    quibb: It fell out. The Department ordered another, in the year of the long frost. I should not wait for it.
+    quibb: They used to give red glasses away at the Edge-fall. It is some way out, past the walls. Follow the pipe.
   * Can't we just write to her?
     quibb: The Department has written. The Department has a drawer for the replies. It is a very clean drawer.
   * Bye, Mrs Quibb. (end)
@@ -94,6 +118,6 @@ use
   quibb: It requires a single signature. The Astronomer Royal's, in person, in ink.
   tobin: But she's the one who cancelled it.
   quibb: Her OFFICE cancelled it. In nineteen years I have never known her get a date wrong, and that notice has the wrong sort of comma.
-  quibb: You are on duty, so you will need your pole. There is a signal lamp at the Edge-fall that is, technically, on your round. LENT, Mr Latch.
+  quibb: You are on duty, so you will need your pole. There is a call lamp at the Edge that is, technically, on your round. LENT, Mr Latch.
   borrow pole2 as pole
   tobin: It's going in the book, ma'am.
