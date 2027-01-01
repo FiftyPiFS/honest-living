@@ -129,6 +129,7 @@ sign('NO CREDIT\nNo. Not even you.', (-.6, 2.2, 2.6), 1.6, .5, M['wood'], M['cre
 - Leave `idx` alone unless the sign belongs in front of the characters (`idx=2`, or `idx=1` in market and edge)
 - `text(...)` in lib.py writes letters straight onto a surface. market.py and edge.py name their materials directly (`wood`, not `M['wood']`), and need `from lib2 import sign` near the top
 - Fonts: `fonts/chelsea.ttf` (signs) and `fonts/elite.ttf` (typed notices). Add `font='fonts/elite.ttf'` to switch
+- The portraits in the High Observatory are `portraits.png`, which `node tools/backgrounds/portraits.mjs` paints with the game's own people. Run it before rendering `dome` if how people are drawn changes
 - A new object uses up some random numbers, so small scattered things built after it can shift. Add signs late in the scene to avoid it
 - A sign that only appears later in the story needs a picture of its own. The harbour's tram stop is built after the main render, rendered again as `out/harbour_tram.png`, and post2.py keeps only what changed, as `harbour_tram.webp`
 - The same goes for anything a character takes. The green ring in Mother Sallow's case is left out of `hock.webp` and saved as `hock_ring.webp`, because the cat runs off with it

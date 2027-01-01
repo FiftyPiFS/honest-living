@@ -19,7 +19,7 @@ const room_dome = {
     [470, 505, 80],
     [1850, 530, 80],
   ],
-  npcs: [],
+  npcs: [{ who: 'hobday', x: 520, y: 872, s: 0.9, flip: true }],
   extra: [
     'dome_still.webp',
     'dome_flag.webp',
@@ -33,10 +33,16 @@ const room_dome = {
     dials();
   },
   spots: [
+    ['hobday', 'butler', 385, 480, 190, 395, [300, 890]],
+    ['heads', 'portraits', 505, 310, 800, 125, [860, 870]],
     ['dial1', 'dial marked ISLE', 590, 620, 160, 190, [668, 880]],
     ['dial2', 'dial marked MOON', 970, 640, 160, 190, [1050, 890]],
     ['dial3', 'dial marked HOUSE', 1352, 620, 160, 190, [1432, 880]],
     ['orrery', 'orrery', 740, 290, 620, 330, [1180, 870]],
+    ['hearth', 'fireplace', 725, 610, 210, 180, [830, 870]],
+    ['sofa', 'sofa', 1165, 645, 215, 170, [1260, 870]],
+    ['board', 'blackboard', 1610, 400, 190, 130, [1710, 880]],
+    ['bust', 'bust', 1970, 530, 110, 345, [1930, 890]],
     ['dbooks', 'almanacs', 215, 470, 300, 300, [420, 870]],
     ['dscope', 'great telescope', 1390, 60, 380, 720, [1650, 880]],
     ['ddesk', 'desk', 1810, 610, 190, 170, [1840, 870]],

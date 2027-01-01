@@ -186,6 +186,7 @@ const LK = (() => {
     },
     sallow: {
       ...B,
+      do: 'plait',
       w: 1.2,
       coat: '#6a4a7c',
       skirt: '#4a3458',
@@ -277,6 +278,7 @@ const LK = (() => {
     },
     grice: {
       ...B,
+      do: 'crop',
       w: 1.08,
       long: 1,
       coat: '#4a4f62',
@@ -385,6 +387,7 @@ const LK = (() => {
     },
     pym: {
       ...B,
+      do: 'plait',
       w: 0.96,
       coat: '#4a6a72',
       skirt: '#33505a',
@@ -433,6 +436,76 @@ const LK = (() => {
           '#e8c25a',
           5,
         );
+      },
+    },
+    hobday: {
+      ...B,
+      w: 0.86,
+      s: 1.06,
+      long: 1,
+      coat: '#2b2a36',
+      legs: '#3c3b4a',
+      boot: '#17151e',
+      skin: '#ecc9a8',
+      hair: '#b9b4bd',
+      bald: 1,
+      brow: '#8d8790',
+      nose: 1.8,
+      lid: 1,
+      snoot: -0.1,
+      prop: 'salver',
+      // a stiff white front and a bow tie
+      body: (c, p, bob, sy) => {
+        blob(
+          c,
+          [
+            [2, sy - 24],
+            [32, sy - 21],
+            [29, sy + 26],
+            [19, sy + 56],
+            [7, sy + 26],
+          ],
+          '#f4f0e6',
+          5,
+        );
+        for (const y of [4, 22]) oval(c, 19, sy + y, 2.6, 2.6, '#c9973f', 2);
+        for (const s of [-1, 1])
+          poly(
+            c,
+            [
+              [18, sy - 17],
+              [18 + s * 17, sy - 26],
+              [18 + s * 17, sy - 8],
+            ],
+            '#17151e',
+            3,
+          );
+      },
+      // what hair he has left, combed
+      face: c => {
+        blob(
+          c,
+          [
+            [-40, -22],
+            [-46, -48],
+            [-36, -64],
+            [-28, -50],
+            [-29, -26],
+          ],
+          '#b9b4bd',
+          5,
+        );
+        for (const x of [-22, -8, 6])
+          line(
+            c,
+            [
+              [x - 14, -72],
+              [x, -83],
+              [x + 18, -80],
+            ],
+            3.5,
+            '#8d8790',
+          );
       },
     },
     mossop: {

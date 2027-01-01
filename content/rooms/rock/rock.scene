@@ -24,6 +24,7 @@ look
   dame: It's a warship.
   tobin: It's got ears, ma'am.
   dame: ...It HAS got ears. Thirty years, and nobody SAID.
+  dame: That's where the sun's lodging this month. I've been telling people he'd joined the Navy.
 
 # globe
 look
@@ -37,6 +38,24 @@ talk
   wait 500
 take
   tobin: She's like a hot brick with opinions.
+
+# moon
+look
+  tobin: There's the moon. She's ever so thin. She looks as if she's missed her dinner.
+  dame: She'll fill out. She always does.
+take
+  tobin: Gran says it can't be done. She doesn't say how she knows.
+use
+  tobin: There's a sign about that.
+
+# sentry
+look
+  tobin: It's a box for a guard, with no guard in it. 'GUARD RECALLED.' It doesn't say who by.
+  tobin: There's snow on the stool. Nobody's stood here for months.
+take
+  tobin: It's not being used. That's not the same as not being anybody's.
+use
+  tobin: If I stand in it, I'll have to guard something. I've got enough on today.
 
 # tally
 look
@@ -56,7 +75,7 @@ look
 
 # dome (exit) [domeopen]
 look
-  tobin: The High Observatory. That telescope's bigger than our house. And the door's one big lump of ice.
+  tobin: The High Observatory. There's gold on the outside, where anybody could get at it. And the door's one big lump of ice.
   dame: It's been frozen shut since Brumaris. I do most of it by squinting.
 take
   tobin: No.
@@ -73,3 +92,4 @@ use
 look
   tobin: It's teatime and there's stars. You don't get stars in the undercity. You get drips.
   tobin: There's so MANY. And nobody's cancelled any of them.
+  tobin: And there's the moon. She's ever so thin. She looks as if she's missed her dinner.

@@ -179,6 +179,47 @@ if which=='dome':
     for i in range(46): a=R.uniform(.2,2.95); l=R.uniform(.2,.9); lathe('ic',[(.05,0),(.03,-l*.5),(0,-l)],(-7.3*cos(a),1.5+4.35*sin(a),4.72),M['ice'],5)
     for x in(-5.6,5.9): lathe('sn',[(0,.3),(.5,.2),(.9,0)],(x,3.2,0),M['snow'],14)
     lantern((-4.0,2.5,2.4),M['lamp'],M['iron'],1,60); lantern((6.0,2.3,2.3),M['lamp'],M['iron'],1,50); light('SPOT',(1.8,8,11),'#9fc0ff',2200,.3,(0,2.5,0),.5); light('AREA',(-3,-7,6),'#c0c8ff',420,7,(0,2,1.5)); world((.10,.12,.28),.7); standard((0,-11.5,3.0),(0,3,2.35),31)
+    # Hundreds of Astronomers Royal have lived here, and some of them liked their comforts. None of this uses R, so nothing else shifts
+    g=random.Random(77); M['gold2']=mat('gilt','#f0c04e','#b8842c',.22,1,scale=4,bump=.05,island=.05); mat('cor2','#f0c04e')
+    def wallat(a,z,d=.3): return Vector((-(7.45-d)*cos(a),1.5+(4.45-d)*sin(a),z)),atan2(4.45*cos(a),7.45*sin(a))
+    def onwall(a,z,u,v,d): p,t=wallat(a,z,d); return p+Vector((u*cos(t),u*sin(t),v))
+    def slab(nm,a,z,w,h,th,m,d=.3,u=0,v=0,bev=.01): p,t=wallat(a,z,d); return box(nm,onwall(a,z,u,v,d),(w,th,h),m,(0,0,t),bev)
+    for o in named('cor'): o.data.materials.clear(); o.data.materials.append(M['gold2'])
+    for k in range(13):                                                                     # marble pilasters with gilt ends
+        a=.42+k*(pi-.84)/12
+        if k in(0,1,12): continue
+        slab('pil',a,2.3,.34,4.3,.16,M['marble'],.22); slab('pic',a,4.5,.5,.3,.26,M['gold2'],.24); slab('pib',a,.16,.46,.32,.24,M['gold2'],.24)
+    # their portraits, painted by portraits.mjs with the game's own people: six across and two down
+    import os
+    pim=D.images.load(os.path.join(os.path.dirname(os.path.abspath(__file__)),'portraits.png')); pmat=D.materials.new('portraits'); pmat.use_nodes=True; pn=pmat.node_tree.nodes; pt_=pn.new('ShaderNodeTexImage'); pt_.image=pim
+    pb=[x for x in pn if x.type=='BSDF_PRINCIPLED'][0]; pmat.node_tree.links.new(pt_.outputs['Color'],pb.inputs['Base Color']); pb.inputs['Roughness'].default_value=.6
+    def portrait(i,a,z,w,h):
+        slab('pf',a,z,w,h,.08,M['gold2'],.2); slab('pi',a,z,w*.87,h*.9,.03,M['dark'],.245,bev=0)
+        cw,ch=w*.82,h*.86; o=obj('pp',[onwall(a,z,u*cw/2,v*ch/2,.275) for u,v in((-1,-1),(1,-1),(1,1),(-1,1))],[(0,1,2,3)],pmat); uv=o.data.uv_layers.new(name='UVMap'); x,y=i%6,1-i//6
+        for l,(u,v) in enumerate(((0,0),(1,0),(1,1),(0,1))): uv.data[l].uv=((x+.01+u*.98)/6,(y+.01+v*.98)/2)
+    for k,i in zip(range(2,11),(9,0,1,2,3,8,6,4,5)): portrait(i,.42+(k+.5)*(pi-.84)/12,3.8,.9,1.22)
+    for k,i in((3,10),(8,7)): portrait(i,.42+(k+.5)*(pi-.84)/12,2.66,.74,.98)
+    # a marble chimneypiece, laid but not lit, with a clock and candlesticks
+    fx,fy=-1.95,5.15; [box('fj',(fx+a_,fy,.62),(.26,.4,1.24),M['marble'],bevel=.02) for a_ in(-.72,.72)]; box('fl',(fx,fy,1.34),(1.7,.42,.26),M['marble'],bevel=.02); box('fm',(fx,fy-.06,1.52),(1.95,.6,.1),M['marble'],bevel=.02); box('fg',(fx,fy-.235,1.34),(1.3,.03,.05),M['gold2']); box('fb',(fx,fy+.12,.6),(1.2,.1,1.2),M['dark'],bevel=0); [cyl('fw',(fx-.3+i*.12,fy-.15,.12+.09*(i%2)),(fx+.05+i*.1,fy+.02,.16+.1*(i%2)),.05,M['wood'],8) for i in range(4)]; [cyl('fr',(fx+a_,fy-.24,.05),(fx+a_,fy-.24,.34),.018,M['gold2'],6) for a_ in[-.5+.1*i for i in range(11)]]; cyl('fr',(fx-.52,fy-.24,.34),(fx+.52,fy-.24,.34),.022,M['gold2'],8)
+    lathe('mc',[(0,-.05),(.16,-.05),(.18,0),(.15,.04),(0,.04)],(fx,fy-.1,1.78),M['gold2'],24,(pi/2,0,0)); lathe('mf',[(0,0),(.135,0)],(fx,fy-.16,1.78),M['cream'],20,(pi/2,0,0)); [box('mh',(fx,fy-.17,1.81),(.012,.01,.09),M['ink'],bevel=0)]; [(lathe('ms',[(0,0),(.09,0),(.02,.04),(.02,.3),(.05,.33),(0,.33)],(fx+a_,fy-.1,1.57),M['gold2'],12),cyl('ma',(fx+a_,fy-.1,1.9),(fx+a_,fy-.1,2.06),.022,M['cream'],8)) for a_ in(-.7,-.45,.45,.7)]
+    # a buttoned sofa nobody is sitting on
+    sx,sy=2.05,4.3; vp=mat('plum','#8a2f4a','#5a1a30',.9,scale=7,bump=.15); box('so',(sx,sy,.42),(1.7,.72,.24),vp,bevel=.09); surf('sb',lambda u,v:(sx-.9+1.8*u,sy+.36+.1*v,.5+v*(.62+.16*sin(pi*u))),30,8,vp).modifiers.new('s','SOLIDIFY').thickness=.16; [lathe('sa',[(0,-.38),(.15,-.38),(.17,0),(.15,.38),(0,.38)],(sx+a_,sy,.68),vp,16,(pi/2,0,0)) for a_ in(-.9,.9)]; [lathe('sl',[(0,0),(.035,0),(.06,.22),(0,.24)],(sx+a_,sy-.28,0),M['gold2'],8) for a_ in(-.75,.75)]; [lathe('sn2',[(.025*sin(k*pi/6),-.025*cos(k*pi/6)) for k in range(7)],(sx-.6+i*.3,sy+.25,.86+.16*(i%2)),M['gold2'],8) for i in range(5)]; [box('cu',(sx+a_,sy+.1,.68),(.36,.14,.34),m_,(-.3,.2*a_,.1),.06) for a_,m_ in((-.55,M['gold2']),(.5,mat('robe1','#2b4a7c',rough=.9)))]
+    # a great rug with the sky woven into it
+    rg=mat('rug','#6a2038','#4a1428',.98,scale=12,bump=.12); rb=mat('rugb','#1f2a5c','#141b40',.98,scale=12,bump=.12); rt=mat('rugt','#d9ac52','#b98a38',.98,scale=12,bump=.1)
+    for r_,z,m_ in((3.5,.013,rt),(3.4,.017,rb),(2.95,.021,rt),(2.88,.025,rg),(1.3,.029,rt),(1.22,.033,rb)): lathe('rg',[(0,0),(r_,0)],(0,-1.35,z+.035),m_,64).scale=(1,.46,1)
+    def rstar(x,y,r_,z,n_=8,k_=.42,ph=0): obj('rs',[(x+(r_ if k%2==0 else r_*k_)*sin(k*pi/n_+ph),y+.46*(r_ if k%2==0 else r_*k_)*cos(k*pi/n_+ph),z+.035) for k in range(2*n_)],[tuple(reversed(range(2*n_)))],rt)
+    rstar(0,-.621,1.05,.038); [rstar(3.17*cos(k*pi/12),-.621+.46*3.17*sin(k*pi/12),.15,.03,5) for k in range(24)]; [rstar(2.1*cos(k*pi/6+.26),-.621+.46*2.1*sin(k*pi/6+.26),.3 if k%2 else .18,.034,6 if k%2 else 4) for k in range(12)]
+    # a chandelier, candles out, with icicles where the crystals were
+    cx,cy,cz=-3.35,2.6,4.1; cyl('ch',(cx,cy,cz),(cx,cy,9),.025,M['gold2'],8); lathe('cb',[(0,-.3),(.08,-.22),(.05,-.1),(.13,0),(.05,.12),(.04,.5),(0,.55)],(cx,cy,cz),M['gold2'],16)
+    for rr,zz,nn in((.78,0,10),(.42,.36,6)):
+        lathe('cr',[(rr-.02,-.02),(rr+.02,-.02),(rr+.02,.02),(rr-.02,.02),(rr-.02,-.02)],(cx,cy,cz+zz),M['gold2'],40)
+        for k in range(nn): t=2*pi*k/nn+.2; x,y=cx+rr*cos(t),cy+rr*sin(t); lathe('cp',[(0,0),(.05,.02),(.06,.05),(0,.05)],(x,y,cz+zz+.02),M['gold2'],10); cyl('cc',(x,y,cz+zz+.06),(x,y,cz+zz+.2),.018,M['cream'],8); lathe('ci',[(.022,0),(.013,-.14),(0,-.16-.16*(k%3)/2)],(x,y,cz+zz-.02),M['ice'],6)
+    # a blackboard, from one of the others, and a bust of one of the grand ones
+    a=pi-.66; slab('bb',a,2.95,1.5,1.05,.07,M['wood'],.42); slab('bc',a,2.95,1.38,.93,.06,mat('board','#22302c','#1a2420',.9),.46,bev=0); p,t=wallat(a,2.95,.5)
+    def chalk(s_,u,v,sz): text(s_,onwall(a,2.95,u,v,.505),sz,M['cream'],(pi/2,0,t),ext=.003)
+    chalk('WHERE DOES IT GO\nAT NIGHT?',0,.27,.13); chalk('sun + 1 = tomorrow',0,-.03,.12); chalk('DO NOT RUB OUT',.0,-.3,.15); slab('bu',a,2.95,1.12,.014,.01,M['cream'],.5,0,-.4,0)
+    bx,by=7.2,1.75; lathe('bp',[(0,0),(.34,0),(.34,.12),(.24,.2),(.21,1.2),(.3,1.3),(.3,1.38),(0,1.38)],(bx,by,0),M['marble'],20); lathe('bt',[(0,0),(.12,0),(.1,.08),(.27,.22),(.3,.36),(.1,.44),(.09,.52),(0,.52)],(bx,by,1.38),M['marble'],20); lathe('bh',[(.15*sin(k*pi/10),-.19*cos(k*pi/10)) for k in range(11)],(bx,by,2.06),M['marble'],18); box('bn',(bx,by-.16,2.04),(.05,.09,.09),M['marble'],bevel=.02); lathe('bw',[(.19,-.02),(.2,.06),(.05,.2),(0,.2)],(bx,by+.02,2.13),M['marble'],14); lathe('bs',[(.2,.0),(.14,.1),(0,.13)],(bx,by,2.3),M['snow'],12)
+    light('AREA',(0,-4,7),'#ffd9a0',260,5,(0,5,3.2))
     end({'orrery':(0,3,2.75),'d1':(-2.7,1.2,1.2),'d2':(0,.9,1.2),'d3':(2.7,1.2,1.2),'scope':(4.4,2.4,1.8),'books':(-5.3,2.9,1.7),'door':(-7,1.8,1),'desk':(6.4,2,1),'slit':(1.6,4.6,7)})
     if CHANGES: # the planets go round, and a flag comes up
         ball=named('pl'); hidden(ball,True); state('dome','still',(560,300,1500,780),spp,pct)

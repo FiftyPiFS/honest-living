@@ -12,6 +12,7 @@ const CAST = {
   rime: { colour: '#ffc9b0', voice: [165, 'triangle', 0.09], tall: 382 },
   teal: { colour: '#a5f0e6', voice: [360, 'triangle', 0.07], tall: 352 },
   dame: { colour: '#dcc8ff', voice: [470, 'triangle', 0.06], tall: 200 },
+  hobday: { colour: '#d5dbe6', voice: [175, 'sine', 0.08] },
   whale: { colour: '#bfe3ff' },
   gran: { colour: '#f3c6ff', voice: [300, 'sawtooth', 0.04] },
   maddock: { colour: '#ffb98a', voice: [140, 'triangle', 0.1] },

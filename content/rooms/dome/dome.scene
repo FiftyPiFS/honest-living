@@ -15,6 +15,54 @@ take
 use
   tobin: I gave it a little push. It pushed back.
 
+# hobday
+look
+  tobin: He's a butler. He's holding a dinner, and he's looking at me as if I might be hungry.
+take
+  tobin: He's been left behind once already. I'm not making it twice.
+
+# heads
+look
+  tobin: They're all Astronomers Royal. There've been hundreds. These are just the ones who wouldn't come down.
+  tobin: That one's got a hat like a chimney. You can tell who liked dinners, and who forgot to have them.
+  tobin: I can't see Dame Isolde. I bet she wouldn't sit still for it.
+take
+  tobin: There's hundreds of years of eyes on me. I'm not taking ANYTHING.
+
+# hearth
+look
+  tobin: It's a marble fireplace, for somebody who liked warm feet. It's all laid, and there's frost on the logs.
+take
+  tobin: I can't steal a fireplace. Uncle Maddock did once. It took him all winter, and he was freezing.
+use
+  tobin: She'd never come in and sit by it. If she wants warming, it'll have to be out there.
+
+# sofa
+look
+  tobin: It's got gold feet. It's the softest thing I've ever seen, and there isn't a dent in it. And she's sat outside, in the snow.
+take
+  tobin: It'd never go down the stairs. It'd never go down OUR stairs, either. They're a rope.
+use
+  tobin: I'd better not. I've got undercity all down the back of me.
+
+# board
+look
+  tobin: 'Where does it go at night? Sun plus one equals tomorrow. DO NOT RUB OUT.' The chalk's gone hard. I think it's older than my gran.
+  tobin: They've hung it over somebody's chin.
+  tobin: I know where it goes. It goes underneath. We get it at teatime.
+take
+  tobin: It says do not. It says it in capitals.
+use
+  tobin: I could tell them the answer. But they've worked so hard.
+
+# bust
+look
+  tobin: 'Sir Peregrine Ould, Astronomer Royal. He put in the heating.' He's got snow on his head.
+take
+  tobin: He's heavier than he looks, and he looks like a rock.
+use
+  tobin: Good afternoon, sir. ...He's not one for talking.
+
 # dbooks
 take
   tobin: They're heavy, and I'd have to put them back in order.

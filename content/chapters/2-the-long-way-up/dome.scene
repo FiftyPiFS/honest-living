@@ -33,14 +33,72 @@ look [orrery]
 look
   tobin: It's all the isles and the moon and the sun, on brass rings, and it's stopped.
   tobin: There's a plate on the stand. 'To wake the heavens: set the ISLE where you stand, the MOON as she shines, and the HOUSE where the sun is lodging.'
+  tobin: The moon's outside. I can go and look at her.
+  tobin: I didn't know the sun had lodgings. It'll be written down somewhere, though. Everything is, in here.
   set platread
 
 # dbooks
 look
-  tobin: Two hundred years of almanacs. Every day there's ever been, and what it was for.
-  tobin: This one's got the houses of the sun. 'In Brumaris the sun lodges with the Whale. In Niveus, with the Hare. In spring he goes to the Key, and stays too long.'
+  tobin: Hundreds and hundreds of years of almanacs. Every day there's ever been, and what it was for.
+  tobin: This one's called 'The Houses of the Sun'. 'Each month the sun lodges with different stars. In Brumaris, the Whale. In Niveus, the Hare. In spring he goes to the Key, and stays too long.'
   set houseread
-  tobin: It's Niveus now. You can tell. My nose has gone.
+  tobin: It's Niveus this month. You can tell. My nose has gone.
+
+# ddesk
+look
+  tobin: A half-finished cup of tea, with a skin on it you could walk across. And a note: 'Gone outside to think. I.F.'
+  tobin: That's a hundred and ten days ago.
+  hobday: She said never to tidy her desk. I've dusted round it. I dream about that cup.
+
+# hobday
+talk, use [not dinnerask]
+  set dinnerask
+  hobday: A VISITOR! May I take your coat, sir? May I take your cap? May I take ANYTHING?
+  tobin: I didn't know there was anybody in here.
+  hobday: Hobday, sir. Butler to the Astronomer Royal. Everybody else was recalled. Then the door froze, with me on this side of it.
+  tobin: You've been shut in for a hundred and ten DAYS?
+  hobday: With a larder for forty, sir, and nobody to eat it. Every night I cook her dinner. Every night I announce it. To a DOOR.
+  hobday: She's the Astronomer Royal! She's entitled to four courses, a feather bed and a person to peel her grapes. It's in the STATUTES.
+  hobday: And she sits outdoors, in the SNOW. I don't understand it. I'm at my wits' end, sir, and I've polished it.
+  tobin: Couldn't you go out and ask her?
+  hobday: I'm an INDOOR butler, sir.
+  hobday: But you come and go like weather. Would you ask what she'd like for her dinner? Anything at all. There's a trifle standing by.
+talk, use [not dinnerno]
+  hobday: Has she said, sir? Did you mention the trifle?
+  tobin: I've not asked her yet. She's just outside.
+talk, use [not whyask]
+  set whyask
+  tobin: She says she's eaten. It was a biscuit.
+  hobday: A BISCUIT! Sir Peregrine had eleven puddings, and a man to hold the spoon!
+  hobday: They all loved it here, sir. She's the greatest of the lot of them, and she won't let me warm a slipper.
+  hobday: Is it my folding? I did her napkin as a swan. I did it as the HARBOUR.
+  wait 500
+  hobday: Would you ask her what I've done wrong? I'd sooner know.
+talk, use [not comet]
+  hobday: Has she said what it was? Was it the swan?
+  tobin: I'll go and ask her.
+talk, use [not plainfood]
+  set plainfood
+  tobin: You haven't done anything wrong. Only, do you remember some soup? With a little sprig on?
+  hobday: Her FACE, sir! I thought it was the seasoning.
+  tobin: There was a comet behind you.
+  wait 1000
+  hobday: Oh.
+  wait 600
+  hobday: She isn't out there to think, is she? She's out there because I'm in here.
+  tobin: She didn't know how to tell you. She's sat in the snow for a hundred and ten days, so she wouldn't hurt your feelings.
+  hobday: But she could have ANYTHING. Why would anybody not want it?
+  tobin: I think she's got what she wants. It's just mostly sky.
+  wait 500
+  hobday: And what does one serve with sky?
+  tobin: A cheese sandwich. On the step. And you don't say anything.
+  hobday: No sprig?
+  tobin: No sprig.
+  hobday: Then I shall keep the sprig in my pocket, sir. So that I know it's there. Six o'clock. Do tell her.
+talk, use [not suppered]
+  hobday: One cheese sandwich, on the step, at six. Would you tell her, sir? I'm practising not announcing it.
+talk, use
+  hobday: I'm leaving the crusts ON, sir. I feel quite wild.
 
 # dout
 use
@@ -54,8 +112,9 @@ use
   tobin: It's moving! It's all MOVING!
   wait 900
   sound bell
-  tobin: The little moon's gone round behind the big one. And the sun's in the Hare. And there's a tiny brass flag come up, and it says...
+  tobin: There's a little thin moon come round, just like the one outside. And the sun's in with the Hare. And there's a tiny brass flag come up, and it says...
   tobin: 'DAY OF FILIUS.'
+  hobday: Six seconds it's been going, and it wants dusting already.
   dame: I HEARD THAT! What does it SAY?
   tobin: IT SAYS IT'S TODAY, MA'AM!
   dame: I KNEW IT! Come out here, young man, and bring me something to sign!

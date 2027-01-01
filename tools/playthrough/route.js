@@ -81,6 +81,19 @@ export const ROUTE = {
     pole on blamp
     litpole on dome
     use dome
+    talk hobday
+    use dout
+    talk dame
+    use dome
+    talk hobday
+    use dout
+    talk dame
+    use dome
+    talk hobday
+    use dout
+    talk dame
+    use dome
+    talk hobday
     use dial1
     use dial2
     use dial2

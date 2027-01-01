@@ -37,6 +37,164 @@ import { Cast, INK, STRIDE } from './cast.js';
     return [-S + 2 * S * e, -Math.sin(Math.PI * t) * 17 - (1 - e) * 21 - e * 7.4, r];
   };
 
+  /* How people wear their hair, for anybody whose `do` says so. `behind` goes on before the face, and `crown` after it.
+     Whatever a hat would cover is left out when there is one. */
+  const cloud = (c, puffs, col) => {
+    for (const [x, y, r] of puffs) oval(c, x, y, r, r, col, 11);
+    for (const [x, y, r] of puffs) oval(c, x, y, r, r, col, 0);
+  };
+  const cap = (c, col) =>
+    blob(
+      c,
+      [
+        [-40, -32],
+        [-45, -62],
+        [-30, -84],
+        [4, -90],
+        [34, -79],
+        [37, -64],
+        [6, -73],
+        [-20, -66],
+        [-30, -36],
+      ],
+      col,
+      6,
+    );
+  const fringe = (c, col) =>
+    blob(
+      c,
+      [
+        [-41, -14],
+        [-47, -62],
+        [-30, -86],
+        [6, -92],
+        [36, -80],
+        [40, -58],
+        [6, -61],
+        [-16, -58],
+        [-27, -16],
+      ],
+      col,
+      6,
+    );
+  const HAIR = {
+    coils: {
+      behind: (c, L) =>
+        cloud(
+          c,
+          L.hat
+            ? [
+                [-40, -48, 13],
+                [-42, -30, 12],
+                [-34, -14, 10],
+              ]
+            : [
+                [-44, -28, 17],
+                [-50, -54, 20],
+                [-40, -82, 21],
+                [-16, -100, 21],
+                [12, -102, 19],
+                [32, -88, 16],
+                [-10, -76, 26],
+              ],
+          L.hair,
+        ),
+      crown: cap,
+    },
+    crop: { behind: () => {}, crown: cap },
+    puffs: {
+      behind: (c, L) => {
+        cloud(
+          c,
+          L.hat
+            ? [[-46, -30, 16]]
+            : [
+                [-42, -88, 21],
+                [26, -98, 17],
+              ],
+          L.hair,
+        );
+      },
+      crown: cap,
+    },
+    braids: {
+      behind: (c, L) => {
+        for (const [x, y] of [
+          [-52, 8],
+          [-43, 20],
+          [-33, 26],
+          [-23, 24],
+        ]) {
+          const at = [
+            [-26, -62],
+            [x + 2, -28],
+            [x, y],
+          ];
+          line(c, at, 13);
+          line(c, at, 7.5, L.hair);
+          oval(c, x, y, 5, 5, '#e0b04a', 3);
+        }
+      },
+      crown: cap,
+    },
+    plait: {
+      behind: (c, L) => {
+        for (let i = 5; i >= 0; i--) oval(c, -42 - Math.sin(i * 0.6) * 7, -44 + i * 15, 12 - i, 11, L.hair, 5);
+        oval(c, -43, 40, 6, 6, L.scarf || '#b6362f', 4);
+      },
+    },
+    straight: {
+      behind: (c, L) =>
+        blob(
+          c,
+          [
+            [-30, -72],
+            [-50, -56],
+            [-56, -10],
+            [-54, 30],
+            [-22, 30],
+            [-18, -20],
+          ],
+          L.hair,
+          6,
+        ),
+      crown: fringe,
+    },
+    bob: {
+      behind: (c, L) =>
+        blob(
+          c,
+          [
+            [-30, -74],
+            [-52, -54],
+            [-54, -2],
+            [-40, 6],
+            [-18, 2],
+            [-20, -30],
+          ],
+          L.hair,
+          6,
+        ),
+      crown: fringe,
+    },
+    topknot: {
+      behind: (c, L) => {
+        if (L.hat) return oval(c, -44, -40, 13, 12, L.hair, 6);
+        oval(c, -14, -103, 16, 15, L.hair, 6);
+        line(
+          c,
+          [
+            [-24, -91],
+            [-4, -93],
+          ],
+          6,
+          L.scarf || '#b6362f',
+        );
+      },
+      crown: cap,
+    },
+  };
+
   Cast.person = (c, p) => {
     if (p.laugh)
       p = { ...p, shut: 1, mouth: 0.55 + 0.45 * Math.abs(Math.sin(p.t * 9)), tilt: -0.16 + Math.sin(p.t * 4.5) * 0.06 };
@@ -130,6 +288,7 @@ import { Cast, INK, STRIDE } from './cast.js';
     else if (p.climb) arm(fx, fx + 40, sy - 30 - cl * 0.8, far, skinD);
     else if (pr === 'paper') arm(fx, 74, -190 + bob, far, skinD);
     else if (pr === 'crate') arm(fx, 74, -138 + bob, far, skinD);
+    else if (pr === 'salver') arm(fx, 84, -150 + bob, far, skinD);
     else if (pr === 'tray') arm(fx, 62, -304 + bob, far, skinD);
     else if (pr === 'goose') {
       arm(fx, 58, -132 + bob, far, skinD);
@@ -428,6 +587,8 @@ import { Cast, INK, STRIDE } from './cast.js';
         L.hair,
         6,
       );
+    const hairdo = HAIR[L.do];
+    hairdo?.behind(c, L);
     oval(c, -35, -30, 9, 12, skinD, 5);
     const H = [
       [-34, -70 * fh],
@@ -505,7 +666,8 @@ import { Cast, INK, STRIDE } from './cast.js';
         0,
       );
     }
-    if (L.hair && !L.bald)
+    if (hairdo?.crown) hairdo.crown(c, L.hair);
+    else if (L.hair && !L.bald)
       blob(
         c,
         [
@@ -774,6 +936,112 @@ import { Cast, INK, STRIDE } from './cast.js';
         ],
         hc,
       );
+    if (h === 'turban') {
+      blob(
+        c,
+        [
+          [-46, -48],
+          [-54, -78],
+          [-36, -106],
+          [2, -116],
+          [38, -102],
+          [48, -76],
+          [40, -62],
+          [0, -72],
+        ],
+        hc,
+      );
+      for (const q of [
+        [
+          [-45, -56],
+          [-10, -84],
+          [42, -84],
+        ],
+        [
+          [-50, -76],
+          [-14, -102],
+          [26, -104],
+        ],
+      ])
+        line(c, q, 4, hd);
+      if (L.trim) oval(c, 24, -84, 6, 7, L.trim, 4);
+    }
+    if (h === 'wrap') {
+      oval(c, -24, -108, 20, 17, hc, 7);
+      oval(c, 2, -114, 17, 15, hd, 7);
+      blob(
+        c,
+        [
+          [-44, -46],
+          [-50, -76],
+          [-30, -100],
+          [6, -104],
+          [38, -90],
+          [43, -66],
+          [4, -75],
+          [-26, -62],
+        ],
+        hc,
+      );
+      line(
+        c,
+        [
+          [-42, -62],
+          [-4, -88],
+          [38, -80],
+        ],
+        4,
+        L.trim || hd,
+      );
+    }
+    if (h === 'veil') {
+      c.beginPath();
+      for (const [i, q] of [
+        [
+          [-46, 24],
+          [-56, -40],
+          [-42, -86],
+          [2, -102],
+          [42, -84],
+          [50, -40],
+          [40, 6],
+          [26, 30],
+        ],
+        [
+          [-27, -28],
+          [-25, -62],
+          [0, -77],
+          [36, -71],
+          [47, -40],
+          [40, -2],
+          [18, 15],
+          [-13, 8],
+        ],
+      ].entries()) {
+        const n = q.length,
+          mid = k => [(q[k % n][0] + q[(k + 1) % n][0]) / 2, (q[k % n][1] + q[(k + 1) % n][1]) / 2];
+        c.moveTo(...mid(n - 1));
+        for (let k = 0; k < n; k++) c.quadraticCurveTo(...q[k], ...mid(k));
+        c.closePath();
+        if (i) break;
+      }
+      c.lineWidth = 7;
+      c.lineJoin = 'round';
+      c.strokeStyle = INK;
+      c.stroke();
+      c.fillStyle = hc;
+      c.fill('evenodd');
+      line(
+        c,
+        [
+          [-40, 14],
+          [-8, 20],
+          [24, 12],
+        ],
+        4,
+        hd,
+      );
+    }
     if (h === 'fur') {
       blob(
         c,
@@ -1283,6 +1551,40 @@ import { Cast, INK, STRIDE } from './cast.js';
           '#d99a4e',
           6,
         );
+    } else if (pr === 'salver') {
+      // dinner under a silver lid, which rattles when he talks about it
+      const y = -158 + bob,
+        r = p.calm ? 0 : p.mouth * Math.sin(p.t * 34) * 3;
+      c.save();
+      c.translate(70, y - 8);
+      c.rotate(r * 0.02);
+      oval(c, 0, -46 - Math.abs(r), 6, 6, '#e4e9f0', 5);
+      c.beginPath();
+      c.ellipse(0, -Math.abs(r), 38, 40, 0, Math.PI, 0);
+      c.closePath();
+      c.lineWidth = 7;
+      c.strokeStyle = INK;
+      c.stroke();
+      c.fillStyle = '#b4bdca';
+      c.fill();
+      c.beginPath();
+      c.ellipse(4, -3 - Math.abs(r), 27, 29, 0, Math.PI * 1.1, Math.PI * 1.45);
+      c.lineWidth = 6;
+      c.strokeStyle = '#f2f5fa';
+      c.stroke();
+      c.restore();
+      blob(
+        c,
+        [
+          [18, y - 8],
+          [122, y - 8],
+          [112, y + 3],
+          [28, y + 3],
+        ],
+        '#cdd4de',
+        6,
+      );
+      arm(nx, 34, y + 8, near, skin, -1);
     } else if (pr === 'paper') {
       poly(
         c,
@@ -2241,8 +2543,64 @@ import { Cast, INK, STRIDE } from './cast.js';
       lid: 0.4,
     }),
   };
+  /* Solgram is the capital of an empire, and the empire comes to see it. Most people were born here, or their grandparents were. The rest
+     came in through the port, from everywhere, and do every job there is. Where somebody's from is settled after what they do, and never by it. */
+  const NATIVE = { skin: ['#f3cdb0', '#f0c4a0', '#e8b48e', '#e0a883'], hair: HR },
+    ABROAD = [
+      {
+        skin: ['#8a583e', '#744630', '#5c3828', '#4b2e24'],
+        hair: ['#1f1718', '#2a1c18', '#33231f'],
+        grey: '#b9b4bd',
+        her: ['coils', 'puffs', 'braids', 'braids'],
+        him: ['coils', 'crop', 'crop', 'braids'],
+        wear: ['wrap', 0],
+      },
+      {
+        skin: ['#f0cfa4', '#e6bc8a', '#d6a674'],
+        hair: ['#1c181f', '#262028', '#332a2c'],
+        grey: '#cfcbd6',
+        her: ['straight', 'bob', 'topknot'],
+        him: ['topknot', 'crop', 'bob'],
+      },
+      {
+        skin: ['#c98b66', '#b57a54', '#a06a48', '#8f5c3e'],
+        hair: ['#1f1718', '#2c2024', '#3a2620'],
+        grey: '#d8d2dc',
+        her: ['plait', 'plait', 'straight'],
+        him: [0, 'crop', 0],
+        wear: ['veil', 'turban'],
+      },
+      {
+        skin: ['#d9a27c', '#c68c68', '#b0785a'],
+        hair: ['#2a1c18', '#4a2c1c', '#1f1718'],
+        grey: '#d8d2dc',
+        her: ['braids', 'plait', 'bob'],
+        him: ['straight', 'plait', 'crop'],
+      },
+    ],
+    CLOTH = ['#b6362f', '#e0a726', '#2f7f86', '#7a4a7c', '#3f6a52', '#c9683a', '#efe6d2'];
+  const settle = (L, abroad) => {
+    if (L.hollow) return;
+    const home = Math.random() < abroad ? pick(ABROAD) : NATIVE,
+      old = L.bald || L.kind === 'oldboy',
+      her = L.skirt || (/urchin|parent|sailor|cutter|lookout/.test(L.kind) && Math.random() < 0.5);
+    L.skin = pick(home.skin);
+    if (home === NATIVE) return;
+    L.hair = old ? home.grey : pick(home.hair);
+    if (L.tash) L.tash = L.hair;
+    if (L.beard) L.beard = L.hair;
+    if (her) L.beard = L.tash = 0;
+    if (!old) L.do = pick(her ? home.her : home.him);
+    if (L.do && L.do !== 'plait') L.bun = 0;
+    // a uniform is a uniform, and so is anything that keeps the weather off
+    const wear = home.wear?.[her ? 0 : 1];
+    if (!wear || /kepi|fur|sou/.test(L.hat) || L.kind === 'servant' || Math.random() > 0.45) return;
+    L.hat = wear;
+    if (wear === 'veil') L.do = L.bun = 0;
+    L.hatc = pick(CLOTH);
+  };
   const DRAB = ['#5c5a52', '#5f5048', '#4c5a56', '#655a44', '#574a5a', '#4a5560'];
-  Cast.look = (kind, under) => {
+  Cast.look = (kind, under, abroad = 0.38) => {
     const L = {
       kind,
       seed: Math.random() * 9,
@@ -2257,10 +2615,12 @@ import { Cast, INK, STRIDE } from './cast.js';
       ...KINDS[kind](),
     };
     L.s *= 0.9 + Math.random() * 0.22;
+    settle(L, abroad);
     if (under && kind !== 'servant') {
       L.coat = pick(DRAB);
       if (L.skirt) L.skirt = pick(DRAB);
-      if (L.hat && !/shawl/.test(L.hat)) {
+      if (/turban|wrap|veil/.test(L.hat)) L.hatc = shade(L.hatc, 0.72);
+      else if (L.hat && !/shawl/.test(L.hat)) {
         L.hat = L.hat === 'band' ? 'band' : 'cap';
         L.hatc = pick(DRAB);
       }

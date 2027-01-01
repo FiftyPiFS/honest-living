@@ -4,6 +4,7 @@ import { G } from '../src/engine/state.js';
 // Who is out depends on where you are. The undercity is close to lawless: no Watch, no money, nobody who could be somewhere else.
 // The port is dockers and crews, with the Watch about and the odd fortune hurrying through. The well-off are only ever seen from below, up on the viaduct.
 // max: how many at once. y, front: how far down the picture they walk, behind Tobin and in front of him. under: it's the undercity. stairs: some come down the steps.
+// abroad: how many of them come from somewhere else in the empire, if it isn't the usual 0.38.
 // says: which BARKS belong to the place, and how likely they are. stops: where people stop to talk, as [who to, x, y, which way they face, how likely]
 const CROWD = {
   market: {
@@ -47,6 +48,7 @@ const CROWD = {
     kinds: 'cutter cutter cutter',
   },
   harbour: {
+    abroad: 0.55,
     says: w => [w.L.kind === 'sailor' ? 'port' : 'harbour', 6],
     stops: [['keel', 880, 850, -1, 2]],
     max: 10,
@@ -56,6 +58,7 @@ const CROWD = {
       'docker docker docker docker docker docker docker docker sailor sailor sailor sailor sailor fishwife fishwife clerk watch toff lady ladder pieman urchin',
   },
   ship: {
+    abroad: 0.6,
     says: () => ['ship', 5],
     stops: [['teal', 850, 850, -1, 1]],
     max: 6,
